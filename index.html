@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorios de Fluidos y Termodinámica · Compendio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+<style>
+:root {
+  --paper:#f5f1e8; --paper-soft:#ebe5d3; --paper-card:#fbf8f0; --paper-deep:#e3dcc4;
+  --ink:#142036; --ink-soft:#2f3e5a; --ink-mid:#5a6479; --ink-faded:#8a93a4;
+  --gold:#b8860b; --gold-soft:#e0b651; --gold-pale:#f0d98a;
+  --rust:#8b3a2f; --rust-soft:#c0816f; --plum:#5d2e5f; --good:#2e6b3a;
+  --rule:#c9bfa3; --rule-soft:#d8cfb5;
+  --serif:'Fraunces','Iowan Old Style',Georgia,serif;
+  --sans:'Inter Tight',system-ui,sans-serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  background-image:
+    radial-gradient(ellipse at top left,rgba(184,134,11,0.05),transparent 50%),
+    radial-gradient(ellipse at bottom right,rgba(93,46,95,0.04),transparent 60%);
+  color:var(--ink);font-family:var(--serif);line-height:1.55;min-height:100vh;
+}
+.shell{max-width:1180px;margin:0 auto;padding:56px 32px 80px;}
+
+/* ===== Masthead ===== */
+.masthead{border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:20px 0 24px;margin-bottom:36px;position:relative;}
+.masthead-meta{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--sans);font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink-mid);margin-bottom:14px;}
+.masthead-meta .left{color:var(--rust);font-weight:600;}
+.masthead h1{font-family:var(--serif);font-weight:800;font-size:clamp(40px,6vw,64px);line-height:0.98;letter-spacing:-0.02em;margin:0;}
+.masthead h1 .italic{font-style:italic;font-weight:600;color:var(--rust);}
+.masthead-sub{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink-soft);margin-top:14px;max-width:640px;line-height:1.45;}
+.volume-mark{position:absolute;top:24px;right:0;font-family:var(--serif);font-style:italic;font-size:13px;color:var(--gold);}
+.volume-mark::before{content:"◆ ";color:var(--gold-soft);}
+
+/* ===== Filter bar ===== */
+.filterbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:36px;padding-bottom:18px;border-bottom:1px solid var(--rule);}
+.filterbar .fb-label{font-family:var(--sans);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-faded);font-weight:600;margin-right:4px;}
+.filter-btn{font-family:var(--sans);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;padding:7px 14px;background:transparent;border:1px solid var(--rule);border-radius:2px;color:var(--ink-mid);cursor:pointer;transition:all 0.15s;}
+.filter-btn:hover{border-color:var(--gold);color:var(--ink);}
+.filter-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.filterbar .fb-count{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink-mid);}
+
+/* ===== Lab 0 featured banner ===== */
+.lab-zero{
+  display:grid;grid-template-columns:130px 1fr auto;align-items:center;gap:26px;
+  background:linear-gradient(100deg,var(--ink) 0%,#1c2c48 100%);
+  color:var(--paper);border-radius:4px;padding:24px 28px;margin-bottom:40px;
+  position:relative;overflow:hidden;transition:all 0.25s ease;
+}
+.lab-zero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 88% 30%,rgba(184,134,11,0.18),transparent 42%);
+  pointer-events:none;
+}
+.lab-zero:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(20,32,54,0.28);}
+.lab-zero .lz-plate{
+  display:flex;align-items:center;justify-content:center;
+  border-right:1px solid rgba(245,241,232,0.18);padding-right:22px;
+}
+.lab-zero .lz-body{min-width:0;}
+.lab-zero .lz-eyebrow{
+  font-family:var(--sans);font-size:10px;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gold-soft);font-weight:600;margin-bottom:6px;
+}
+.lab-zero h3{font-family:var(--serif);font-size:26px;font-weight:600;margin:0 0 7px;color:var(--paper);letter-spacing:-0.01em;}
+.lab-zero p{font-family:var(--serif);font-style:italic;font-size:14.5px;line-height:1.45;color:#cdd4e0;margin:0;max-width:560px;}
+.lab-zero .lz-cta{display:flex;flex-direction:column;gap:8px;align-items:stretch;position:relative;z-index:1;}
+.lab-zero .btn-open{background:var(--gold);color:var(--ink);font-weight:700;}
+.lab-zero .btn-open:hover{background:var(--gold-soft);color:var(--ink);}
+.lab-zero .btn-open[data-url=""]{background:rgba(245,241,232,0.18);color:#9aa5bb;}
+body.editor-mode .lab-zero .btn-open[data-url=""]{background:var(--gold-pale);color:var(--rust);}
+.lab-zero .btn-edit-url{color:var(--gold-soft);border-color:rgba(224,182,81,0.4);}
+.lab-zero .btn-edit-url:hover{background:var(--gold-soft);color:var(--ink);}
+@media(max-width:640px){
+  .lab-zero{grid-template-columns:1fr;gap:14px;text-align:center;}
+  .lab-zero .lz-plate{border-right:none;border-bottom:1px solid rgba(245,241,232,0.18);padding-right:0;padding-bottom:16px;}
+}
+
+/* ===== Category divider ===== */
+.category-divider{display:flex;align-items:center;gap:14px;margin:8px 0 24px;font-family:var(--sans);font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--rust);font-weight:600;}
+.category-divider::before,.category-divider::after{content:"";flex:1;height:1px;background:var(--rule);}
+.category-divider::before{max-width:40px;}
+.category-divider.hidden{display:none;}
+
+/* ===== Plate grid ===== */
+.plate-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:40px;}
+.plate-grid:last-of-type{margin-bottom:0;}
+
+.lab-card{background:var(--paper-card);border:1px solid var(--rule);border-radius:3px;overflow:hidden;transition:all 0.25s ease;display:flex;flex-direction:column;}
+.lab-card.hidden{display:none;}
+.lab-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(20,32,54,0.16);border-color:var(--gold);}
+.lab-card.unavailable{opacity:0.62;}
+.lab-card.unavailable:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,32,54,0.10);}
+
+.plate{
+  background:repeating-linear-gradient(45deg,transparent,transparent 11px,rgba(184,134,11,0.03) 11px,rgba(184,134,11,0.03) 12px),var(--paper-soft);
+  height:188px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--rule);position:relative;
+}
+.plate .plate-num{position:absolute;top:12px;left:14px;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold);}
+.plate .plate-tag{position:absolute;top:14px;right:14px;font-family:var(--sans);font-size:9px;letter-spacing:0.16em;text-transform:uppercase;font-weight:600;padding:3px 8px;border-radius:2px;}
+.tag-ready{background:var(--good);color:var(--paper-card);}
+.tag-soon{background:var(--paper-deep);color:var(--ink-mid);border:1px solid var(--rule);}
+.tag-revision{background:var(--gold-pale);color:var(--rust);border:1px solid var(--gold-soft);}
+
+.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1;}
+.card-body h3{font-family:var(--serif);font-size:23px;font-weight:600;margin:0 0 7px;letter-spacing:-0.005em;}
+.card-body .model{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--ink-soft);margin:0 0 14px;line-height:1.4;min-height:2.6em;}
+.card-body .meta{display:flex;gap:16px;font-family:var(--mono);font-size:10.5px;color:var(--ink-mid);margin-bottom:16px;flex-wrap:wrap;}
+.card-body .meta span{display:flex;flex-direction:column;gap:2px;}
+.card-body .meta .k{font-family:var(--sans);font-size:8.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-faded);}
+.card-cta{margin-top:auto;display:flex;gap:8px;align-items:center;}
+.btn-open{flex:1;font-family:var(--sans);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;font-weight:600;padding:10px 16px;background:var(--ink);color:var(--paper);border:none;border-radius:2px;cursor:pointer;text-decoration:none;text-align:center;transition:all 0.15s;display:inline-block;}
+.btn-open:hover{background:var(--rust);letter-spacing:0.19em;}
+.btn-open[data-url=""]{background:var(--paper-deep);color:var(--ink-faded);cursor:not-allowed;pointer-events:none;}
+body.editor-mode .btn-open[data-url=""]{background:var(--gold-pale);color:var(--rust);pointer-events:auto;cursor:pointer;}
+body.editor-mode .btn-open[data-url=""]::before{content:"✎ ";}
+.btn-edit-url{font-family:var(--sans);font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;padding:9px 11px;background:transparent;color:var(--rust);border:1px solid var(--rust-soft);border-radius:2px;cursor:pointer;display:none;}
+.btn-edit-url:hover{background:var(--rust);color:var(--paper-card);}
+body.editor-mode .btn-edit-url{display:inline-block;}
+
+/* schematic styles */
+.sch .l{stroke:var(--ink);stroke-width:1.4;fill:none;}
+.sch .lt{stroke:var(--ink);stroke-width:1;fill:none;}
+.sch .cyl{fill:#b4a888;stroke:var(--ink);stroke-width:1.2;}
+.sch .water{fill:#7fa8c9;opacity:0.5;}
+.sch .gly{fill:#c9a84a;opacity:0.3;}
+.sch .hot{fill:#c0816f;opacity:0.5;}
+.sch .cold{fill:#7fa8c9;opacity:0.45;}
+.sch .sphere{fill:var(--ink);}
+.sch .accent{fill:var(--rust);}
+.sch .dash{stroke:var(--ink-faded);stroke-width:1;stroke-dasharray:3 3;fill:none;}
+.sch .mass{fill:#5a6479;stroke:var(--ink);stroke-width:1;}
+.sch .panel{fill:var(--paper-deep);stroke:var(--ink);stroke-width:1.2;}
+.sch .merc{fill:var(--rust);opacity:0.75;}
+
+/* ===== Editor panel (reused) ===== */
+.editor-panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,90vw);background:var(--paper-card);border-left:3px solid var(--rust);box-shadow:-8px 0 24px rgba(20,32,54,0.15);padding:28px;overflow-y:auto;z-index:100;transform:translateX(100%);transition:transform 0.3s ease;}
+.editor-panel.open{transform:translateX(0);}
+.editor-panel h3{font-family:var(--serif);font-style:italic;font-weight:600;font-size:22px;margin:0 0 6px;}
+.editor-panel .ep-aside{font-family:var(--sans);font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--rust);font-weight:600;margin-bottom:18px;}
+.editor-panel p{font-family:var(--serif);font-size:14px;line-height:1.55;color:var(--ink-soft);margin:0 0 14px;}
+.editor-panel label{display:block;font-family:var(--sans);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-mid);margin-bottom:5px;}
+.editor-panel input[type=text],.editor-panel input[type=password],.editor-panel textarea{width:100%;font-family:var(--mono);font-size:12px;padding:8px 10px;border:1px solid var(--rule);border-radius:2px;background:white;color:var(--ink);}
+.editor-panel input:focus,.editor-panel textarea:focus{outline:none;border-color:var(--gold);}
+.editor-panel textarea{min-height:160px;resize:vertical;font-size:11px;}
+.ep-actions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;}
+.ep-btn{font-family:var(--sans);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;padding:8px 14px;border:none;border-radius:2px;cursor:pointer;}
+.ep-btn.primary{background:var(--ink);color:var(--paper);}
+.ep-btn.primary:hover{background:var(--rust);}
+.ep-btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule);}
+.ep-btn.ghost:hover{background:var(--paper-soft);}
+.ep-btn.danger{background:transparent;color:var(--rust);border:1px solid var(--rust-soft);}
+.ep-btn.danger:hover{background:var(--rust);color:var(--paper-card);}
+.ep-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:22px;color:var(--ink-mid);cursor:pointer;line-height:1;padding:4px 8px;}
+.ep-close:hover{color:var(--rust);}
+.ep-divider{height:1px;background:var(--rule);margin:24px 0 20px;}
+.ep-divider-label{font-family:var(--sans);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-mid);margin:18px 0 10px;font-weight:600;}
+.editor-banner{display:none;position:fixed;top:0;left:0;right:0;background:var(--rust);color:var(--paper);padding:8px 16px;font-family:var(--sans);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;text-align:center;z-index:90;box-shadow:0 2px 8px rgba(0,0,0,0.15);}
+body.editor-mode .editor-banner{display:block;}
+body.editor-mode .shell{padding-top:84px;}
+
+/* ===== Colophon ===== */
+.colophon{margin-top:56px;padding-top:24px;border-top:2px solid var(--ink);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;}
+.colophon-left{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--ink-mid);line-height:1.5;max-width:560px;}
+.colophon-left strong{font-style:normal;font-weight:600;color:var(--ink);}
+.colophon-right{font-family:var(--sans);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-faded);text-align:right;}
+.colophon-right .lock-btn{background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink-faded);cursor:pointer;padding:4px 6px;margin-left:6px;}
+.colophon-right .lock-btn:hover{color:var(--rust);}
+
+/* ===== Modals ===== */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(20,32,54,0.55);z-index:200;align-items:center;justify-content:center;}
+.modal-backdrop.open{display:flex;}
+.modal{background:var(--paper-card);padding:28px 32px 24px;border-radius:3px;border-top:3px solid var(--rust);max-width:440px;width:90%;box-shadow:0 12px 40px rgba(0,0,0,0.25);}
+.modal h4{font-family:var(--serif);font-style:italic;font-weight:600;font-size:22px;margin:0 0 6px;}
+.modal .modal-aside{font-family:var(--sans);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-mid);margin-bottom:16px;}
+.modal p{font-family:var(--serif);font-size:14px;line-height:1.5;color:var(--ink-soft);margin:0 0 14px;}
+.modal input{width:100%;font-family:var(--mono);font-size:13px;padding:9px 12px;border:1px solid var(--rule);border-radius:2px;background:white;margin-bottom:14px;}
+.modal input:focus{outline:none;border-color:var(--gold);}
+.modal .modal-actions{display:flex;gap:8px;justify-content:flex-end;}
+.modal .err-msg{font-family:var(--sans);font-size:11px;color:var(--rust);margin:-10px 0 12px;min-height:1em;}
+
+@media (max-width:980px){.plate-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:640px){
+  .shell{padding:32px 18px 56px;}
+  .masthead h1{font-size:38px;}
+  .volume-mark{position:static;display:block;margin-top:8px;}
+  .plate-grid{grid-template-columns:1fr;}
+  .colophon{grid-template-columns:1fr;}
+  .colophon-right{text-align:left;}
+  .filterbar .fb-count{margin-left:0;width:100%;}
+}
+</style>
+</head>
+<body>
+
+<div class="editor-banner">◆ Modo edición activo · solo el profesor puede ver esta vista</div>
+
+<div class="shell">
+
+  <header class="masthead">
+    <div class="masthead-meta">
+      <span class="left">Pontificia Universidad Javeriana · Departamento de Física</span>
+      <span class="right">Vol. I · 2026</span>
+    </div>
+    <h1>Fluidos <span class="italic">&amp;</span> Termodinámica</h1>
+    <p class="masthead-sub">Compendio de prácticas de laboratorio. Once experimentos en mecánica de fluidos, calorimetría y termodinámica, cada uno con su cuaderno interactivo de datos, análisis y referencias.</p>
+  </header>
+
+  <!-- ===== Filter bar ===== -->
+  <div class="filterbar">
+    <span class="fb-label">Filtrar</span>
+    <button class="filter-btn active" data-filter="all">Todos</button>
+    <button class="filter-btn" data-filter="fluidos">Fluidos</button>
+    <button class="filter-btn" data-filter="termo">Termodinámica</button>
+    <button class="filter-btn" data-filter="ready">Disponibles</button>
+    <span class="fb-count" id="fb-count">11 prácticas</span>
+  </div>
+
+  <!-- ===== LAB 0 — Featured banner ===== -->
+  <article class="lab-zero" data-lab="00" data-status="ready">
+    <div class="lz-plate">
+      <svg class="sch" width="92" height="104" viewBox="0 0 92 104">
+        <!-- back sheet -->
+        <rect x="20" y="14" width="54" height="74" rx="2" fill="rgba(245,241,232,0.10)" stroke="#e0b651" stroke-width="1.2"/>
+        <!-- front sheet (report) with folded corner -->
+        <path d="M 14 24 L 52 24 L 64 36 L 64 92 L 14 92 Z" fill="#fbf8f0" stroke="#142036" stroke-width="1.2"/>
+        <path d="M 52 24 L 52 36 L 64 36" fill="none" stroke="#142036" stroke-width="1.2"/>
+        <!-- text lines -->
+        <line x1="22" y1="46" x2="56" y2="46" stroke="#5a6479" stroke-width="2"/>
+        <line x1="22" y1="54" x2="56" y2="54" stroke="#b8860b" stroke-width="2"/>
+        <line x1="22" y1="62" x2="48" y2="62" stroke="#8a93a4" stroke-width="1.4"/>
+        <line x1="22" y1="70" x2="56" y2="70" stroke="#8a93a4" stroke-width="1.4"/>
+        <line x1="22" y1="78" x2="44" y2="78" stroke="#8a93a4" stroke-width="1.4"/>
+      </svg>
+    </div>
+    <div class="lz-body">
+      <div class="lz-eyebrow">Empieza aquí · Antes del primer laboratorio</div>
+      <h3>Cómo escribir un informe de laboratorio</h3>
+      <p>Las siete secciones de un informe, qué función cumple cada una, y ejemplos de lo que funciona y lo que no. Léelo antes de tu primera práctica.</p>
+    </div>
+    <div class="lz-cta">
+      <a class="btn-open" data-url="" target="_blank" rel="noopener">Abrir guía</a>
+      <button class="btn-edit-url" data-lab-edit="00">✎ URL</button>
+    </div>
+  </article>
+
+  <!-- ===== PART I ===== -->
+  <div class="category-divider" data-cat-divider="fluidos">Parte I · Mecánica de fluidos</div>
+  <div class="plate-grid" data-grid="fluidos">
+
+    <!-- I Elasticidad -->
+    <article class="lab-card" data-lab="01" data-cat="fluidos" data-status="ready">
+      <div class="plate">
+        <span class="plate-num">I</span><span class="plate-tag tag-ready">Disponible</span>
+        <svg class="sch" width="130" height="130" viewBox="0 0 130 130">
+          <line class="l" x1="38" y1="16" x2="78" y2="16"/>
+          <path class="l" d="M 58 16 C 48 24, 68 30, 58 38 C 48 46, 68 52, 58 60 C 50 66, 62 70, 58 74"/>
+          <rect class="mass" x="46" y="74" width="24" height="18" rx="1"/>
+          <line class="lt" x1="68" y1="83" x2="74" y2="83"/>
+          <line class="lt" x1="92" y1="16" x2="92" y2="100"/>
+          <line class="lt" x1="87" y1="28" x2="92" y2="28"/><line class="lt" x1="87" y1="44" x2="92" y2="44"/>
+          <line class="lt" x1="87" y1="60" x2="92" y2="60"/><line class="lt" x1="87" y1="76" x2="92" y2="76"/>
+          <line class="lt" x1="87" y1="92" x2="92" y2="92"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Elasticidad</h3>
+        <p class="model">$\sigma = E\,\varepsilon$ · histéresis y módulo de Young</p>
+        <div class="meta">
+          <span><span class="k">Análisis</span>Lineal segmentado</span>
+          <span><span class="k">Gráficas</span>2</span>
+        </div>
+        <div class="card-cta">
+          <a class="btn-open" data-url="" target="_blank" rel="noopener">Abrir</a>
+          <button class="btn-edit-url" data-lab-edit="01">✎ URL</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- II Densidades -->
+    <article class="lab-card" data-lab="02" data-cat="fluidos" data-status="ready">
+      <div class="plate">
+        <span class="plate-num">II</span><span class="plate-tag tag-ready">Disponible</span>
+        <svg class="sch" width="130" height="130" viewBox="0 0 130 130">
+          <path class="l" d="M 42 24 L 42 104 Q 42 110 48 110 L 70 110 Q 76 110 76 104 L 76 24"/>
+          <rect class="water" x="44" y="54" width="30" height="56"/>
+          <line class="lt" x1="44" y1="54" x2="74" y2="54"/>
+          <rect class="cyl" x="52" y="68" width="14" height="20" rx="1" transform="rotate(12 59 78)"/>
+          <line class="lt" x1="44" y1="66" x2="50" y2="66"/><line class="lt" x1="44" y1="80" x2="50" y2="80"/>
+          <line class="lt" x1="44" y1="94" x2="50" y2="94"/>
+          <line class="lt" x1="68" y1="40" x2="74" y2="40"/><line class="lt" x1="68" y1="48" x2="74" y2="48"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Densidades</h3>
+        <p class="model">$\rho = m/V$ · sólidos y fluidos, propagación de error</p>
+        <div class="meta">
+          <span><span class="k">Análisis</span>Estadístico</span>
+          <span><span class="k">Medidas</span>8 valores</span>
+        </div>
+        <div class="card-cta">
+          <a class="btn-open" data-url="" target="_blank" rel="noopener">Abrir</a>
+          <button class="btn-edit-url" data-lab-edit="02">✎ URL</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- III Manometría -->
+    <article class="lab-card" data-lab="03" data-cat="fluidos" data-status="ready">
+      <div class="plate">
+        <span class="plate-num">III</span><span class="plate-tag tag-ready">Disponible</span>
+        <svg class="sch" width="130" height="150" viewBox="0 0 130 150">
+          <rect class="panel" x="16" y="14" width="50" height="120" rx="2"/>
+          <path class="l" d="M 28 22 L 28 112 Q 28 120 36 120 L 50 120 Q 58 120 58 112 L 58 22"/>
+          <rect class="water" x="30" y="74" width="26" height="46"/>
+          <line class="lt" x1="30" y1="74" x2="43" y2="74"/><line class="lt" x1="45" y1="60" x2="56" y2="60"/>
+          <line class="l" x1="43" y1="26" x2="43" y2="116" stroke-width="1"/>
+          <line class="lt" x1="39" y1="36" x2="43" y2="36"/><line class="lt" x1="39" y1="50" x2="43" y2="50"/>
+          <line class="lt" x1="39" y1="64" x2="43" y2="64"/><line class="lt" x1="39" y1="78" x2="43" y2="78"/>
+          <line class="lt" x1="39" y1="92" x2="43" y2="92"/><line class="lt" x1="39" y1="106" x2="43" y2="106"/>
+          <path class="l" d="M 58 30 L 88 30 L 88 62"/>
+          <path class="l" d="M 76 64 L 78 122 Q 78 128 84 128 L 110 128 Q 116 128 116 122 L 118 64"/>
+          <rect class="gly" x="79" y="82" width="38" height="46"/>
+          <line class="lt" x1="79" y1="82" x2="117" y2="82"/>
+          <line class="l" x1="88" y1="62" x2="88" y2="116"/>
+          <circle class="accent" cx="88" cy="114" r="4"/><circle class="accent" cx="88" cy="106" r="2.5" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Manometría</h3>
+        <p class="model">$h_{\text{man}} = \rho_r\,h$ · gravedad específica</p>
+        <div class="meta">
+          <span><span class="k">Análisis</span>Lineal</span>
+          <span><span class="k">Fluidos</span>2</span>
+        </div>
+        <div class="card-cta">
+          <a class="btn-open" data-url="" target="_blank" rel="noopener">Abrir</a>
+          <button class="btn-edit-url" data-lab-edit="03">✎ URL</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- IV Flotación -->
+    <article class="lab-card" data-lab="04" data-cat="fluidos" data-status="ready">
+      <div class="plate">
+        <span class="plate-num">IV</span><span class="plate-tag tag-ready">Disponible</span>
+        <svg class="sch" width="130" height="130" viewBox="0 0 130 130">
+          <line class="l" x1="65" y1="16" x2="65" y2="44"/>
+          <rect x="48" y="10" width="34" height="7" rx="1" fill="#b4a888" stroke="#142036" stroke-width="1.2"/>
+          <rect class="cyl" x="55" y="44" width="20" height="34" rx="1"/>
+          <path class="l" d="M 34 72 L 36 106 Q 36 112 42 112 L 88 112 Q 94 112 94 106 L 96 72"/>
+          <rect class="water" x="38" y="84" width="56" height="28"/>
+          <line class="l" x1="38" y1="84" x2="94" y2="84" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Flotación</h3>
+        <p class="model">$T/g = m_{\text{cil}} - \rho_f \pi r^2 h$ · Arquímedes</p>
+        <div class="meta">
+          <span><span class="k">Análisis</span>Lineal</span>
+          <span><span class="k">Fluidos</span>3 (1 sim)</span>
+        </div>
+        <div class="card-cta">
+          <a class="btn-open" data-url="" target="_blank" rel="noopener">Abrir</a>
+          <button class="btn-edit-url" data-lab-edit="04">✎ URL</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- V Torricelli -->
+    <article class="lab-card" data-lab="05" data-cat="fluidos" data-status="ready">
+      <div class="plate">
+        <span class="plate-num">V</span><span class="plate-tag tag-ready">Disponible</span>
+        <svg class="sch" width="130" height="130" viewBox="0 0 130 130">
+          <path class="l" d="M 26 26 L 26 88 L 66 88 L 66 26"/>
+          <rect class="water" x="28" y="40" width="36" height="48"/>
+          <line class="l" x1="28" y1="40" x2="64" y2="40" stroke-width="1"/>
+          <path d="M 66 64 Q 88 64 104 96" fill="none" stroke="#8b3a2f" stroke-width="2"/>
+          <line class="lt" x1="66" y1="88" x2="104" y2="88"/>
+          <line class="dash" x1="104" y1="64" x2="104" y2="96"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Torricelli</h3>
+        <p class="model">$v = \sqrt{2gh}$ · chorro y tiro parabólico</p>
+        <div class="meta">
+          <span><span class="k">Análisis</span>No lineal</span>
+          <span><span class="k">Orificios</span>3–5</span>
+        </div>
+        <div class="card-cta">
+          <a class="btn-open" data-url="" target="_blank" rel="noopener">Abrir</a>
+          <button class="btn-edit-url" data-lab-edit="05">✎ URL</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- VI Stokes -->
+    <article class="lab-card" data-lab="06" data-cat="fluidos" data-status="ready">
+      <div class="plate">
+        <span class="plate-num">VI</span><span class="plate-tag tag-ready">Disponible</span>
+        <svg class="sch" width="130" height="130" viewBox="0 0 130 130">
+          <rect class="l" x="50" y="14" width="30" height="102" rx="3"/>
+          <rect class="gly" x="52" y="18" width="26" height="96"/>
+          <circle class="sphere" cx="65" cy="40" r="7"/>
+          <line class="dash" x1="65" y1="50" x2="65" y2="84"/>
+          <circle class="accent" cx="65" cy="96" r="7"/>
+          <path class="accent" d="M 61 88 L 65 84 L 69 88 Z"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Ley de Stokes</h3>
+        <p class="model">$v_t \propto r^2$ · velocidad terminal en glicerina</p>
+        <div class="meta">
+          <span><span class="k">Análisis</span>No lineal</span>
+          <span><span class="k">Esferas</span>4–6</span>
+        </div>
+        <div class="card-cta">
+          <a class="btn-open" data-url="" target="_blank" rel="noopener">Abrir</a>
+          <button class="btn-edit-url" data-lab-edit="06">✎ URL</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- ===== PART II ===== -->
+  <div class="category-divider" data-cat-divider="termo">Parte II · Calorimetría y termodinámica</div>
+  <div class="plate-grid" data-grid="termo">
+
+    <!-- VII Dilatación -->
+    <article class="lab-card" data-lab="07" data-cat="termo" data-status="ready">
+      <div class="plate">
+        <span class="plate-num">VII</span><span class="plate-tag tag-ready">Disponible</span>
+        <svg class="sch" width="130" height="150" viewBox="0 0 130 150">
+          <rect class="l" x="14" y="56" width="8" height="34" fill="#5a6479"/>
+          <line class="lt" x1="14" y1="58" x2="10" y2="62"/><line class="lt" x1="14" y1="66" x2="10" y2="70"/>
+          <line class="lt" x1="14" y1="74" x2="10" y2="78"/><line class="lt" x1="14" y1="82" x2="10" y2="86"/>
+          <rect class="cyl" x="22" y="66" width="62" height="12" rx="1"/>
+          <path class="l" d="M 30 66 L 30 50 L 24 50"/><path class="l" d="M 44 66 L 44 50 L 50 50"/>
+          <rect class="hot" x="20" y="46" width="6" height="8"/>
+          <circle class="l" cx="100" cy="72" r="14" fill="#fbf8f0"/>
+          <circle class="lt" cx="100" cy="72" r="14"/>
+          <line class="l" x1="100" y1="72" x2="106" y2="63"/>
+          <circle class="accent" cx="100" cy="72" r="2"/>
+          <line class="l" x1="84" y1="72" x2="86" y2="72"/>
+          <line class="accent" x1="60" y1="92" x2="78" y2="92" stroke="#8b3a2f" stroke-width="1.5"/>
+          <path class="accent" d="M 78 92 L 73 89 L 73 95 Z"/>
+          <text x="30" y="108" font-family="Fraunces,Georgia" font-size="10" fill="#5a6479" font-style="italic">ΔL al calentar</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Dilatación térmica</h3>
+        <p class="model">$\varepsilon = \alpha\,\Delta T$ · coeficiente de dilatación</p>
+        <div class="meta">
+          <span><span class="k">Análisis</span>Lineal</span>
+          <span><span class="k">Materiales</span>1–2</span>
+        </div>
+        <div class="card-cta">
+          <a class="btn-open" data-url="" target="_blank" rel="noopener">Abrir</a>
+          <button class="btn-edit-url" data-lab-edit="07">✎ URL</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- VIII Equivalente mecánico -->
+    <article class="lab-card" data-lab="08" data-cat="termo" data-status="ready">
+      <div class="plate">
+        <span class="plate-num">VIII</span><span class="plate-tag tag-ready">Disponible</span>
+        <svg class="sch" width="130" height="130" viewBox="0 0 130 130">
+          <circle class="cyl" cx="64" cy="56" r="22"/>
+          <circle class="lt" cx="64" cy="56" r="14" fill="none"/>
+          <path class="l" d="M 42 56 A 22 22 0 0 1 86 56" fill="none"/>
+          <line class="l" x1="42" y1="56" x2="42" y2="24"/>
+          <rect class="l" x="35" y="12" width="14" height="12" rx="1"/>
+          <line class="lt" x1="42" y1="12" x2="42" y2="6"/>
+          <line class="l" x1="86" y1="56" x2="86" y2="96"/>
+          <rect class="mass" x="77" y="96" width="18" height="20" rx="1"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Equivalente mecánico</h3>
+        <p class="model">$Q = W/J$ · $J \approx 4{,}186$ J/cal</p>
+        <div class="meta">
+          <span><span class="k">Análisis</span>Lineal + cruce</span>
+          <span><span class="k">Material</span>Cu o Al</span>
+        </div>
+        <div class="card-cta">
+          <a class="btn-open" data-url="" target="_blank" rel="noopener">Abrir</a>
+          <button class="btn-edit-url" data-lab-edit="08">✎ URL</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- IX Calorimetría -->
+    <article class="lab-card" data-lab="09" data-cat="termo" data-status="ready">
+      <div class="plate">
+        <span class="plate-num">IX</span><span class="plate-tag tag-ready">Disponible</span>
+        <svg class="sch" width="130" height="130" viewBox="0 0 130 130">
+          <path class="l" d="M 38 40 L 42 104 Q 42 110 48 110 L 80 110 Q 86 110 86 104 L 90 40"/>
+          <path class="lt" d="M 48 44 L 51 100 L 77 100 L 80 44"/>
+          <rect class="hot" x="49" y="64" width="30" height="36"/>
+          <line class="lt" x1="49" y1="64" x2="79" y2="64"/>
+          <line class="l" x1="68" y1="28" x2="68" y2="80"/>
+          <circle class="accent" cx="68" cy="84" r="5"/>
+          <line class="l" x1="36" y1="40" x2="92" y2="40"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Calorimetría</h3>
+        <p class="model">$\sum m_i c_i \Delta T_i = 0$ · calor específico</p>
+        <div class="meta">
+          <span><span class="k">Análisis</span>Estadístico</span>
+          <span><span class="k">Etapas</span>2</span>
+        </div>
+        <div class="card-cta">
+          <a class="btn-open" data-url="" target="_blank" rel="noopener">Abrir</a>
+          <button class="btn-edit-url" data-lab-edit="09">✎ URL</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- X Conductividad -->
+    <article class="lab-card" data-lab="10" data-cat="termo" data-status="ready">
+      <div class="plate">
+        <span class="plate-num">X</span><span class="plate-tag tag-ready">Disponible</span>
+        <svg class="sch" width="130" height="150" viewBox="0 0 130 150">
+          <rect class="l" x="42" y="14" width="46" height="26" rx="2"/>
+          <rect class="hot" x="44" y="22" width="42" height="16"/>
+          <line class="lt" x1="44" y1="22" x2="86" y2="22"/>
+          <rect class="l" x="42" y="110" width="46" height="26" rx="2"/>
+          <rect class="cold" x="44" y="120" width="42" height="14"/>
+          <line class="lt" x1="44" y1="120" x2="86" y2="120"/>
+          <rect class="cyl" x="60" y="40" width="10" height="70" rx="1"/>
+          <line class="lt" x1="60" y1="54" x2="50" y2="54"/><line class="lt" x1="60" y1="70" x2="50" y2="70"/>
+          <line class="lt" x1="60" y1="86" x2="50" y2="86"/><line class="lt" x1="60" y1="100" x2="50" y2="100"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Conductividad térmica</h3>
+        <p class="model">$\dot{Q} = -kA\,dT/dx$ · perfil y corriente de calor</p>
+        <div class="meta">
+          <span><span class="k">Análisis</span>Lineal + cruce</span>
+          <span><span class="k">Material</span>Cu y Al</span>
+        </div>
+        <div class="card-cta">
+          <a class="btn-open" data-url="" target="_blank" rel="noopener">Abrir</a>
+          <button class="btn-edit-url" data-lab-edit="10">✎ URL</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- XI Gases ideales -->
+    <article class="lab-card" data-lab="11" data-cat="termo" data-status="ready">
+      <div class="plate">
+        <span class="plate-num">XI</span><span class="plate-tag tag-ready">Disponible</span>
+        <svg class="sch" width="130" height="150" viewBox="0 0 130 150">
+          <path class="l" d="M 40 30 L 40 108 Q 40 118 50 118 L 74 118 Q 84 118 84 108 L 84 22"/>
+          <path class="l" d="M 54 30 L 54 104 L 70 104 L 70 22"/>
+          <line class="l" x1="38" y1="30" x2="56" y2="30"/>
+          <rect class="gly" x="40" y="32" width="14" height="22"/>
+          <line class="lt" x1="40" y1="54" x2="54" y2="54"/>
+          <text x="41" y="46" font-family="Fraunces,Georgia" font-size="8" fill="#5a6479" font-style="italic">gas</text>
+          <rect class="merc" x="40" y="54" width="14" height="50"/>
+          <rect class="merc" x="40" y="104" width="44" height="14"/>
+          <rect class="merc" x="70" y="64" width="14" height="54"/>
+          <line class="lt" x1="40" y1="54" x2="54" y2="54"/><line class="lt" x1="70" y1="64" x2="84" y2="64"/>
+          <line class="lt" x1="96" y1="54" x2="96" y2="64"/>
+          <line class="lt" x1="93" y1="54" x2="99" y2="54"/><line class="lt" x1="93" y1="64" x2="99" y2="64"/>
+          <text x="100" y="62" font-family="Fraunces,Georgia" font-size="9" fill="#8b3a2f" font-style="italic">Δh</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Ley de gases ideales</h3>
+        <p class="model">$PV = nRT$ · isotermas e isobáricos</p>
+        <div class="meta">
+          <span><span class="k">Análisis</span>No lineal</span>
+          <span><span class="k">Procesos</span>Isot. + isob.</span>
+        </div>
+        <div class="card-cta">
+          <a class="btn-open" data-url="" target="_blank" rel="noopener">Abrir</a>
+          <button class="btn-edit-url" data-lab-edit="11">✎ URL</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <footer class="colophon">
+    <div class="colophon-left"><strong>Colofón.</strong> Compendio compilado por Sergio Bravo Medina, Departamento de Física, PUJ. Cada práctica es un cuaderno HTML autocontenido que el estudiante completa durante la sesión y entrega como reporte único.</div>
+    <div class="colophon-right">Compilado · 2026 <button class="lock-btn" id="open-lock" title="Modo edición">◆ ed.</button></div>
+  </footer>
+
+</div>
+
+<!-- Editor panel -->
+<aside class="editor-panel" id="editor-panel">
+  <button class="ep-close" id="ep-close" title="Cerrar">×</button>
+  <h3>Edición de URLs</h3>
+  <div class="ep-aside">Modo profesor</div>
+  <p>Pegue aquí los enlaces de Brightspace para cada práctica. Use el panel JSON o la edición individual por botón en cada lámina. Los enlaces se guardan en este navegador.</p>
+  <div class="ep-divider-label">Edición rápida — JSON</div>
+  <div class="field-block"><label>URLs en formato JSON · llaves "01"…"11"</label><textarea id="json-editor" spellcheck="false"></textarea></div>
+  <div class="ep-actions"><button class="ep-btn primary" id="json-apply">Aplicar JSON</button><button class="ep-btn ghost" id="json-export">Exportar archivo</button></div>
+  <div class="ep-divider"></div>
+  <div class="ep-divider-label">Importar / restablecer</div>
+  <p style="font-size:12.5px;line-height:1.45;">Si otro profesor le envía un archivo JSON con las URLs, impórtelo aquí. Para empezar de nuevo, use «Restablecer».</p>
+  <div class="ep-actions"><input type="file" id="import-file" accept=".json" style="display:none"><button class="ep-btn ghost" id="import-trigger">Importar JSON</button><button class="ep-btn danger" id="reset-all">Restablecer todo</button></div>
+</aside>
+
+<!-- Modals -->
+<div class="modal-backdrop" id="modal-password">
+  <div class="modal">
+    <h4>Modo edición</h4><div class="modal-aside">Acceso restringido al profesor</div>
+    <p>Ingrese la clave de edición para habilitar la modificación de URLs.</p>
+    <input type="password" id="pw-input" placeholder="Clave" autocomplete="off">
+    <div class="err-msg" id="pw-err"></div>
+    <div class="modal-actions"><button class="ep-btn ghost" data-modal-close>Cancelar</button><button class="ep-btn primary" id="pw-submit">Entrar</button></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="modal-edit-url">
+  <div class="modal">
+    <h4>Editar URL</h4><div class="modal-aside" id="modal-edit-aside">Práctica —</div>
+    <p>Pegue la URL pública (o de Brightspace) de esta práctica.</p>
+    <input type="text" id="url-input" placeholder="https://…" autocomplete="off">
+    <div class="modal-actions"><button class="ep-btn ghost" data-modal-close>Cancelar</button><button class="ep-btn primary" id="url-submit">Guardar</button></div>
+  </div>
+</div>
+
+<script>
+/* === URL / editor logic (reused, validated) === */
+const STORAGE_KEY  = 'puj_flutermo_lab_urls_v1';
+const EDIT_PASSWORD = 'fluidos2026';  // CHANGE THIS
+const LAB_KEYS = ['00','01','02','03','04','05','06','07','08','09','10','11'];
+const LAB_NAMES = {'00':'Cómo escribir un informe','01':'Elasticidad','02':'Densidades','03':'Manometría','04':'Flotación','05':'Torricelli','06':'Ley de Stokes','07':'Dilatación térmica','08':'Equivalente mecánico del calor','09':'Calorimetría','10':'Conductividad térmica','11':'Ley de gases ideales'};
+/* Relative links to sibling files in the repo. Lowercase, hyphenated — GitHub Pages is case-sensitive. A stored URL (editor panel) overrides the matching default. */
+const DEFAULT_URLS = {'00':'lab00-informe.html','01':'lab01-elasticidad.html','02':'lab02-densidades.html','03':'lab03-manometria.html','04':'lab04-flotacion.html','05':'lab05-torricelli.html','06':'lab06-stokes.html','07':'lab07-dilatacion.html','08':'lab08-equivalente.html','09':'lab09-calorimetria.html','10':'lab10-conductividad.html','11':'lab11-gasideal.html'};
+
+function loadUrls(){try{const raw=localStorage.getItem(STORAGE_KEY);return raw?JSON.parse(raw)||{}:{};}catch(e){return {};}}
+function saveUrls(u){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(u));}catch(e){}}
+let urls=loadUrls();
+
+function applyUrls(){
+  for(const key of LAB_KEYS){
+    const btn=document.querySelector(`[data-lab="${key}"] .btn-open`);
+    if(!btn)continue;
+    const u=urls[key]||DEFAULT_URLS[key]||'';
+    const isZero=(key==='00');
+    btn.setAttribute('data-url',u);
+    if(u){btn.setAttribute('href',u);btn.textContent=isZero?'Abrir guía':'Abrir';}
+    else{btn.removeAttribute('href');btn.textContent=document.body.classList.contains('editor-mode')?'Pegar URL':'Próximamente';}
+  }
+  syncJsonEditor();
+}
+function syncJsonEditor(){const o={};for(const k of LAB_KEYS)o[k]=urls[k]||'';const el=document.getElementById('json-editor');if(el)el.value=JSON.stringify(o,null,2);}
+
+const SESSION_KEY='puj_flutermo_edit_session_v1';
+function isEditorMode(){return sessionStorage.getItem(SESSION_KEY)==='1';}
+function setEditorMode(on){if(on)sessionStorage.setItem(SESSION_KEY,'1');else sessionStorage.removeItem(SESSION_KEY);document.body.classList.toggle('editor-mode',!!on);document.getElementById('editor-panel').classList.toggle('open',!!on);applyUrls();}
+
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('[data-modal-close]').forEach(b=>b.addEventListener('click',()=>b.closest('.modal-backdrop').classList.remove('open')));
+document.querySelectorAll('.modal-backdrop').forEach(b=>b.addEventListener('click',e=>{if(e.target===b)b.classList.remove('open');}));
+
+document.getElementById('open-lock').addEventListener('click',()=>{
+  if(isEditorMode()){if(confirm('Salir del modo edición?'))setEditorMode(false);}
+  else{document.getElementById('pw-input').value='';document.getElementById('pw-err').textContent='';openModal('modal-password');setTimeout(()=>document.getElementById('pw-input').focus(),50);}
+});
+document.getElementById('pw-submit').addEventListener('click',tryPassword);
+document.getElementById('pw-input').addEventListener('keydown',e=>{if(e.key==='Enter')tryPassword();});
+function tryPassword(){const v=document.getElementById('pw-input').value;if(v===EDIT_PASSWORD){closeModal('modal-password');setEditorMode(true);}else{document.getElementById('pw-err').textContent='Clave incorrecta.';}}
+
+let currentEditKey=null;
+function openEditFor(key){currentEditKey=key;document.getElementById('modal-edit-aside').textContent=`Práctica ${key} · ${LAB_NAMES[key]}`;document.getElementById('url-input').value=urls[key]||'';openModal('modal-edit-url');setTimeout(()=>document.getElementById('url-input').focus(),50);}
+document.querySelectorAll('[data-lab-edit]').forEach(btn=>btn.addEventListener('click',()=>{if(!isEditorMode())return;openEditFor(btn.dataset.labEdit);}));
+document.querySelectorAll('.lab-card, .lab-zero').forEach(card=>{
+  const ob=card.querySelector('.btn-open');
+  if(!ob)return;
+  ob.addEventListener('click',e=>{if(document.body.classList.contains('editor-mode')&&!ob.getAttribute('data-url')){e.preventDefault();openEditFor(card.dataset.lab);}});
+});
+document.getElementById('url-submit').addEventListener('click',saveSingleUrl);
+document.getElementById('url-input').addEventListener('keydown',e=>{if(e.key==='Enter')saveSingleUrl();});
+function saveSingleUrl(){if(!currentEditKey)return;const u=document.getElementById('url-input').value.trim();if(u)urls[currentEditKey]=u;else delete urls[currentEditKey];saveUrls(urls);applyUrls();closeModal('modal-edit-url');}
+
+document.getElementById('json-apply').addEventListener('click',()=>{
+  try{const p=JSON.parse(document.getElementById('json-editor').value);if(typeof p!=='object'||!p)throw 0;const n={};for(const k of LAB_KEYS){const v=p[k];if(typeof v==='string'&&v.trim())n[k]=v.trim();}urls=n;saveUrls(urls);applyUrls();alert('URLs actualizadas.');}
+  catch(e){alert('JSON inválido.');}
+});
+document.getElementById('json-export').addEventListener('click',()=>{
+  const o={};for(const k of LAB_KEYS)o[k]=urls[k]||'';const blob=new Blob([JSON.stringify(o,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`lab-urls-puj-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},100);
+});
+document.getElementById('import-trigger').addEventListener('click',()=>document.getElementById('import-file').click());
+document.getElementById('import-file').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(typeof p!=='object'||!p)throw 0;const n={};for(const k of LAB_KEYS){const v=p[k];if(typeof v==='string'&&v.trim())n[k]=v.trim();}urls=n;saveUrls(urls);applyUrls();alert('URLs importadas.');}catch(err){alert('Archivo inválido.');}};
+  r.readAsText(f);e.target.value='';
+});
+document.getElementById('reset-all').addEventListener('click',()=>{if(!confirm('Esto borra todas las URLs guardadas en este navegador. ¿Continuar?'))return;urls={};saveUrls(urls);applyUrls();});
+document.getElementById('ep-close').addEventListener('click',()=>document.getElementById('editor-panel').classList.remove('open'));
+
+/* === Filter logic (new) === */
+let activeFilter='all';
+function applyFilter(f){
+  activeFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));
+  let visible=0;
+  document.querySelectorAll('.lab-card').forEach(card=>{
+    const cat=card.dataset.cat, status=card.dataset.status;
+    let show=false;
+    if(f==='all')show=true;
+    else if(f==='fluidos')show=(cat==='fluidos');
+    else if(f==='termo')show=(cat==='termo');
+    else if(f==='ready')show=(status==='ready');
+    card.classList.toggle('hidden',!show);
+    if(show)visible++;
+  });
+  // Hide a category divider + grid if no visible cards in it
+  ['fluidos','termo'].forEach(cat=>{
+    const grid=document.querySelector(`[data-grid="${cat}"]`);
+    const divider=document.querySelector(`[data-cat-divider="${cat}"]`);
+    const anyVisible=grid.querySelectorAll('.lab-card:not(.hidden)').length>0;
+    grid.style.display=anyVisible?'':'none';
+    divider.classList.toggle('hidden',!anyVisible);
+  });
+  const cnt=document.getElementById('fb-count');
+  cnt.textContent=`${visible} ${visible===1?'práctica':'prácticas'}`;
+}
+document.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.filter)));
+
+/* === Init === */
+applyUrls();
+if(isEditorMode()){document.body.classList.add('editor-mode');document.getElementById('editor-panel').classList.add('open');}
+applyFilter('all');
+
+/* === Render math === */
+function renderMath(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false});
+  }else{
+    setTimeout(renderMath,100);
+  }
+}
+renderMath();
+</script>
+</body>
+</html>

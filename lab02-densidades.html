@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bitácora de Laboratorio · Densidades · Fluidos y Termodinámica</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  /* === NEW PALETTE: deep navy + ochre + ivory === */
+  --paper:        #f5f1e8;
+  --paper-soft:   #ebe5d3;
+  --paper-card:   #fbf8f0;
+  --ink:          #142036;
+  --ink-soft:     #2f3e5a;
+  --ink-mid:      #5a6479;
+  --ink-faded:    #8a93a4;
+  --rule:         #c9c1ac;
+  --rule-soft:    #ddd5be;
+  --gold:         #b8860b;
+  --gold-soft:    #e0b651;
+  --gold-pale:    #f0d98a;
+  --rust:         #8b3a2f;
+  --rust-soft:    #c0816f;
+  --teal:         #1a5b6b;
+  --teal-soft:    #6ea0a8;
+  --plum:         #5d2e5f;
+  --plum-soft:    #a07ea2;
+  --good:         #2e6b3a;
+  --warn:         #b8860b;
+  --bad:          #8b2e1f;
+
+  --serif:    'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --sans:     'Inter Tight', system-ui, sans-serif;
+  --mono:     'JetBrains Mono', 'SF Mono', Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-feature-settings: 'ss01', 'ss02', 'liga', 'kern';
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 15% 5%, rgba(184,134,11,0.06) 0%, transparent 35%),
+    radial-gradient(circle at 85% 95%, rgba(20,32,54,0.05) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(139,58,47,0.03) 0%, transparent 60%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.shell { max-width: 1200px; margin: 0 auto; padding: 56px 36px 96px; }
+@media (max-width: 720px) { .shell { padding: 28px 16px 64px; } }
+
+/* === Masthead === */
+.masthead {
+  border-top: 4px double var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 22px 0 18px;
+  margin-bottom: 36px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 24px;
+  position: relative;
+}
+.masthead::before {
+  content: ""; position: absolute;
+  top: 8px; left: 0; right: 0;
+  height: 1px; background: var(--gold); opacity: 0.4;
+}
+.masthead .meta-left, .masthead .meta-right {
+  font-family: var(--sans); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.masthead .meta-right { text-align: right; }
+.masthead h1 {
+  font-family: var(--serif); font-weight: 800;
+  font-size: clamp(28px, 5vw, 46px); line-height: 1;
+  margin: 0; text-align: center;
+  letter-spacing: -0.02em; font-style: italic;
+  color: var(--ink);
+}
+.masthead h1 em {
+  font-weight: 500; font-style: normal;
+  display: block; font-size: 0.32em;
+  letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px;
+  font-family: var(--sans);
+}
+@media (max-width: 720px) {
+  .masthead { grid-template-columns: 1fr; text-align: center; }
+  .masthead .meta-right { text-align: center; }
+}
+
+/* === Lede === */
+.lede {
+  font-family: var(--serif);
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.55;
+  max-width: 64ch;
+  margin: 0 auto 48px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.lede .drop::first-letter {
+  font-size: 3.6em; float: left; line-height: 0.85;
+  padding: 6px 10px 0 0; font-weight: 800;
+  color: var(--gold); font-style: italic;
+}
+
+/* === Section blocks === */
+.section { margin-bottom: 56px; }
+
+.section-head {
+  display: flex; align-items: baseline; gap: 18px;
+  margin-bottom: 22px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+  position: relative;
+}
+.section-head::after {
+  content: ""; position: absolute;
+  bottom: -4px; left: 0;
+  width: 56px; height: 2px; background: var(--gold);
+}
+.section-num {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase;
+}
+.section-title {
+  font-family: var(--serif); font-weight: 700; font-size: 24px;
+  margin: 0; letter-spacing: -0.01em; color: var(--ink);
+}
+.section-aside {
+  margin-left: auto; font-family: var(--sans); font-size: 11px;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-faded);
+}
+
+/* === Big callouts === */
+.callout {
+  position: relative;
+  background: var(--paper-card);
+  border-radius: 4px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 12px 28px -22px rgba(20,32,54,0.25);
+  border: 1px solid var(--rule);
+}
+.callout::before {
+  content: ""; position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 5px; background: var(--callout-color, var(--gold));
+}
+.callout-head {
+  cursor: pointer;
+  padding: 18px 24px 18px 32px;
+  font-family: var(--sans); font-weight: 600;
+  font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase;
+  list-style: none;
+  display: flex; align-items: center; gap: 14px;
+  color: var(--ink); user-select: none;
+}
+.callout-head::-webkit-details-marker { display: none; }
+.callout-head .icon {
+  font-family: var(--serif); font-style: italic; font-weight: 700;
+  font-size: 22px; color: var(--callout-color, var(--gold));
+  width: 28px; text-align: center;
+}
+.callout-head .chev {
+  margin-left: auto; font-family: var(--mono);
+  font-size: 14px; color: var(--ink-faded); transition: transform 0.2s;
+}
+.callout[open] .callout-head .chev { transform: rotate(180deg); }
+.callout-body {
+  padding: 4px 32px 24px;
+  font-family: var(--serif);
+  font-size: 16.5px; line-height: 1.65; color: var(--ink-soft);
+}
+.callout-body ol, .callout-body ul { padding-left: 24px; margin: 8px 0; }
+.callout-body li { margin-bottom: 8px; }
+.callout-body p { margin: 10px 0; }
+.callout-body .equation-block {
+  text-align: center; margin: 18px 0; padding: 14px;
+  background: var(--paper-soft); border-radius: 3px; font-size: 17px;
+}
+.callout-body .note {
+  display: block;
+  background: rgba(184,134,11,0.10);
+  border-left: 3px solid var(--gold);
+  padding: 12px 18px; margin-top: 14px;
+  font-size: 14.5px; color: var(--ink); font-style: italic;
+}
+.callout-body .note.warn {
+  background: rgba(139,46,31,0.08);
+  border-left-color: var(--rust);
+}
+.callout.gold { --callout-color: var(--gold); }
+.callout.teal { --callout-color: var(--teal); }
+.callout.rust { --callout-color: var(--rust); }
+
+/* === Setup === */
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px; padding: 24px;
+  background: var(--paper-card);
+  border: 1px solid var(--rule); border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 8px 24px -18px rgba(20,32,54,0.2);
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-family: var(--sans); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+}
+.field label .hint {
+  font-weight: 400; text-transform: none; letter-spacing: 0;
+  color: var(--ink-faded); margin-left: 4px;
+}
+.field input[type=text],
+.field input[type=number] {
+  font-family: var(--mono); font-size: 15px;
+  padding: 9px 11px; border: 1px solid var(--rule);
+  background: var(--paper); border-radius: 2px; color: var(--ink);
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.field input:focus {
+  outline: none; border-color: var(--gold); background: white;
+  box-shadow: 0 0 0 3px rgba(184,134,11,0.12);
+}
+.field .pair {
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  gap: 6px; align-items: center;
+}
+.field .pair .pm { font-family: var(--mono); color: var(--ink-faded); font-size: 14px; }
+
+/* === Fluid panels === */
+.fluid-panels { display: flex; flex-direction: column; gap: 36px; }
+
+.fluid-panel {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-top: 5px solid var(--panel-accent, var(--gold));
+  border-radius: 4px;
+  padding: 28px 28px 30px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 14px 32px -22px rgba(20,32,54,0.25);
+  position: relative;
+}
+.fluid-panel.water    { --panel-accent: var(--teal); }
+.fluid-panel.alcohol  { --panel-accent: var(--rust); }
+.fluid-panel.mercury  { --panel-accent: var(--plum); }
+
+.fluid-panel.is-sim {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      var(--paper-card) 0,
+      var(--paper-card) 12px,
+      rgba(93,46,95,0.025) 12px,
+      rgba(93,46,95,0.025) 24px
+    );
+}
+.sim-banner {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 11px;
+  background: var(--plum); color: var(--paper);
+  font-family: var(--sans); font-weight: 600;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  border-radius: 2px; margin-bottom: 14px;
+}
+.sim-banner::before { content: "◆"; color: var(--gold-soft); }
+
+.panel-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; margin-bottom: 22px;
+}
+.panel-head h3 {
+  font-family: var(--serif); font-weight: 700; font-style: italic;
+  font-size: 28px; margin: 0; letter-spacing: -0.01em; color: var(--ink);
+}
+.panel-head h3 .label {
+  font-family: var(--sans); font-style: normal; font-weight: 600;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--panel-accent); display: block; margin-bottom: 3px;
+}
+.panel-head .ref {
+  font-family: var(--mono); font-size: 12px; color: var(--ink-mid); text-align: right;
+}
+.panel-head .ref strong { color: var(--ink); font-weight: 600; }
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(0, 1.3fr);
+  gap: 28px;
+}
+@media (max-width: 980px) { .panel-grid { grid-template-columns: 1fr; } }
+
+/* === Sim controls === */
+.sim-controls {
+  background: var(--paper-soft);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 16px 18px; margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px; align-items: end;
+}
+.sim-controls .field label { font-size: 10px; }
+.sim-controls .acquire {
+  font-family: var(--sans); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 9px 14px;
+  background: var(--plum); color: var(--paper);
+  border: none; border-radius: 2px; cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+  height: 38px;
+}
+.sim-controls .acquire:hover { background: var(--ink); }
+.sim-controls .acquire:active { transform: scale(0.98); }
+.sim-controls .acquire:disabled { background: var(--ink-faded); cursor: not-allowed; }
+
+/* === Sim schematic === */
+.sim-schematic {
+  background: linear-gradient(to bottom, var(--paper) 0%, var(--paper-soft) 100%);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) 1fr;
+  gap: 18px;
+  align-items: center;
+}
+.sim-schematic svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+}
+.sim-schematic .readout {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.sim-schematic .readout .label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faded);
+  display: block;
+  margin-top: 6px;
+}
+.sim-schematic .readout .value {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--ink);
+}
+.sim-schematic .readout .value .unit {
+  font-family: var(--mono);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--ink-faded);
+  margin-left: 3px;
+}
+.sim-schematic .readout .step {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--plum);
+  font-weight: 600;
+}
+
+/* SVG element styles */
+.sim-schematic .stand-line { stroke: var(--ink-soft); stroke-width: 2; }
+.sim-schematic .stand-base { fill: var(--ink-soft); }
+.sim-schematic .dyno-body  { fill: var(--paper-card); stroke: var(--ink); stroke-width: 1.2; }
+.sim-schematic .dyno-tick  { stroke: var(--ink-soft); stroke-width: 0.8; }
+.sim-schematic .dyno-needle { stroke: var(--rust); stroke-width: 2; transition: y 0.15s ease-out; }
+.sim-schematic .dyno-needle-head { fill: var(--rust); transition: cy 0.15s ease-out; }
+.sim-schematic .string     { stroke: var(--ink); stroke-width: 1; }
+.sim-schematic .cylinder   { fill: #b4a888; stroke: var(--ink-soft); stroke-width: 1.2; transition: y 0.15s ease-out, height 0.15s ease-out; }
+.sim-schematic .cylinder-cap { fill: #9c8f70; transition: y 0.15s ease-out; }
+.sim-schematic .beaker     { fill: none; stroke: var(--ink-soft); stroke-width: 1.4; }
+.sim-schematic .mercury    { fill: var(--plum); opacity: 0.7; transition: y 0.15s ease-out, height 0.15s ease-out; }
+.sim-schematic .mercury-surface { stroke: var(--plum); stroke-width: 1.2; opacity: 0.85; transition: y1 0.15s ease-out, y2 0.15s ease-out; }
+.sim-schematic .water-line { stroke-dasharray: 3 3; stroke: var(--ink-faded); stroke-width: 0.6; opacity: 0.5; }
+.sim-schematic .label-text { font-family: var(--sans); font-size: 8px; fill: var(--ink-faded); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* === Data table === */
+.data-block { display: flex; flex-direction: column; gap: 10px; }
+
+.data-table {
+  width: 100%; border-collapse: collapse;
+  font-family: var(--mono); font-size: 13.5px;
+}
+.data-table thead th {
+  font-family: var(--sans);
+  font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-soft);
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+.data-table thead th .katex { font-size: 16px; display: inline-block; }
+.data-table thead th[data-xerr-head] .katex,
+.data-table thead th[data-yerr-head] .katex { font-size: 17px; }
+.data-table thead th .unit {
+  display: block; font-family: var(--mono); font-weight: 400;
+  text-transform: none; letter-spacing: 0;
+  color: var(--ink-faded); font-size: 11px; margin-top: 2px;
+}
+.data-table thead th.idx { width: 32px; text-align: center; }
+.data-table thead th.act { width: 32px; }
+.data-table tbody td { padding: 0; border-bottom: 1px solid var(--rule-soft); }
+.data-table tbody td.idx {
+  text-align: center; color: var(--ink-faded);
+  font-size: 12px; width: 32px;
+}
+.data-table tbody td.act { text-align: center; width: 32px; }
+.data-table tbody input {
+  width: 100%; border: none; padding: 8px 6px; background: transparent;
+  font-family: var(--mono); font-size: 13.5px; color: var(--ink);
+  text-align: right;
+}
+.data-table tbody input.err { color: var(--ink-faded); font-size: 12px; }
+.data-table tbody input:focus { outline: none; background: rgba(184,134,11,0.10); }
+.data-table tbody input[readonly] { background: var(--paper-soft); cursor: default; }
+.data-table tbody tr:hover td { background: var(--paper-soft); }
+
+.row-del {
+  background: none; border: none; color: var(--ink-faded);
+  cursor: pointer; font-family: var(--mono);
+  font-size: 14px; padding: 2px 6px; border-radius: 2px;
+  transition: color 0.15s, background 0.15s;
+}
+.row-del:hover { color: var(--bad); background: rgba(139,46,31,0.10); }
+
+.table-actions {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+}
+.btn {
+  font-family: var(--sans); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 8px 13px;
+  border: 1px solid var(--rule); background: var(--paper);
+  color: var(--ink-soft); cursor: pointer;
+  border-radius: 2px; transition: all 0.15s;
+}
+.btn:hover {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+}
+.btn.primary {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+}
+.btn.primary:hover {
+  background: var(--gold); border-color: var(--gold); color: var(--ink);
+}
+.btn.ghost { border: 1px dashed var(--rule); }
+
+.err-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-faded); cursor: pointer; user-select: none;
+}
+.err-toggle input { margin: 0; cursor: pointer; }
+
+/* === Plot === */
+.plot-block { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.plot-frame {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 12px;
+  position: relative;
+  aspect-ratio: 4/3;
+  min-height: 280px;
+}
+.plot-frame.residual { aspect-ratio: 5/2; min-height: 130px; }
+.plot-frame svg { display: block; width: 100%; height: 100%; font-family: var(--mono); }
+
+.plot-frame .grid-line { stroke: var(--rule-soft); stroke-width: 0.6; }
+.plot-frame .axis-line { stroke: var(--ink); stroke-width: 1.2; }
+.plot-frame .tick-label { font-size: 10px; fill: var(--ink-soft); }
+.plot-frame .axis-title { font-size: 11px; fill: var(--ink); font-weight: 500; }
+.plot-frame .axis-title.italic {
+  font-family: var(--serif); font-style: italic; font-size: 13px;
+}
+.plot-frame .data-point {
+  fill: var(--panel-accent, var(--gold));
+  stroke: var(--paper-card); stroke-width: 1.4;
+}
+.plot-frame .errbar {
+  stroke: var(--panel-accent, var(--gold));
+  stroke-width: 1.1; opacity: 0.55;
+}
+.plot-frame .fit-line { stroke: var(--ink); stroke-width: 1.6; }
+.plot-frame .residual-zero { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 3; }
+.plot-frame .residual-bar { stroke: var(--panel-accent, var(--gold)); stroke-width: 1.5; }
+
+/* === Results card === */
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px 24px;
+  padding: 22px 24px;
+  margin-top: 20px;
+  background: var(--paper);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  position: relative;
+}
+.results::before, .results::after {
+  content: ""; position: absolute; left: 0; right: 0;
+  height: 1px; background: var(--gold); opacity: 0.5;
+}
+.results::before { top: -5px; }
+.results::after { bottom: -5px; }
+
+.result-cell { display: flex; flex-direction: column; gap: 4px; }
+.result-cell .key {
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faded);
+  display: flex; align-items: center; gap: 6px;
+}
+.result-cell .key .katex { font-size: 12px; color: var(--ink-soft); }
+.result-cell .val {
+  font-family: var(--serif); font-weight: 600; font-size: 22px;
+  color: var(--ink); letter-spacing: -0.01em; font-feature-settings: 'tnum';
+}
+.result-cell .val .unit {
+  font-family: var(--mono); font-size: 11px; font-weight: 400;
+  color: var(--ink-faded); margin-left: 4px;
+}
+.result-cell.error-cell .val.good { color: var(--good); }
+.result-cell.error-cell .val.warn { color: var(--warn); }
+.result-cell.error-cell .val.bad  { color: var(--bad); }
+
+.results .pending {
+  font-family: var(--serif); font-style: italic;
+  font-size: 18px; color: var(--ink-faded); font-weight: 400;
+}
+
+/* === Math strip === */
+.math-strip {
+  margin-top: 14px;
+  padding: 14px 20px;
+  background: var(--paper-soft);
+  border-left: 3px solid var(--panel-accent, var(--gold));
+  font-size: 14px; line-height: 1.7;
+  color: var(--ink-soft);
+  border-radius: 0 2px 2px 0;
+}
+.math-strip .math-row {
+  display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+}
+.math-strip .math-label {
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-faded); min-width: 110px;
+}
+
+/* === Comments === */
+.comments-wrap {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 24px 28px 24px 56px;
+  position: relative;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgba(20,32,54,0.06) 31px,
+      rgba(20,32,54,0.06) 32px
+    );
+  background-position: 0 60px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 8px 24px -18px rgba(20,32,54,0.2);
+}
+.comments-wrap::before {
+  content: ""; position: absolute;
+  top: 0; bottom: 0; left: 40px;
+  width: 1px; background: var(--rust); opacity: 0.4;
+}
+.comments-wrap .comments-intro {
+  font-family: var(--serif); font-style: italic;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+  font-size: 15px; line-height: 1.6;
+}
+.comments-wrap textarea {
+  width: 100%; min-height: 200px;
+  border: none; background: transparent;
+  font-family: var(--serif); font-size: 16px; line-height: 32px;
+  color: var(--ink); resize: vertical;
+  padding: 0;
+}
+.comments-wrap textarea:focus { outline: none; }
+.comments-wrap .meta {
+  margin-top: 12px;
+  font-family: var(--sans); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-faded); text-align: right;
+}
+
+/* === Questions === */
+.questions {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--gold);
+  padding: 24px 30px;
+  border-radius: 0 4px 4px 0;
+}
+.questions ol {
+  font-family: var(--serif); font-size: 16.5px; line-height: 1.65;
+  margin: 0; padding-left: 24px; counter-reset: q;
+}
+.questions li {
+  margin-bottom: 22px; list-style: none;
+  position: relative; counter-increment: q;
+}
+.questions li::before {
+  content: counter(q, lower-roman) ".";
+  font-family: var(--serif); font-style: italic;
+  position: absolute; left: -28px;
+  color: var(--gold); font-weight: 700;
+}
+.questions textarea {
+  width: 100%; margin-top: 10px;
+  padding: 11px 13px;
+  border: 1px solid var(--rule);
+  background: var(--paper); border-radius: 2px;
+  font-family: var(--serif); font-size: 15px; line-height: 1.55;
+  color: var(--ink); resize: vertical; min-height: 70px;
+}
+.questions textarea:focus {
+  outline: none; border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184,134,11,0.12);
+}
+
+/* === Footer === */
+.footer-actions {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  justify-content: center; margin-top: 48px;
+  padding-top: 30px;
+  border-top: 4px double var(--ink);
+  position: relative;
+}
+.footer-actions::before {
+  content: ""; position: absolute;
+  top: -8px; left: 0; right: 0;
+  height: 1px; background: var(--gold); opacity: 0.4;
+}
+.footer-actions .btn { padding: 11px 20px; font-size: 12px; }
+
+.colophon {
+  text-align: center; margin-top: 36px;
+  font-family: var(--sans); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-faded);
+}
+.colophon span { color: var(--gold); font-weight: 600; }
+
+@media print {
+  body { background: white; }
+  .table-actions, .footer-actions, .row-del, .btn,
+  .sim-controls .acquire { display: none !important; }
+  .fluid-panel, .comments-wrap, .questions { break-inside: avoid; box-shadow: none; }
+  .callout:not([open]) .callout-head .chev { display: none; }
+}
+</style>
+<style>
+/* === Density-lab specific additions === */
+.method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.input-card {
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 3px;
+  padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;
+}
+.input-card h4 {
+  font-family: var(--sans); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft);
+  margin: 0 0 2px; padding-bottom: 8px; border-bottom: 1px solid var(--rule-soft);
+}
+.input-card .field .pair { grid-template-columns: 1fr auto 0.85fr; }
+.input-card .field input.err { font-size: 13px; color: var(--ink-faded); }
+.geom-toggle {
+  display: flex; gap: 0; border: 1px solid var(--rule); border-radius: 2px;
+  overflow: hidden; margin-bottom: 4px; width: fit-content;
+}
+.geom-toggle button {
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 7px 14px; border: none; background: var(--paper);
+  color: var(--ink-soft); cursor: pointer; transition: all 0.15s;
+}
+.geom-toggle button.active { background: var(--ink); color: var(--paper); }
+.geom-fields { display: none; }
+.geom-fields.active { display: contents; }
+.result-line {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; padding: 12px 16px; margin-top: 4px;
+  background: var(--paper-soft); border-left: 3px solid var(--panel-accent, var(--gold));
+  border-radius: 0 2px 2px 0;
+}
+.result-line .rho-val {
+  font-family: var(--serif); font-weight: 600; font-size: 20px;
+  color: var(--ink); font-feature-settings: 'tnum';
+}
+.result-line .rho-val.pending { font-style: italic; color: var(--ink-faded); font-size: 16px; }
+.result-line .rho-val .unit { font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--ink-faded); margin-left: 4px; }
+.result-line .err-pct { font-family: var(--mono); font-size: 12px; text-align: right; }
+.result-line .err-pct .label {
+  font-family: var(--sans); font-size: 9px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faded); display: block;
+}
+.err-pct .pct.good { color: var(--good); }
+.err-pct .pct.warn { color: var(--warn); }
+.err-pct .pct.bad  { color: var(--bad); }
+.ref-pick {
+  font-family: var(--mono); font-size: 12px; padding: 6px 8px;
+  border: 1px solid var(--rule); background: var(--paper); border-radius: 2px;
+  color: var(--ink); width: 100%;
+}
+.summary-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 13px; }
+.summary-table th {
+  font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-soft); text-align: left;
+  padding: 9px 10px; border-bottom: 2px solid var(--ink);
+}
+.summary-table td { padding: 9px 10px; border-bottom: 1px solid var(--rule-soft); }
+.summary-table td.method { font-family: var(--serif); font-style: italic; color: var(--ink-soft); }
+.summary-table td .pct.good { color: var(--good); } .summary-table td .pct.warn { color: var(--warn); } .summary-table td .pct.bad { color: var(--bad); }
+.summary-table tbody tr:hover td { background: var(--paper-soft); }
+.note-inline {
+  display: block; background: rgba(184,134,11,0.10); border-left: 3px solid var(--gold);
+  padding: 10px 14px; margin: 8px 0 0; font-size: 13px; color: var(--ink); font-style: italic;
+  font-family: var(--serif); border-radius: 0 2px 2px 0;
+}
+.note-inline.warn { background: rgba(139,46,31,0.08); border-left-color: var(--rust); }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ==================== MASTHEAD ==================== -->
+  <header class="masthead">
+    <div class="meta-left">
+      Pontificia Universidad Javeriana<br>
+      Depto. de Física
+    </div>
+    <h1>
+      <em>Bitácora de Laboratorio</em>
+      Densidades
+    </h1>
+    <div class="meta-right">
+      Fluidos y Termodinámica<br>
+      Laboratorio N.º 2
+    </div>
+  </header>
+
+  <p class="lede">
+    <span class="drop">Ocho</span> densidades, cinco métodos. Sólidos por dimensión directa y por
+    desplazamiento; fluidos por picnómetro y por densímetro. Cada celda calcula en vivo
+    <em>ρ</em> con su incertidumbre propagada y la compara contra un valor de referencia.
+    El objetivo no es solo el número: es ver de dónde sale el error y por qué dos métodos
+    sobre el mismo objeto rara vez coinciden a la perfección.
+  </p>
+
+  <!-- ==================== CALLOUTS ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">00 / Marco</span>
+      <h2 class="section-title">Antes de empezar</h2>
+      <span class="section-aside">Lea los tres bloques</span>
+    </div>
+
+    <details class="callout gold" open>
+      <summary class="callout-head"><span class="icon">i</span> Objetivos <span class="chev">▾</span></summary>
+      <div class="callout-body">
+        <ol>
+          <li>Entender el significado de la densidad y su utilización en la física.</li>
+          <li>Usar diferentes métodos para la determinación de densidades de sólidos y líquidos.</li>
+          <li>Aplicar adecuadamente la propagación del error para comparar los datos experimentales obtenidos.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="callout teal">
+      <summary class="callout-head"><span class="icon">»</span> Procedimiento <span class="chev">▾</span></summary>
+      <div class="callout-body">
+        <p>Se obtendrán <strong>8 densidades</strong> así:</p>
+        <ol>
+          <li><strong>Objeto regular (dimensiones):</strong> medir sus dimensiones para el volumen y su masa con la balanza. Aquí se ofrecen dos geometrías: caja ($l\,w\,h$) o cilindro ($\pi r^2 h$).</li>
+          <li><strong>Objeto regular (desplazamiento):</strong> mismo objeto, volumen por probeta graduada.</li>
+          <li><strong>Objeto irregular (desplazamiento):</strong> volumen por el líquido desplazado; masa con balanza.</li>
+          <li><strong>4 y 5 — Picnómetro:</strong> masa del picnómetro vacío y lleno para un volumen fijo de 25 ml de agua y de alcohol.</li>
+          <li><strong>6, 7 y 8 — Densímetro:</strong> lectura directa de la densidad de agua, alcohol y glicerina.</li>
+        </ol>
+        <span class="note warn">El alcohol utilizado está al 70 %. No espere la densidad del etanol puro: el valor de referencia editable ya viene ajustado, pero verifíquelo.</span>
+      </div>
+    </details>
+
+    <details class="callout rust">
+      <summary class="callout-head"><span class="icon">∂</span> Modelo y propagación <span class="chev">▾</span></summary>
+      <div class="callout-body">
+        <p>La densidad es $\rho = m/V$. La incertidumbre se propaga en cuadratura a partir de las de $m$ y $V$:</p>
+        <div class="equation-block">$$\frac{\delta\rho}{\rho} = \sqrt{\left(\frac{\delta m}{m}\right)^2 + \left(\frac{\delta V}{V}\right)^2}$$</div>
+        <p>El volumen y su error dependen del método:</p>
+        <ul>
+          <li><strong>Caja:</strong> $V = l\,w\,h$, con $\dfrac{\delta V}{V} = \sqrt{(\delta l/l)^2+(\delta w/w)^2+(\delta h/h)^2}$.</li>
+          <li><strong>Cilindro:</strong> $V = \pi r^2 h$, con $\dfrac{\delta V}{V} = \sqrt{(2\,\delta r/r)^2+(\delta h/h)^2}$.</li>
+          <li><strong>Desplazamiento:</strong> $V$ y $\delta V$ se leen directamente de la probeta.</li>
+          <li><strong>Picnómetro:</strong> $m=m_{\rm lleno}-m_{\rm vac\acute io}$, $\delta m=\sqrt{\delta m_{\rm lleno}^2+\delta m_{\rm vac\acute io}^2}$; $V=25\,$ml fijo (puede darle una tolerancia).</li>
+          <li><strong>Densímetro:</strong> lectura directa de $\rho$ y su error; no hay $m$ ni $V$.</li>
+        </ul>
+        <span class="note">Unidades: las entradas van en mm, g y ml como en la práctica; el resultado se reporta en kg/m³. Un objeto regular medido por dos vías (dimensión y desplazamiento) debería dar densidades compatibles dentro de las barras de error — si no, esa discrepancia <em>es</em> el hallazgo a discutir.</span>
+      </div>
+    </details>
+  </section>
+
+  <!-- ==================== SÓLIDOS ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">01 / Sólidos</span>
+      <h2 class="section-title">Densidad de sólidos</h2>
+      <span class="section-aside">ρ₁ · ρ₂ · ρ₃</span>
+    </div>
+
+    <div class="fluid-panels">
+
+      <!-- OBJETO REGULAR -->
+      <div class="fluid-panel water">
+        <div class="panel-head">
+          <h3><span class="label">Objeto regular</span>Masa común + dos volúmenes</h3>
+          <div class="ref">ρ₁ por dimensión · ρ₂ por desplazamiento</div>
+        </div>
+        <div class="method-grid">
+
+          <div class="input-card">
+            <h4>Masa del objeto</h4>
+            <div class="field">
+              <label>Masa <span class="hint">(g)</span></label>
+              <div class="pair">
+                <input type="number" step="any" data-k="reg_m" placeholder="m">
+                <span class="pm">±</span>
+                <input type="number" step="any" class="err" data-k="reg_m_e" placeholder="δm">
+              </div>
+            </div>
+            <p style="font-family:var(--sans);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-faded);margin:0">Esta masa alimenta ρ₁ y ρ₂</p>
+          </div>
+
+          <div class="input-card">
+            <h4>ρ₁ — Volumen por dimensión</h4>
+            <div class="geom-toggle" data-geom="reg">
+              <button class="active" data-shape="box">Caja l·w·h</button>
+              <button data-shape="cyl">Cilindro πr²h</button>
+            </div>
+            <div class="geom-fields active" data-shape-fields="box">
+              <div class="field"><label>Largo l <span class="hint">(mm)</span></label><div class="pair"><input type="number" step="any" data-k="reg_l" placeholder="l"><span class="pm">±</span><input type="number" step="any" class="err" data-k="reg_l_e" placeholder="δl"></div></div>
+              <div class="field"><label>Ancho w <span class="hint">(mm)</span></label><div class="pair"><input type="number" step="any" data-k="reg_w" placeholder="w"><span class="pm">±</span><input type="number" step="any" class="err" data-k="reg_w_e" placeholder="δw"></div></div>
+              <div class="field"><label>Alto h <span class="hint">(mm)</span></label><div class="pair"><input type="number" step="any" data-k="reg_h" placeholder="h"><span class="pm">±</span><input type="number" step="any" class="err" data-k="reg_h_e" placeholder="δh"></div></div>
+            </div>
+            <div class="geom-fields" data-shape-fields="cyl">
+              <div class="field"><label>Radio r <span class="hint">(mm)</span></label><div class="pair"><input type="number" step="any" data-k="reg_r" placeholder="r"><span class="pm">±</span><input type="number" step="any" class="err" data-k="reg_r_e" placeholder="δr"></div></div>
+              <div class="field"><label>Altura H <span class="hint">(mm)</span></label><div class="pair"><input type="number" step="any" data-k="reg_ch" placeholder="H"><span class="pm">±</span><input type="number" step="any" class="err" data-k="reg_ch_e" placeholder="δH"></div></div>
+            </div>
+            <div class="result-line" data-result="rho1">
+              <span class="rho-val pending">—</span>
+              <span class="err-pct"><span class="label">% error</span><span class="pct">—</span></span>
+            </div>
+          </div>
+
+          <div class="input-card">
+            <h4>ρ₂ — Volumen por desplazamiento</h4>
+            <div class="field"><label>Volumen desplazado <span class="hint">(ml)</span></label><div class="pair"><input type="number" step="any" data-k="reg_vd" placeholder="V"><span class="pm">±</span><input type="number" step="any" class="err" data-k="reg_vd_e" placeholder="δV"></div></div>
+            <div class="result-line" data-result="rho2">
+              <span class="rho-val pending">—</span>
+              <span class="err-pct"><span class="label">% error</span><span class="pct">—</span></span>
+            </div>
+          </div>
+
+        </div>
+        <div class="field" style="margin-top:18px;max-width:320px">
+          <label>Material de referencia (ρ₁, ρ₂)</label>
+          <select class="ref-pick" data-ref="reg"></select>
+        </div>
+        <span class="note-inline">ρ₁ y ρ₂ son el <em>mismo</em> objeto. Compárelas entre sí: si sus barras de error no se solapan, algún método tiene un sesgo (lectura de probeta, redondeo de calibrador, burbujas de aire).</span>
+      </div>
+
+      <!-- OBJETO IRREGULAR -->
+      <div class="fluid-panel alcohol">
+        <div class="panel-head">
+          <h3><span class="label">Objeto irregular</span>Solo por desplazamiento</h3>
+          <div class="ref">ρ₃</div>
+        </div>
+        <div class="method-grid">
+          <div class="input-card">
+            <h4>Masa</h4>
+            <div class="field"><label>Masa <span class="hint">(g)</span></label><div class="pair"><input type="number" step="any" data-k="irr_m" placeholder="m"><span class="pm">±</span><input type="number" step="any" class="err" data-k="irr_m_e" placeholder="δm"></div></div>
+          </div>
+          <div class="input-card">
+            <h4>Volumen desplazado</h4>
+            <div class="field"><label>Volumen <span class="hint">(ml)</span></label><div class="pair"><input type="number" step="any" data-k="irr_vd" placeholder="V"><span class="pm">±</span><input type="number" step="any" class="err" data-k="irr_vd_e" placeholder="δV"></div></div>
+          </div>
+          <div class="input-card">
+            <h4>Resultado ρ₃</h4>
+            <div class="result-line" data-result="rho3">
+              <span class="rho-val pending">—</span>
+              <span class="err-pct"><span class="label">% error</span><span class="pct">—</span></span>
+            </div>
+            <div class="field" style="margin-top:6px"><label>Referencia</label><select class="ref-pick" data-ref="irr"></select></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PICNÓMETRO ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">02 / Fluidos · Picnómetro</span>
+      <h2 class="section-title">Picnómetro (V = 25 ml)</h2>
+      <span class="section-aside">ρ₄ agua · ρ₅ alcohol</span>
+    </div>
+    <div class="fluid-panels">
+      <div class="fluid-panel water">
+        <div class="method-grid">
+          <div class="input-card">
+            <h4>ρ₄ — Agua</h4>
+            <div class="field"><label>Picnómetro vacío <span class="hint">(g)</span></label><div class="pair"><input type="number" step="any" data-k="p_agua_v" placeholder="m₀"><span class="pm">±</span><input type="number" step="any" class="err" data-k="p_agua_v_e" placeholder="δ"></div></div>
+            <div class="field"><label>Lleno con agua <span class="hint">(g)</span></label><div class="pair"><input type="number" step="any" data-k="p_agua_l" placeholder="m₁"><span class="pm">±</span><input type="number" step="any" class="err" data-k="p_agua_l_e" placeholder="δ"></div></div>
+            <div class="result-line" data-result="rho4">
+              <span class="rho-val pending">—</span>
+              <span class="err-pct"><span class="label">% error</span><span class="pct">—</span></span>
+            </div>
+            <div class="field" style="margin-top:6px"><label>Referencia</label><select class="ref-pick" data-ref="agua"></select></div>
+          </div>
+          <div class="input-card">
+            <h4>ρ₅ — Alcohol</h4>
+            <div class="field"><label>Picnómetro vacío <span class="hint">(g)</span></label><div class="pair"><input type="number" step="any" data-k="p_alc_v" placeholder="m₀"><span class="pm">±</span><input type="number" step="any" class="err" data-k="p_alc_v_e" placeholder="δ"></div></div>
+            <div class="field"><label>Lleno con alcohol <span class="hint">(g)</span></label><div class="pair"><input type="number" step="any" data-k="p_alc_l" placeholder="m₁"><span class="pm">±</span><input type="number" step="any" class="err" data-k="p_alc_l_e" placeholder="δ"></div></div>
+            <div class="result-line" data-result="rho5">
+              <span class="rho-val pending">—</span>
+              <span class="err-pct"><span class="label">% error</span><span class="pct">—</span></span>
+            </div>
+            <div class="field" style="margin-top:6px"><label>Referencia</label><select class="ref-pick" data-ref="alcohol"></select></div>
+          </div>
+          <div class="input-card">
+            <h4>Tolerancia del volumen</h4>
+            <div class="field"><label>V picnómetro <span class="hint">(ml)</span></label><div class="pair"><input type="number" step="any" data-k="picn_V" value="25"><span class="pm">±</span><input type="number" step="any" class="err" data-k="picn_V_e" placeholder="δV" value="0"></div></div>
+            <span class="note-inline">El Excel toma V = 25 ml exacto (δV = 0). Si la tolerancia del picnómetro no es despreciable, ingrésela y se propagará.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DENSÍMETRO ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">03 / Fluidos · Densímetro</span>
+      <h2 class="section-title">Densímetro (lectura directa)</h2>
+      <span class="section-aside">ρ₆ · ρ₇ · ρ₈</span>
+    </div>
+    <div class="fluid-panels">
+      <div class="fluid-panel mercury">
+        <div class="method-grid">
+          <div class="input-card">
+            <h4>ρ₆ — Agua</h4>
+            <div class="field"><label>Lectura <span class="hint">(g/ml)</span></label><div class="pair"><input type="number" step="any" data-k="d_agua" placeholder="ρ"><span class="pm">±</span><input type="number" step="any" class="err" data-k="d_agua_e" placeholder="δρ"></div></div>
+            <div class="result-line" data-result="rho6">
+              <span class="rho-val pending">—</span>
+              <span class="err-pct"><span class="label">% error</span><span class="pct">—</span></span>
+            </div>
+            <div class="field" style="margin-top:6px"><label>Referencia</label><select class="ref-pick" data-ref="agua2"></select></div>
+          </div>
+          <div class="input-card">
+            <h4>ρ₇ — Alcohol</h4>
+            <div class="field"><label>Lectura <span class="hint">(g/ml)</span></label><div class="pair"><input type="number" step="any" data-k="d_alc" placeholder="ρ"><span class="pm">±</span><input type="number" step="any" class="err" data-k="d_alc_e" placeholder="δρ"></div></div>
+            <div class="result-line" data-result="rho7">
+              <span class="rho-val pending">—</span>
+              <span class="err-pct"><span class="label">% error</span><span class="pct">—</span></span>
+            </div>
+            <div class="field" style="margin-top:6px"><label>Referencia</label><select class="ref-pick" data-ref="alcohol2"></select></div>
+          </div>
+          <div class="input-card">
+            <h4>ρ₈ — Glicerina</h4>
+            <div class="field"><label>Lectura <span class="hint">(g/ml)</span></label><div class="pair"><input type="number" step="any" data-k="d_gli" placeholder="ρ"><span class="pm">±</span><input type="number" step="any" class="err" data-k="d_gli_e" placeholder="δρ"></div></div>
+            <div class="result-line" data-result="rho8">
+              <span class="rho-val pending">—</span>
+              <span class="err-pct"><span class="label">% error</span><span class="pct">—</span></span>
+            </div>
+            <div class="field" style="margin-top:6px"><label>Referencia</label><select class="ref-pick" data-ref="glicerina"></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESUMEN ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">04 / Síntesis</span>
+      <h2 class="section-title">Las 8 densidades</h2>
+      <span class="section-aside">Comparación con tablas</span>
+    </div>
+    <div class="fluid-panel" style="border-top-color:var(--gold)">
+      <table class="summary-table">
+        <thead>
+          <tr><th>#</th><th>Método</th><th>ρ (kg/m³)</th><th>δρ</th><th>Referencia</th><th>% error</th></tr>
+        </thead>
+        <tbody id="summary-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== COMENTARIOS ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">05 / Cuaderno</span>
+      <h2 class="section-title">Observaciones</h2>
+      <span class="section-aside">Se incluyen en la exportación</span>
+    </div>
+    <div class="comments-wrap">
+      <p class="comments-intro">Anote fuentes de error que notó en el laboratorio, decisiones de lectura de instrumentos, y cualquier discrepancia entre métodos.</p>
+      <textarea id="comments" placeholder="Escriba aquí…"></textarea>
+      <div class="meta">Bitácora · Densidades</div>
+    </div>
+  </section>
+
+  <!-- ==================== PREGUNTAS ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">06 / Discusión</span>
+      <h2 class="section-title">Preguntas</h2>
+      <span class="section-aside">Responda en su informe</span>
+    </div>
+    <div class="questions">
+      <ol>
+        <li>¿A qué atribuye los errores porcentuales (por pequeños que sean) de las densidades calculadas?
+          <textarea data-q="q1"></textarea></li>
+        <li>¿Cómo influyen los instrumentos de medición en las densidades obtenidas? ¿Aportan al error? ¿De qué forma?
+          <textarea data-q="q2"></textarea></li>
+        <li>En el contexto de elasticidad y presión hidrostática vistos en clase, ¿cómo lograría modificar la densidad de un sólido? ¿De un fluido? Busque un ejemplo de la vida real donde se evidencie esto.
+          <textarea data-q="q3"></textarea></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="footer-actions">
+    <button class="btn primary" id="btn-export">↓ Exportar resultados (JSON)</button>
+    <button class="btn" id="btn-print">⎙ Imprimir / PDF</button>
+    <button class="btn ghost" id="btn-demo">Datos de ejemplo</button>
+    <button class="btn ghost" id="btn-clear">Limpiar todo</button>
+  </div>
+
+  <div class="colophon">
+    Pontificia Universidad Javeriana · <span>Fluidos y Termodinámica</span> · Bitácora de Densidades
+  </div>
+
+</div>
+
+<script>
+// ============================================================
+//  REFERENCE VALUES (kg/m³). Editable per panel via dropdowns.
+//  NOTE: alcohol 70% v/v is ~0.885 g/cm³ at 20°C; pure ethanol ~0.789.
+//  These are starting references — students/instructor can switch material.
+// ============================================================
+const MATERIALS = [
+  { name: "— elegir —",            rho: null },
+  { name: "Agua (20 °C)",          rho: 998 },
+  { name: "Etanol puro (20 °C)",   rho: 789 },
+  { name: "Alcohol 70% v/v",       rho: 885 },
+  { name: "Glicerina (20 °C)",     rho: 1261 },
+  { name: "Aluminio",              rho: 2700 },
+  { name: "Hierro",                rho: 7874 },
+  { name: "Cobre",                 rho: 8960 },
+  { name: "Latón",                 rho: 8500 },
+  { name: "Acero",                 rho: 7850 },
+  { name: "Plomo",                 rho: 11340 },
+  { name: "Vidrio",                rho: 2500 },
+  { name: "Madera (roble)",        rho: 750 },
+  { name: "PVC",                   rho: 1380 },
+  { name: "Nylon",                 rho: 1150 },
+];
+// Default selection per dropdown (index into MATERIALS)
+const REF_DEFAULTS = { reg:5, irr:6, agua:1, alcohol:3, agua2:1, alcohol2:3, glicerina:4 };
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const val = k => { const el = $(`[data-k="${k}"]`); const v = el ? parseFloat(el.value) : NaN; return isNaN(v) ? null : v; };
+
+// shape toggle state
+const shapeState = { reg: "box" };
+
+function fmt(x, sig=4){
+  if (x === null || !isFinite(x)) return "—";
+  const a = Math.abs(x);
+  if (a !== 0 && (a < 1e-2 || a >= 1e5)) return x.toExponential(2);
+  return Number(x.toPrecision(sig)).toLocaleString('es', {maximumFractionDigits: 4});
+}
+function pctClass(p){ if(p===null||!isFinite(p)) return ""; const a=Math.abs(p); return a<=5?"good":a<=15?"warn":"bad"; }
+
+// rho returned in kg/m³; inputs: mass g, length mm, volume ml
+function densityFromMassVol(m_g, dm_g, V_m3, dV_m3){
+  if (m_g===null || V_m3===null || V_m3===0) return null;
+  const m = m_g/1000;                    // kg
+  const rho = m / V_m3;                   // kg/m³
+  const rel = Math.sqrt((dm_g!==null&&m_g?Math.pow((dm_g/1000)/m,2):0) + (dV_m3!==null&&V_m3?Math.pow(dV_m3/V_m3,2):0));
+  return { rho, drho: rho*rel };
+}
+
+function compute(){
+  const out = {};
+
+  // ρ1 — regular by dimension
+  (function(){
+    const m=val('reg_m'), dm=val('reg_m_e');
+    let V=null, dV=null;
+    if (shapeState.reg==="box"){
+      const l=val('reg_l'),w=val('reg_w'),h=val('reg_h');
+      const dl=val('reg_l_e'),dw=val('reg_w_e'),dh=val('reg_h_e');
+      if(l!==null&&w!==null&&h!==null){
+        const lm=l/1000,wm=w/1000,hm=h/1000;
+        V=lm*wm*hm;
+        const rel=Math.sqrt((dl?Math.pow(dl/l,2):0)+(dw?Math.pow(dw/w,2):0)+(dh?Math.pow(dh/h,2):0));
+        dV=V*rel;
+      }
+    } else {
+      const r=val('reg_r'),h=val('reg_ch'),dr=val('reg_r_e'),dh=val('reg_ch_e');
+      if(r!==null&&h!==null){
+        const rm=r/1000,hm=h/1000;
+        V=Math.PI*rm*rm*hm;
+        const rel=Math.sqrt((dr?Math.pow(2*dr/r,2):0)+(dh?Math.pow(dh/h,2):0));
+        dV=V*rel;
+      }
+    }
+    out.rho1 = densityFromMassVol(m,dm,V,dV);
+  })();
+
+  // ρ2 — regular by displacement (same mass)
+  (function(){
+    const m=val('reg_m'),dm=val('reg_m_e'),vd=val('reg_vd'),dvd=val('reg_vd_e');
+    const V = vd!==null ? vd/1e6 : null;          // ml → m³
+    const dV = dvd!==null ? dvd/1e6 : null;
+    out.rho2 = densityFromMassVol(m,dm,V,dV);
+  })();
+
+  // ρ3 — irregular by displacement
+  (function(){
+    const m=val('irr_m'),dm=val('irr_m_e'),vd=val('irr_vd'),dvd=val('irr_vd_e');
+    const V = vd!==null ? vd/1e6 : null;
+    const dV = dvd!==null ? dvd/1e6 : null;
+    out.rho3 = densityFromMassVol(m,dm,V,dV);
+  })();
+
+  // ρ4, ρ5 — pycnometer
+  const Vp = val('picn_V'), dVp = val('picn_V_e');
+  function pycn(v0,dv0,v1,dv1){
+    if(v0===null||v1===null||Vp===null) return null;
+    const m_g = v1 - v0;
+    const dm_g = Math.sqrt((dv0?dv0*dv0:0)+(dv1?dv1*dv1:0));
+    const V = Vp/1e6, dV = dVp!==null ? dVp/1e6 : 0;
+    return densityFromMassVol(m_g,dm_g,V,dV);
+  }
+  out.rho4 = pycn(val('p_agua_v'),val('p_agua_v_e'),val('p_agua_l'),val('p_agua_l_e'));
+  out.rho5 = pycn(val('p_alc_v'),val('p_alc_v_e'),val('p_alc_l'),val('p_alc_l_e'));
+
+  // ρ6,7,8 — hydrometer (direct reading g/ml → kg/m³)
+  function hydro(rk,ek){
+    const r=val(rk), e=val(ek);
+    if(r===null) return null;
+    return { rho: r*1000, drho: e!==null ? e*1000 : 0 };
+  }
+  out.rho6 = hydro('d_agua','d_agua_e');
+  out.rho7 = hydro('d_alc','d_alc_e');
+  out.rho8 = hydro('d_gli','d_gli_e');
+
+  return out;
+}
+
+// map each rho result to its reference dropdown key
+const REF_FOR = { rho1:'reg', rho2:'reg', rho3:'irr', rho4:'agua', rho5:'alcohol', rho6:'agua2', rho7:'alcohol2', rho8:'glicerina' };
+function refRho(key){
+  const sel = $(`[data-ref="${REF_FOR[key]}"]`);
+  if(!sel) return null;
+  const m = MATERIALS[sel.value];
+  return m ? m.rho : null;
+}
+
+const LABELS = {
+  rho1:"Objeto regular — dimensión", rho2:"Objeto regular — desplazamiento",
+  rho3:"Objeto irregular — desplazamiento", rho4:"Picnómetro — agua",
+  rho5:"Picnómetro — alcohol", rho6:"Densímetro — agua",
+  rho7:"Densímetro — alcohol", rho8:"Densímetro — glicerina"
+};
+
+function render(){
+  const r = compute();
+  const summaryRows = [];
+  ['rho1','rho2','rho3','rho4','rho5','rho6','rho7','rho8'].forEach(key => {
+    const res = r[key];
+    const line = $(`[data-result="${key}"]`);
+    const ref = refRho(key);
+    let pct = null;
+    if (res && ref) pct = (res.rho - ref)/ref*100;
+
+    if (line){
+      const rv = line.querySelector('.rho-val');
+      const pc = line.querySelector('.pct');
+      if (res){
+        rv.classList.remove('pending');
+        rv.innerHTML = `${fmt(res.rho)} <span class="unit">± ${fmt(res.drho,2)} kg/m³</span>`;
+      } else {
+        rv.classList.add('pending'); rv.textContent = "—";
+      }
+      if (pct!==null){ pc.textContent = `${pct>0?'+':''}${pct.toFixed(1)}%`; pc.className = `pct ${pctClass(pct)}`; }
+      else { pc.textContent = "—"; pc.className="pct"; }
+    }
+    summaryRows.push({key, res, ref, pct});
+  });
+
+  // summary table
+  const tb = $('#summary-body');
+  tb.innerHTML = summaryRows.map((row,i)=>{
+    const n = i+1;
+    const rho = row.res ? fmt(row.res.rho) : "—";
+    const drho = row.res ? fmt(row.res.drho,2) : "—";
+    const ref = row.ref!==null ? fmt(row.ref) : "—";
+    const pct = row.pct!==null ? `<span class="pct ${pctClass(row.pct)}">${row.pct>0?'+':''}${row.pct.toFixed(1)}%</span>` : "—";
+    return `<tr><td>ρ${'₁₂₃₄₅₆₇₈'[i]}</td><td class="method">${LABELS[row.key]}</td><td>${rho}</td><td>${drho}</td><td>${ref}</td><td>${pct}</td></tr>`;
+  }).join('');
+}
+
+// ---- build reference dropdowns ----
+$$('.ref-pick').forEach(sel=>{
+  const key = sel.dataset.ref;
+  MATERIALS.forEach((m,i)=>{
+    const o=document.createElement('option'); o.value=i; o.textContent = m.rho!==null ? `${m.name} — ${m.rho} kg/m³` : m.name;
+    sel.appendChild(o);
+  });
+  sel.value = REF_DEFAULTS[key] ?? 0;
+  sel.addEventListener('change', render);
+});
+
+// ---- geometry toggles ----
+$$('.geom-toggle').forEach(tg=>{
+  const group = tg.dataset.geom;
+  tg.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      tg.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      shapeState[group] = btn.dataset.shape;
+      const card = tg.closest('.input-card');
+      card.querySelectorAll('.geom-fields').forEach(f=>{
+        f.classList.toggle('active', f.dataset.shapeFields===btn.dataset.shape);
+      });
+      render();
+    });
+  });
+});
+
+// ---- live recompute ----
+document.addEventListener('input', e=>{ if(e.target.matches('input[type=number]')) render(); });
+
+// ---- footer actions ----
+$('#btn-print').addEventListener('click', ()=>window.print());
+
+$('#btn-clear').addEventListener('click', ()=>{
+  if(!confirm('¿Limpiar todos los datos ingresados?')) return;
+  $$('input[type=number]').forEach(i=>{ if(i.dataset.k!=='picn_V') i.value=''; });
+  $('[data-k="picn_V"]').value='25'; $('[data-k="picn_V_e"]').value='0';
+  $$('textarea').forEach(t=>t.value='');
+  render();
+});
+
+$('#btn-demo').addEventListener('click', ()=>{
+  const demo = {
+    reg_m:53.4, reg_m_e:0.1,
+    reg_l:30.0, reg_l_e:0.1, reg_w:20.0, reg_w_e:0.1, reg_h:10.0, reg_h_e:0.1,
+    reg_vd:6.0, reg_vd_e:0.5,
+    irr_m:18.2, irr_m_e:0.1, irr_vd:2.3, irr_vd_e:0.5,
+    p_agua_v:22.50, p_agua_v_e:0.01, p_agua_l:47.45, p_agua_l_e:0.01,
+    p_alc_v:22.50, p_alc_v_e:0.01, p_alc_l:44.62, p_alc_l_e:0.01,
+    picn_V:25, picn_V_e:0,
+    d_agua:0.998, d_agua_e:0.002, d_alc:0.885, d_alc_e:0.002, d_gli:1.260, d_gli_e:0.002
+  };
+  Object.entries(demo).forEach(([k,v])=>{ const el=$(`[data-k="${k}"]`); if(el) el.value=v; });
+  render();
+});
+
+$('#btn-export').addEventListener('click', ()=>{
+  const r = compute();
+  const data = {
+    lab: "Densidades · Fluidos y Termodinámica · PUJ",
+    timestamp: new Date().toISOString(),
+    inputs: {},
+    references: {},
+    results: {},
+    comments: $('#comments').value,
+    questions: { q1:$('[data-q="q1"]').value, q2:$('[data-q="q2"]').value, q3:$('[data-q="q3"]').value }
+  };
+  $$('input[type=number]').forEach(i=>{ data.inputs[i.dataset.k]=i.value; });
+  $$('.ref-pick').forEach(s=>{ data.references[s.dataset.ref]=MATERIALS[s.value].name; });
+  ['rho1','rho2','rho3','rho4','rho5','rho6','rho7','rho8'].forEach(k=>{
+    const res=r[k], ref=refRho(k);
+    data.results[k]={ label:LABELS[k], rho_kg_m3:res?res.rho:null, drho:res?res.drho:null, ref, pct_error: (res&&ref)?(res.rho-ref)/ref*100:null };
+  });
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='densidades_resultados.json'; a.click();
+});
+
+// ---- KaTeX render + first paint ----
+window.addEventListener('DOMContentLoaded', ()=>{
+  renderMathInElement(document.body, {
+    delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+    throwOnError:false
+  });
+  render();
+});
+</script>
+</body>
+</html>

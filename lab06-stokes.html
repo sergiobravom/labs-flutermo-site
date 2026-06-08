@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bitácora de Laboratorio · Ley de Stokes · Fluidos y Termodinámica</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+<style>
+:root {
+  /* === NEW PALETTE: deep navy + ochre + ivory === */
+  --paper:        #f5f1e8;
+  --paper-soft:   #ebe5d3;
+  --paper-card:   #fbf8f0;
+  --ink:          #142036;
+  --ink-soft:     #2f3e5a;
+  --ink-mid:      #5a6479;
+  --ink-faded:    #8a93a4;
+  --rule:         #c9c1ac;
+  --rule-soft:    #ddd5be;
+  --gold:         #b8860b;
+  --gold-soft:    #e0b651;
+  --gold-pale:    #f0d98a;
+  --rust:         #8b3a2f;
+  --rust-soft:    #c0816f;
+  --teal:         #1a5b6b;
+  --teal-soft:    #6ea0a8;
+  --plum:         #5d2e5f;
+  --plum-soft:    #a07ea2;
+  --good:         #2e6b3a;
+  --warn:         #b8860b;
+  --bad:          #8b2e1f;
+
+  --serif:    'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --sans:     'Inter Tight', system-ui, sans-serif;
+  --mono:     'JetBrains Mono', 'SF Mono', Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-feature-settings: 'ss01', 'ss02', 'liga', 'kern';
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 15% 5%, rgba(184,134,11,0.06) 0%, transparent 35%),
+    radial-gradient(circle at 85% 95%, rgba(20,32,54,0.05) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(139,58,47,0.03) 0%, transparent 60%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.shell { max-width: 1200px; margin: 0 auto; padding: 56px 36px 96px; }
+@media (max-width: 720px) { .shell { padding: 28px 16px 64px; } }
+
+/* === Masthead === */
+.masthead {
+  border-top: 4px double var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 22px 0 18px;
+  margin-bottom: 36px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 24px;
+  position: relative;
+}
+.masthead::before {
+  content: ""; position: absolute;
+  top: 8px; left: 0; right: 0;
+  height: 1px; background: var(--gold); opacity: 0.4;
+}
+.masthead .meta-left, .masthead .meta-right {
+  font-family: var(--sans); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.masthead .meta-right { text-align: right; }
+.masthead h1 {
+  font-family: var(--serif); font-weight: 800;
+  font-size: clamp(28px, 5vw, 46px); line-height: 1;
+  margin: 0; text-align: center;
+  letter-spacing: -0.02em; font-style: italic;
+  color: var(--ink);
+}
+.masthead h1 em {
+  font-weight: 500; font-style: normal;
+  display: block; font-size: 0.32em;
+  letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px;
+  font-family: var(--sans);
+}
+@media (max-width: 720px) {
+  .masthead { grid-template-columns: 1fr; text-align: center; }
+  .masthead .meta-right { text-align: center; }
+}
+
+/* === Lede === */
+.lede {
+  font-family: var(--serif);
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.55;
+  max-width: 64ch;
+  margin: 0 auto 48px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.lede .drop::first-letter {
+  font-size: 3.6em; float: left; line-height: 0.85;
+  padding: 6px 10px 0 0; font-weight: 800;
+  color: var(--gold); font-style: italic;
+}
+
+/* === Section blocks === */
+.section { margin-bottom: 56px; }
+
+.section-head {
+  display: flex; align-items: baseline; gap: 18px;
+  margin-bottom: 22px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+  position: relative;
+}
+.section-head::after {
+  content: ""; position: absolute;
+  bottom: -4px; left: 0;
+  width: 56px; height: 2px; background: var(--gold);
+}
+.section-num {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase;
+}
+.section-title {
+  font-family: var(--serif); font-weight: 700; font-size: 24px;
+  margin: 0; letter-spacing: -0.01em; color: var(--ink);
+}
+.section-aside {
+  margin-left: auto; font-family: var(--sans); font-size: 11px;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-faded);
+}
+
+/* === Big callouts === */
+.callout {
+  position: relative;
+  background: var(--paper-card);
+  border-radius: 4px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 12px 28px -22px rgba(20,32,54,0.25);
+  border: 1px solid var(--rule);
+}
+.callout::before {
+  content: ""; position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 5px; background: var(--callout-color, var(--gold));
+}
+.callout-head {
+  cursor: pointer;
+  padding: 18px 24px 18px 32px;
+  font-family: var(--sans); font-weight: 600;
+  font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase;
+  list-style: none;
+  display: flex; align-items: center; gap: 14px;
+  color: var(--ink); user-select: none;
+}
+.callout-head::-webkit-details-marker { display: none; }
+.callout-head .icon {
+  font-family: var(--serif); font-style: italic; font-weight: 700;
+  font-size: 22px; color: var(--callout-color, var(--gold));
+  width: 28px; text-align: center;
+}
+.callout-head .chev {
+  margin-left: auto; font-family: var(--mono);
+  font-size: 14px; color: var(--ink-faded); transition: transform 0.2s;
+}
+.callout[open] .callout-head .chev { transform: rotate(180deg); }
+.callout-body {
+  padding: 4px 32px 24px;
+  font-family: var(--serif);
+  font-size: 16.5px; line-height: 1.65; color: var(--ink-soft);
+}
+.callout-body ol, .callout-body ul { padding-left: 24px; margin: 8px 0; }
+.callout-body li { margin-bottom: 8px; }
+.callout-body p { margin: 10px 0; }
+.callout-body .equation-block {
+  text-align: center; margin: 18px 0; padding: 14px;
+  background: var(--paper-soft); border-radius: 3px; font-size: 17px;
+}
+.callout-body .note {
+  display: block;
+  background: rgba(184,134,11,0.10);
+  border-left: 3px solid var(--gold);
+  padding: 12px 18px; margin-top: 14px;
+  font-size: 14.5px; color: var(--ink); font-style: italic;
+}
+.callout-body .note.warn {
+  background: rgba(139,46,31,0.08);
+  border-left-color: var(--rust);
+}
+.callout.gold { --callout-color: var(--gold); }
+.callout.teal { --callout-color: var(--teal); }
+.callout.rust { --callout-color: var(--rust); }
+
+/* === Setup === */
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px; padding: 24px;
+  background: var(--paper-card);
+  border: 1px solid var(--rule); border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 8px 24px -18px rgba(20,32,54,0.2);
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-family: var(--sans); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+}
+.field label .hint {
+  font-weight: 400; text-transform: none; letter-spacing: 0;
+  color: var(--ink-faded); margin-left: 4px;
+}
+.field input[type=text],
+.field input[type=number] {
+  font-family: var(--mono); font-size: 15px;
+  padding: 9px 11px; border: 1px solid var(--rule);
+  background: var(--paper); border-radius: 2px; color: var(--ink);
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.field input:focus {
+  outline: none; border-color: var(--gold); background: white;
+  box-shadow: 0 0 0 3px rgba(184,134,11,0.12);
+}
+.field .pair {
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  gap: 6px; align-items: center;
+}
+.field .pair .pm { font-family: var(--mono); color: var(--ink-faded); font-size: 14px; }
+
+/* === Fluid panels === */
+.fluid-panels { display: flex; flex-direction: column; gap: 36px; }
+
+.fluid-panel {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-top: 5px solid var(--panel-accent, var(--gold));
+  border-radius: 4px;
+  padding: 28px 28px 30px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 14px 32px -22px rgba(20,32,54,0.25);
+  position: relative;
+}
+.fluid-panel.cruda    { --panel-accent: var(--rust); }
+.fluid-panel.corregida{ --panel-accent: var(--teal); }
+.fluid-panel.sim      { --panel-accent: var(--plum); }
+
+.fluid-panel.is-sim {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      var(--paper-card) 0,
+      var(--paper-card) 12px,
+      rgba(93,46,95,0.025) 12px,
+      rgba(93,46,95,0.025) 24px
+    );
+}
+.sim-banner {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 11px;
+  background: var(--plum); color: var(--paper);
+  font-family: var(--sans); font-weight: 600;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  border-radius: 2px; margin-bottom: 14px;
+}
+.sim-banner::before { content: "◆"; color: var(--gold-soft); }
+
+.panel-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; margin-bottom: 22px;
+}
+.panel-head h3 {
+  font-family: var(--serif); font-weight: 700; font-style: italic;
+  font-size: 28px; margin: 0; letter-spacing: -0.01em; color: var(--ink);
+}
+.panel-head h3 .label {
+  font-family: var(--sans); font-style: normal; font-weight: 600;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--panel-accent); display: block; margin-bottom: 3px;
+}
+.panel-head .ref {
+  font-family: var(--mono); font-size: 12px; color: var(--ink-mid); text-align: right;
+}
+.panel-head .ref strong { color: var(--ink); font-weight: 600; }
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(0, 1.3fr);
+  gap: 28px;
+}
+@media (max-width: 980px) { .panel-grid { grid-template-columns: 1fr; } }
+
+/* === Sim controls === */
+.sim-controls {
+  background: var(--paper-soft);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 16px 18px; margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px; align-items: end;
+}
+.sim-controls .field label { font-size: 10px; }
+.sim-controls .acquire {
+  font-family: var(--sans); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 9px 14px;
+  background: var(--plum); color: var(--paper);
+  border: none; border-radius: 2px; cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+  height: 38px;
+}
+.sim-controls .acquire:hover { background: var(--ink); }
+.sim-controls .acquire:active { transform: scale(0.98); }
+.sim-controls .acquire:disabled { background: var(--ink-faded); cursor: not-allowed; }
+
+/* === Sim schematic === */
+.sim-schematic {
+  background: linear-gradient(to bottom, var(--paper) 0%, var(--paper-soft) 100%);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) 1fr;
+  gap: 18px;
+  align-items: center;
+}
+.sim-schematic svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+}
+.sim-schematic .readout {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.sim-schematic .readout .label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faded);
+  display: block;
+  margin-top: 6px;
+}
+.sim-schematic .readout .value {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--ink);
+}
+.sim-schematic .readout .value .unit {
+  font-family: var(--mono);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--ink-faded);
+  margin-left: 3px;
+}
+.sim-schematic .readout .step {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--plum);
+  font-weight: 600;
+}
+
+/* SVG element styles */
+.sim-schematic .stand-line { stroke: var(--ink-soft); stroke-width: 2; }
+.sim-schematic .stand-base { fill: var(--ink-soft); }
+.sim-schematic .dyno-body  { fill: var(--paper-card); stroke: var(--ink); stroke-width: 1.2; }
+.sim-schematic .dyno-tick  { stroke: var(--ink-soft); stroke-width: 0.8; }
+.sim-schematic .dyno-needle { stroke: var(--rust); stroke-width: 2; transition: y 0.15s ease-out; }
+.sim-schematic .dyno-needle-head { fill: var(--rust); transition: cy 0.15s ease-out; }
+.sim-schematic .string     { stroke: var(--ink); stroke-width: 1; }
+.sim-schematic .cylinder   { fill: #b4a888; stroke: var(--ink-soft); stroke-width: 1.2; transition: y 0.15s ease-out, height 0.15s ease-out; }
+.sim-schematic .cylinder-cap { fill: #9c8f70; transition: y 0.15s ease-out; }
+.sim-schematic .beaker     { fill: none; stroke: var(--ink-soft); stroke-width: 1.4; }
+.sim-schematic .mercury    { fill: var(--plum); opacity: 0.7; transition: y 0.15s ease-out, height 0.15s ease-out; }
+.sim-schematic .mercury-surface { stroke: var(--plum); stroke-width: 1.2; opacity: 0.85; transition: y1 0.15s ease-out, y2 0.15s ease-out; }
+.sim-schematic .water-line { stroke-dasharray: 3 3; stroke: var(--ink-faded); stroke-width: 0.6; opacity: 0.5; }
+.sim-schematic .label-text { font-family: var(--sans); font-size: 8px; fill: var(--ink-faded); letter-spacing: 0.08em; text-transform: uppercase; }
+.sim-schematic .sphere { transition: cy 0.18s ease-in, r 0.18s ease-out; }
+.sim-schematic [data-sphere-hl] { transition: cy 0.18s ease-in; }
+
+/* === Data table === */
+.data-block { display: flex; flex-direction: column; gap: 10px; }
+
+.data-table {
+  width: 100%; border-collapse: collapse;
+  font-family: var(--mono); font-size: 13.5px;
+}
+.data-table thead th {
+  font-family: var(--sans);
+  font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-soft);
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+.data-table thead th .katex { font-size: 16px; display: inline-block; }
+.data-table thead th[data-xerr-head] .katex,
+.data-table thead th[data-yerr-head] .katex { font-size: 17px; }
+.data-table thead th .unit {
+  display: block; font-family: var(--mono); font-weight: 400;
+  text-transform: none; letter-spacing: 0;
+  color: var(--ink-faded); font-size: 11px; margin-top: 2px;
+}
+.data-table thead th.idx { width: 32px; text-align: center; }
+.data-table thead th.act { width: 32px; }
+.data-table tbody td { padding: 0; border-bottom: 1px solid var(--rule-soft); }
+.data-table tbody td.idx {
+  text-align: center; color: var(--ink-faded);
+  font-size: 12px; width: 32px;
+}
+.data-table tbody td.act { text-align: center; width: 32px; }
+.data-table tbody input {
+  width: 100%; border: none; padding: 8px 6px; background: transparent;
+  font-family: var(--mono); font-size: 13.5px; color: var(--ink);
+  text-align: right;
+}
+.data-table tbody input.err { color: var(--ink-faded); font-size: 12px; }
+.data-table tbody input:focus { outline: none; background: rgba(184,134,11,0.10); }
+.data-table tbody input[readonly] { background: var(--paper-soft); cursor: default; }
+.data-table tbody tr:hover td { background: var(--paper-soft); }
+
+.row-del {
+  background: none; border: none; color: var(--ink-faded);
+  cursor: pointer; font-family: var(--mono);
+  font-size: 14px; padding: 2px 6px; border-radius: 2px;
+  transition: color 0.15s, background 0.15s;
+}
+.row-del:hover { color: var(--bad); background: rgba(139,46,31,0.10); }
+
+.table-actions {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+}
+.btn {
+  font-family: var(--sans); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 8px 13px;
+  border: 1px solid var(--rule); background: var(--paper);
+  color: var(--ink-soft); cursor: pointer;
+  border-radius: 2px; transition: all 0.15s;
+}
+.btn:hover {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+}
+.btn.primary {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+}
+.btn.primary:hover {
+  background: var(--gold); border-color: var(--gold); color: var(--ink);
+}
+.btn.ghost { border: 1px dashed var(--rule); }
+
+.err-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-faded); cursor: pointer; user-select: none;
+}
+.err-toggle input { margin: 0; cursor: pointer; }
+
+/* === Plot === */
+.plot-block { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.plot-frame {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 12px;
+  position: relative;
+  aspect-ratio: 4/3;
+  min-height: 280px;
+}
+.plot-frame.residual { aspect-ratio: 5/2; min-height: 130px; }
+.plot-frame svg { display: block; width: 100%; height: 100%; font-family: var(--mono); }
+
+.plot-frame .grid-line { stroke: var(--rule-soft); stroke-width: 0.6; }
+.plot-frame .axis-line { stroke: var(--ink); stroke-width: 1.2; }
+.plot-frame .tick-label { font-size: 10px; fill: var(--ink-soft); }
+.plot-frame .axis-title { font-size: 11px; fill: var(--ink); font-weight: 500; }
+.plot-frame .axis-title.italic {
+  font-family: var(--serif); font-style: italic; font-size: 13px;
+}
+.plot-frame .data-point {
+  fill: var(--panel-accent, var(--gold));
+  stroke: var(--paper-card); stroke-width: 1.4;
+}
+.plot-frame .errbar {
+  stroke: var(--panel-accent, var(--gold));
+  stroke-width: 1.1; opacity: 0.55;
+}
+.plot-frame .fit-line { stroke: var(--ink); stroke-width: 1.6; }
+.plot-frame .residual-zero { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 3; }
+.plot-frame .residual-bar { stroke: var(--panel-accent, var(--gold)); stroke-width: 1.5; }
+
+/* === Results card === */
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px 24px;
+  padding: 22px 24px;
+  margin-top: 20px;
+  background: var(--paper);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  position: relative;
+}
+.results::before, .results::after {
+  content: ""; position: absolute; left: 0; right: 0;
+  height: 1px; background: var(--gold); opacity: 0.5;
+}
+.results::before { top: -5px; }
+.results::after { bottom: -5px; }
+
+.result-cell { display: flex; flex-direction: column; gap: 4px; }
+.result-cell .key {
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faded);
+  display: flex; align-items: center; gap: 6px;
+}
+.result-cell .key .katex { font-size: 12px; color: var(--ink-soft); }
+.result-cell .val {
+  font-family: var(--serif); font-weight: 600; font-size: 22px;
+  color: var(--ink); letter-spacing: -0.01em; font-feature-settings: 'tnum';
+}
+.result-cell .val .unit {
+  font-family: var(--mono); font-size: 11px; font-weight: 400;
+  color: var(--ink-faded); margin-left: 4px;
+}
+.result-cell.error-cell .val.good { color: var(--good); }
+.result-cell.error-cell .val.warn { color: var(--warn); }
+.result-cell.error-cell .val.bad  { color: var(--bad); }
+
+.results .pending {
+  font-family: var(--serif); font-style: italic;
+  font-size: 18px; color: var(--ink-faded); font-weight: 400;
+}
+
+/* === Math strip === */
+.math-strip {
+  margin-top: 14px;
+  padding: 14px 20px;
+  background: var(--paper-soft);
+  border-left: 3px solid var(--panel-accent, var(--gold));
+  font-size: 14px; line-height: 1.7;
+  color: var(--ink-soft);
+  border-radius: 0 2px 2px 0;
+}
+.math-strip .math-row {
+  display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+}
+.math-strip .math-label {
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-faded); min-width: 110px;
+}
+
+/* === Comments === */
+.comments-wrap {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 24px 28px 24px 56px;
+  position: relative;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgba(20,32,54,0.06) 31px,
+      rgba(20,32,54,0.06) 32px
+    );
+  background-position: 0 60px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 8px 24px -18px rgba(20,32,54,0.2);
+}
+.comments-wrap::before {
+  content: ""; position: absolute;
+  top: 0; bottom: 0; left: 40px;
+  width: 1px; background: var(--rust); opacity: 0.4;
+}
+.comments-wrap .comments-intro {
+  font-family: var(--serif); font-style: italic;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+  font-size: 15px; line-height: 1.6;
+}
+.comments-wrap textarea {
+  width: 100%; min-height: 200px;
+  border: none; background: transparent;
+  font-family: var(--serif); font-size: 16px; line-height: 32px;
+  color: var(--ink); resize: vertical;
+  padding: 0;
+}
+.comments-wrap textarea:focus { outline: none; }
+.comments-wrap .meta {
+  margin-top: 12px;
+  font-family: var(--sans); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-faded); text-align: right;
+}
+
+/* === Questions === */
+.questions {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--gold);
+  padding: 24px 30px;
+  border-radius: 0 4px 4px 0;
+}
+.questions ol {
+  font-family: var(--serif); font-size: 16.5px; line-height: 1.65;
+  margin: 0; padding-left: 24px; counter-reset: q;
+}
+.questions li {
+  margin-bottom: 22px; list-style: none;
+  position: relative; counter-increment: q;
+}
+.questions li::before {
+  content: counter(q, lower-roman) ".";
+  font-family: var(--serif); font-style: italic;
+  position: absolute; left: -28px;
+  color: var(--gold); font-weight: 700;
+}
+.questions textarea {
+  width: 100%; margin-top: 10px;
+  padding: 11px 13px;
+  border: 1px solid var(--rule);
+  background: var(--paper); border-radius: 2px;
+  font-family: var(--serif); font-size: 15px; line-height: 1.55;
+  color: var(--ink); resize: vertical; min-height: 70px;
+}
+.questions textarea:focus {
+  outline: none; border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184,134,11,0.12);
+}
+
+/* === Footer === */
+.footer-actions {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  justify-content: center; margin-top: 48px;
+  padding-top: 30px;
+  border-top: 4px double var(--ink);
+  position: relative;
+}
+.footer-actions::before {
+  content: ""; position: absolute;
+  top: -8px; left: 0; right: 0;
+  height: 1px; background: var(--gold); opacity: 0.4;
+}
+.footer-actions .btn { padding: 11px 20px; font-size: 12px; }
+
+.colophon {
+  text-align: center; margin-top: 36px;
+  font-family: var(--sans); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-faded);
+}
+.colophon span { color: var(--gold); font-weight: 600; }
+
+@media print {
+  body { background: white; }
+  .table-actions, .footer-actions, .row-del, .btn,
+  .sim-controls .acquire { display: none !important; }
+  .fluid-panel, .comments-wrap, .questions { break-inside: avoid; box-shadow: none; }
+  .callout:not([open]) .callout-head .chev { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ==================== MASTHEAD ====================
+       CUSTOMIZE: HEADER
+       Replace these strings for each new lab:
+       - meta-left: Institution / department
+       - h1 em: Section subtitle (e.g. "Bitácora de Laboratorio", "Lab Notebook")
+       - h1 (main): Lab title (e.g. "Flotación", "Ohm's Law")
+       - meta-right: Course name + practice/lab number
+       Then update the lede paragraph below it.
+  -->
+  <header class="masthead">
+    <div class="meta-left">
+      Pontificia Universidad Javeriana<br>
+      Depto. de Física
+    </div>
+    <h1>
+      <em>Bitácora de Laboratorio</em>
+      Ley de Stokes
+    </h1>
+    <div class="meta-right">
+      Fluidos y Termodinámica<br>
+      Viscosidad de la glicerina
+    </div>
+  </header>
+
+  <p class="lede">
+    <span class="drop">E</span>sferas que caen en glicerina, una distancia fija, un cronómetro:
+    de ahí sale la viscosidad. Esta guía interactiva registra los datos, corrige el
+    efecto de pared del tubo, ajusta $v_t$ vs $r^2$ y compara el resultado con y sin
+    corrección — todo sin salir de esta página.
+  </p>
+
+  <!-- ==================== § 01 ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 01</span>
+      <h2 class="section-title">Marco de la práctica</h2>
+      <span class="section-aside">Lea antes de empezar</span>
+    </div>
+
+    <!-- CUSTOMIZE: CALLOUTS
+         Three callouts: Objectives, Procedure, Physical Model.
+         - Replace the <li> bodies in Objectives and Procedure
+         - Replace the equations + prose in Physical Model (use $..$ for inline math, $$..$$ for display)
+         - Keep the .note (gold) and .note.warn (rust) variants for highlighted asides
+         - The first callout can stay open=true for visual hierarchy; the other two close by default
+    -->
+    <details class="callout gold" open>
+      <summary class="callout-head">
+        <span class="icon">⊙</span>
+        Objetivos
+        <span class="chev">▾</span>
+      </summary>
+      <div class="callout-body">
+        <ul>
+          <li>Reconocer el régimen de velocidad terminal de una esfera que cae en un fluido viscoso.</li>
+          <li>Verificar experimentalmente que la velocidad terminal crece con el cuadrado del radio, $v_t \propto r^2$, como predice la Ley de Stokes.</li>
+          <li>Determinar la viscosidad de la glicerina a partir de la pendiente de un ajuste lineal y propagar su incertidumbre.</li>
+          <li>Cuantificar el efecto de pared del tubo (corrección de Faxén) comparando el resultado crudo con el corregido.</li>
+          <li>Verificar la validez del régimen de Stokes estimando el número de Reynolds.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="callout teal">
+      <summary class="callout-head">
+        <span class="icon">→</span>
+        Procedimiento
+        <span class="chev">▾</span>
+      </summary>
+      <div class="callout-body">
+        <ol>
+          <li>Mida la temperatura de la glicerina y el diámetro interno $D$ del tubo. Para cada esfera mida su radio $r$ (varias veces) y su masa $m$.</li>
+          <li>Marque dos líneas sobre el tubo que delimiten una distancia fija $L$ en la <em>región media</em>: la marca superior debe estar lo bastante abajo para que la esfera ya haya alcanzado su velocidad terminal (deje una "zona de asentamiento"), y la inferior bien lejos del fondo.</li>
+          <li>Suelte cada esfera desde el centro de la superficie, sin impulso, y cronometre el tiempo $t$ en recorrer $L$. Repita por esfera para estimar la incertidumbre.</li>
+          <li>Calcule la velocidad medida $v_{\rm med} = L/t$ de cada esfera.</li>
+          <li>Corrija por efecto de pared: $v_\infty = v_{\rm med}/(1 - 2.104\, d/D)$, con $d = 2r$.</li>
+          <li>Grafique $v$ vs $r^2$ (cruda y corregida) y obtenga la viscosidad de la pendiente. Compare ambos resultados con el valor tabulado.</li>
+        </ol>
+        <span class="note warn">No mida cerca del fondo: el flujo de retorno reflejado aumenta el arrastre y subestima $v_t$. La corrección de Faxén es obligatoria — ignorarla sesga la viscosidad.</span>
+      </div>
+    </details>
+
+    <details class="callout rust">
+      <summary class="callout-head">
+        <span class="icon">∮</span>
+        Modelo físico
+        <span class="chev">▾</span>
+      </summary>
+      <div class="callout-body">
+        <p>Al equilibrio entre peso, empuje de Arquímedes y arrastre de Stokes ($F_d = 6\pi\eta r v$), la esfera cae con velocidad terminal constante:</p>
+        <div class="equation-block">$$v_t \;=\; \dfrac{2\,(\rho_s - \rho_f)\,g}{9\,\eta}\; r^{2}$$</div>
+        <p>La velocidad terminal crece con el <em>cuadrado</em> del radio. Por eso graficamos $v_t$ contra $r^2$: esperamos una recta que pasa por el origen con pendiente</p>
+        <div class="equation-block">$$m \;=\; \dfrac{2\,(\rho_s - \rho_f)\,g}{9\,\eta} \qquad\Longrightarrow\qquad \eta \;=\; \dfrac{2\,(\rho_s - \rho_f)\,g}{9\,m}$$</div>
+        <p>La fórmula de Stokes supone un fluido infinito. En un tubo de diámetro $D$ las paredes frenan el fluido y la esfera cae más lento, así que hay que corregir cada velocidad antes de ajustar:</p>
+        <div class="equation-block">$$v_\infty \;=\; \dfrac{v_{\rm med}}{1 - 2.104\,(d/D)}, \qquad d = 2r$$</div>
+        <span class="note">El intercepto debe salir cercano a cero: si una esfera no estuviera en régimen terminal o de Stokes, lo verá ahí. La pendiente debe ser positiva; si sale negativa, revise sus datos.</span>
+        <span class="note warn">Verifique el régimen con el número de Reynolds $\mathrm{Re} = \rho_f v_t (2r)/\eta$. La Ley de Stokes solo aplica si $\mathrm{Re} \ll 1$.</span>
+      </div>
+    </details>
+  </section>
+
+  <!-- ==================== § 02 ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 02</span>
+      <h2 class="section-title">Parámetros del montaje</h2>
+      <span class="section-aside">Comunes a todos los fluidos</span>
+    </div>
+
+    <!-- CUSTOMIZE: SETUP
+         Parámetros físicos comunes a los paneles, usados por computeDerived():
+         - #rho-s / #rho-s-err : densidad de la esfera (kg/m^3)
+         - #rho-f             : densidad de la glicerina (kg/m^3)
+         - #grav              : gravedad local (m/s^2), Bogotá ≈ 9.776
+         - #tube-D / #tube-D-err : diámetro interno del tubo (mm), para Faxén
+         (El factor de Faxén se aplica fuera del companion, en el panel "corregida".)
+    -->
+    <div class="setup-grid">
+      <div class="field">
+        <label>Densidad esfera $\rho_s$ <span class="hint">(kg/m³)</span></label>
+        <div class="pair">
+          <input type="number" id="rho-s" step="1" placeholder="p. ej. 7850" value="">
+          <span class="pm">±</span>
+          <input type="number" id="rho-s-err" step="1" placeholder="50" value="50">
+        </div>
+      </div>
+      <div class="field">
+        <label>Densidad glicerina $\rho_f$ <span class="hint">(kg/m³)</span></label>
+        <input type="number" id="rho-f" step="1" placeholder="p. ej. 1260" value="1260">
+      </div>
+      <div class="field">
+        <label>Gravedad local $g$ <span class="hint">(m/s²)</span></label>
+        <input type="number" id="grav" step="0.001" placeholder="9.776" value="9.776">
+      </div>
+      <div class="field">
+        <label>Diámetro tubo $D$ <span class="hint">(mm, para Faxén)</span></label>
+        <div class="pair">
+          <input type="number" id="tube-D" step="0.1" placeholder="p. ej. 30" value="">
+          <span class="pm">±</span>
+          <input type="number" id="tube-D-err" step="0.1" placeholder="0.5" value="0.5">
+        </div>
+      </div>
+      <div class="field">
+        <label>Grupo / fecha</label>
+        <input type="text" id="meta-group" placeholder="Grupo 03 — 28 may 2026">
+      </div>
+      <div class="field">
+        <label>Integrantes</label>
+        <input type="text" id="meta-names" placeholder="Apellido, Nombre · Apellido, Nombre">
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== § 03 ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 03</span>
+      <h2 class="section-title">Datos experimentales y ajuste lineal</h2>
+      <span class="section-aside">Edite las celdas en blanco</span>
+    </div>
+
+    <div class="fluid-panels" id="fluid-panels"></div>
+  </section>
+
+  <!-- ==================== § 04 ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 04</span>
+      <h2 class="section-title">Comentarios y observaciones</h2>
+      <span class="section-aside">Cuaderno de campo</span>
+    </div>
+
+    <div class="comments-wrap">
+      <p class="comments-intro">
+        Espacio para anotaciones rápidas durante la práctica: incidencias, dudas,
+        observaciones cualitativas, hipótesis preliminares, ideas para la
+        discusión. Estos apuntes le servirán al momento de redactar el informe.
+      </p>
+      <textarea id="comments" placeholder="Anote aquí lo que vea, lo que dude, lo que no esperaba…"></textarea>
+      <div class="meta">Estos comentarios se incluirán en la exportación</div>
+    </div>
+  </section>
+
+  <!-- ==================== § 05 ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 05</span>
+      <h2 class="section-title">Preguntas de discusión</h2>
+      <span class="section-aside">Para entregar</span>
+    </div>
+
+    <!-- CUSTOMIZE: QUESTIONS
+         Discussion questions for the lab. One <li> per question. Each must have
+         a <textarea> with a unique id (q1, q2, ...). The IDs are referenced in
+         exportJSON() — if you add q3, q4, etc., update that function too.
+    -->
+    <div class="questions">
+      <ol>
+        <li>
+          Estime el número de Reynolds para su esfera de mayor radio usando la viscosidad que obtuvo. ¿Se cumple $\mathrm{Re} \ll 1$? ¿Qué le pasaría al ajuste si alguna esfera no estuviera en régimen de Stokes?
+          <textarea id="q1" rows="3" placeholder="Escriba aquí su respuesta…"></textarea>
+        </li>
+        <li>
+          ¿Por qué la gráfica correcta es $v_t$ vs $r^2$ y no $v_t$ vs $r$? Si hubiera graficado $v_t$ vs $r$, ¿qué forma tendría la curva?
+          <textarea id="q2" rows="3" placeholder="Escriba aquí su respuesta…"></textarea>
+        </li>
+        <li>
+          Compare la viscosidad obtenida en el panel <em>crudo</em> (sin Faxén) con la del panel <em>corregido</em>. ¿Cuánto cambia y en qué dirección sesga el resultado ignorar el efecto de pared? ¿Es consistente con lo que esperaría físicamente?
+          <textarea id="q3" rows="3" placeholder="Escriba aquí su respuesta…"></textarea>
+        </li>
+        <li>
+          La viscosidad de la glicerina depende fuertemente de la temperatura. Busque cómo cambia entre 20 °C y 25 °C y comente si la variación de temperatura durante su práctica pudo afectar el resultado.
+          <textarea id="q4" rows="3" placeholder="Escriba aquí su respuesta…"></textarea>
+        </li>
+        <li>
+          El intercepto del ajuste debería ser cercano a cero. ¿Qué valor le dio? Si se aleja de cero, ¿qué razones físicas o experimentales podrían explicarlo (zona de asentamiento insuficiente, error en $L$, esferas fuera de régimen)?
+          <textarea id="q5" rows="3" placeholder="Escriba aquí su respuesta…"></textarea>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="footer-actions">
+    <button class="btn primary" id="btn-export">↓ Exportar resultados (JSON)</button>
+    <button class="btn" id="btn-print">🖨 Imprimir / Guardar PDF</button>
+    <button class="btn ghost" id="btn-demo">↻ Cargar datos de ejemplo</button>
+    <button class="btn ghost" id="btn-clear">⌫ Limpiar todo</button>
+  </div>
+
+  <p class="colophon">
+    Plantilla reutilizable · <span>Sergio Bravo Medina</span> · Depto. de Física PUJ
+  </p>
+
+</div>
+
+<!-- ====================================================================== -->
+<script>
+"use strict";
+
+/* ------------------------------------------------------------------
+ * KaTeX helper — re-renders math after dynamic DOM updates
+ * ------------------------------------------------------------------ */
+function renderMath(root) {
+  if (typeof renderMathInElement === 'undefined') return;
+  try {
+    renderMathInElement(root || document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$',  right: '$',  display: false},
+      ],
+      throwOnError: false,
+    });
+  } catch (e) { console.warn('KaTeX render error', e); }
+}
+
+/* ------------------------------------------------------------------
+ * LAB CONFIGURATION
+ *
+ * CUSTOMIZE: LAB_CONFIG
+ *
+ * Each measurement panel:
+ *   key:               unique identifier (used in JSON export, CSS hooks)
+ *   cssClass:          panel accent color — defines a CSS class on the panel.
+ *                      Built-in: water (teal), alcohol (rust), mercury (plum),
+ *                      gold, navy. Add new ones in the CSS block above if needed.
+ *   subtitle:          small caps label above the name
+ *   name:              display name (italic header)
+ *   rho_ref:           reference value of the derived quantity (used for % error)
+ *                      [Rename this field to derived_ref when the lab isn't about density.
+ *                      The existing JS in renderResults() and computeDerived() reads
+ *                      cfg.rho_ref — change those references if you rename.]
+ *   rho_ref_note:      short caption next to the reference value
+ *   x_label_tex:       KaTeX string for the independent variable header
+ *   y_label_tex:       KaTeX string for the dependent variable header
+ *   x_units, y_units:  display units (strings — used in plot axes and result cards)
+ *   x_default_err:     instrument resolution for x (used when the per-row toggle is on)
+ *   y_default_err:     instrument resolution for y
+ *   n_rows:            initial number of rows (typically 11; 0 for simulation panels)
+ *   isSimulation:      true if this panel is a virtual experiment (read-only cells,
+ *                      striped background, "▶ Adquirir datos" button, optional schematic)
+ * ------------------------------------------------------------------ */
+const LAB_CONFIG = {
+  fluids: [
+    {
+      key: 'cruda', cssClass: 'cruda',
+      subtitle: 'Panel 1 · Sin corrección de pared',
+      name: 'Velocidad cruda',
+      rho_ref: 1.2, rho_ref_note: 'glicerina ≈ 25 °C (Pa·s)',
+      x_label_tex: 'r^{2}',
+      y_label_tex: 'v_{\\mathrm{med}}',
+      x_units: 'mm²', y_units: 'mm/s',
+      x_default_err: 0.5, y_default_err: 0.5,
+      n_rows: 8,
+      isSimulation: false,
+    },
+    {
+      key: 'corregida', cssClass: 'corregida',
+      subtitle: 'Panel 2 · Corregida por Faxén',
+      name: 'Velocidad corregida',
+      rho_ref: 1.2, rho_ref_note: 'glicerina ≈ 25 °C (Pa·s)',
+      x_label_tex: 'r^{2}',
+      y_label_tex: 'v_{\\infty}',
+      x_units: 'mm²', y_units: 'mm/s',
+      x_default_err: 0.5, y_default_err: 0.5,
+      n_rows: 8,
+      isSimulation: false,
+    },
+    {
+      key: 'sim', cssClass: 'sim',
+      subtitle: 'Panel 3 · Experimento virtual',
+      name: 'Simulación (esfera en glicerina)',
+      rho_ref: 1.2, rho_ref_note: 'glicerina ≈ 25 °C (Pa·s)',
+      x_label_tex: 'r^{2}',
+      y_label_tex: 'v_{\\infty}',
+      x_units: 'mm²', y_units: 'mm/s',
+      x_default_err: 0.5, y_default_err: 0.5,
+      n_rows: 0,
+      isSimulation: true,
+    },
+  ],
+};
+
+/* ------------------------------------------------------------------
+ * STATE
+ * ------------------------------------------------------------------ */
+const STATE = {};
+LAB_CONFIG.fluids.forEach(f => {
+  STATE[f.key] = {
+    rows: Array.from({length: f.n_rows}, () => ({x:'', y:'', xerr:'', yerr:''})),
+    useDefaultErrors: true,
+  };
+});
+
+const $ = (q, root=document) => root.querySelector(q);
+
+function fmt(v, digits=4) {
+  if (v === null || v === undefined || !isFinite(v)) return '—';
+  if (v === 0) return '0';
+  const abs = Math.abs(v);
+  if (abs >= 1e4 || abs < 1e-3) return v.toExponential(digits-1);
+  return Number(v.toPrecision(digits)).toString();
+}
+function fmtUncert(val, err) {
+  if (!isFinite(val)) return '—';
+  if (!isFinite(err) || err === 0) return fmt(val, 4);
+  const errExp = Math.floor(Math.log10(Math.abs(err)));
+  const dec = Math.max(0, -errExp + 1);
+  return `${val.toFixed(dec)} ± ${err.toFixed(dec)}`;
+}
+
+/* ------------------------------------------------------------------
+ * Linear regression: y = a + b x
+ * ------------------------------------------------------------------ */
+function linearFit(points) {
+  const n = points.length;
+  if (n < 2) return null;
+  let sx=0, sy=0, sxx=0, sxy=0;
+  for (const {x,y} of points) { sx+=x; sy+=y; sxx+=x*x; sxy+=x*y; }
+  const denom = n*sxx - sx*sx;
+  if (denom === 0) return null;
+  const b = (n*sxy - sx*sy) / denom;
+  const a = (sy - b*sx) / n;
+  let rss = 0;
+  const residuals = [];
+  for (const {x,y} of points) {
+    const yhat = a + b*x;
+    const r = y - yhat;
+    rss += r*r;
+    residuals.push({x, y, yhat, r});
+  }
+  const yMean = sy/n;
+  let tss = 0;
+  for (const {y} of points) tss += (y - yMean)*(y - yMean);
+  const r2 = tss === 0 ? 1 : 1 - rss/tss;
+  let sa = NaN, sb = NaN;
+  if (n > 2) {
+    const sigma2 = rss / (n - 2);
+    sb = Math.sqrt(sigma2 * n / denom);
+    sa = Math.sqrt(sigma2 * sxx / denom);
+  }
+  return {a, b, sa, sb, r2, n, residuals};
+}
+
+/* ==================================================================
+ * CUSTOMIZE: PHYSICS  —  Ley de Stokes
+ *
+ * Modelo:  v_t = [ 2 (rho_s - rho_f) g / (9 eta) ] * r^2
+ *   El companion grafica v [mm/s] en y, r^2 [mm^2] en x.
+ *   La pendiente del ajuste m_form está en (mm/s)/mm^2 = 1/(mm·s).
+ *   Conversión a SI:  v [m/s] = v[mm/s] * 1e-3 ;  r^2 [m^2] = r^2[mm^2] * 1e-6
+ *   => m_SI [1/(m·s)] = m_form * (1e-3 / 1e-6) = m_form * 1e3
+ *
+ * Cantidad recuperada:
+ *   eta = 2 (rho_s - rho_f) g / (9 m_SI)        [Pa·s]
+ *
+ * Propagación de error (eta = C / m, con C = 2 Δρ g / 9):
+ *   eta depende de rho_s, rho_f (via Δρ) y de la pendiente m.
+ *   sigma_eta/|eta| = sqrt( (sigma_m/m)^2 + (sigma_Δρ/Δρ)^2 )
+ *   con sigma_Δρ = sqrt(sigma_rho_s^2 + sigma_rho_f^2)  (resta -> errores absolutos)
+ *   Tomamos sigma_rho_f = 0 (valor de tabla); el usuario da sigma_rho_s.
+ *
+ * Lee del formulario: rho_s, rho_s_err, rho_f, g (no usa un radio: cada r ya
+ * está en el eje x). El factor de Faxén NO se aplica aquí: el usuario alimenta
+ * v_med (panel crudo) o v_inf ya corregida (panel corregido).
+ * ================================================================== */
+function computeViscosity(slope, slope_err) {
+  const rho_s   = parseFloat(($('#rho-s')||{}).value);
+  const rho_s_e = parseFloat(($('#rho-s-err')||{}).value) || 0;
+  const rho_f   = parseFloat(($('#rho-f')||{}).value);
+  const g       = parseFloat(($('#grav')||{}).value);
+  if (!isFinite(slope) || slope === 0) return {rho: NaN, rho_err: NaN};
+  if (!isFinite(rho_s) || !isFinite(rho_f) || !isFinite(g)) return {rho: NaN, rho_err: NaN};
+  const dRho = rho_s - rho_f;                 // kg/m^3
+  const m_SI = slope * 1e3;                   // 1/(m·s)
+  const eta = 2 * dRho * g / (9 * m_SI);      // Pa·s
+  const dRho_e = Math.sqrt(rho_s_e*rho_s_e);  // sigma_rho_f = 0
+  const rel = Math.sqrt(
+    Math.pow((slope_err||0) / slope, 2) +
+    (dRho !== 0 ? Math.pow(dRho_e / dRho, 2) : 0)
+  );
+  const eta_err = Math.abs(eta) * (isFinite(rel) ? rel : 0);
+  // Return under {rho, rho_err} to match the template's call sites.
+  return {rho: eta, rho_err: eta_err};
+}
+/* ============= END CUSTOMIZE: PHYSICS ============= */
+
+/* ------------------------------------------------------------------
+ * Build a fluid panel
+ * ------------------------------------------------------------------ */
+function buildFluidPanel(cfg) {
+  const wrap = document.createElement('article');
+  wrap.className = `fluid-panel ${cfg.cssClass}` + (cfg.isSimulation ? ' is-sim' : '');
+  wrap.dataset.fluid = cfg.key;
+
+  const simBanner = cfg.isSimulation
+    ? `<div class="sim-banner">Simulación · No reemplaza datos de laboratorio</div>` : '';
+
+  const simHMaxDefault = 2;
+
+  const simControls = cfg.isSimulation ? `
+    <div class="sim-controls">
+      <div class="field">
+        <label>Núm. de esferas</label>
+        <input type="number" data-sim-n value="8" min="3" max="20" step="1">
+      </div>
+      <div class="field">
+        <label>Ruido relativo (%)</label>
+        <input type="number" data-sim-noise value="2.0" min="0" max="10" step="0.1">
+      </div>
+      <div class="field">
+        <label>r<sub>min</sub> – r<sub>max</sub> (mm)</label>
+        <div class="pair">
+          <input type="number" data-sim-hmin value="0.5" step="0.25">
+          <span class="pm">–</span>
+          <input type="number" data-sim-hmax value="${simHMaxDefault}" step="0.25">
+        </div>
+      </div>
+      <button class="acquire" data-sim-go>▶ Adquirir datos</button>
+    </div>
+  ` : '';
+
+  const simSchematic = cfg.isSimulation ? `
+    <div class="sim-schematic" data-schematic>
+      <svg viewBox="0 0 160 240" xmlns="http://www.w3.org/2000/svg">
+        <!-- tube walls -->
+        <rect class="tube-wall" x="56" y="14" width="48" height="212" rx="3"
+              fill="rgba(110,160,168,0.10)" stroke="var(--ink-soft)" stroke-width="1.4"/>
+        <!-- glycerin fill -->
+        <rect x="58" y="24" width="44" height="200" fill="rgba(184,134,11,0.10)"/>
+        <!-- top mark (start of L) -->
+        <line class="mark" data-mark-top x1="50" y1="70" x2="110" y2="70"
+              stroke="var(--rust)" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text class="label-text" x="114" y="73" fill="var(--rust)">marca sup.</text>
+        <!-- bottom mark (end of L) -->
+        <line class="mark" data-mark-bot x1="50" y1="200" x2="110" y2="200"
+              stroke="var(--rust)" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text class="label-text" x="114" y="203" fill="var(--rust)">marca inf.</text>
+        <!-- L brace -->
+        <line x1="46" y1="70" x2="46" y2="200" stroke="var(--ink-faded)" stroke-width="0.8"/>
+        <text class="label-text" x="30" y="138" fill="var(--ink-soft)" transform="rotate(-90 30 138)">L</text>
+        <!-- settling zone hint -->
+        <text class="label-text" x="80" y="44" text-anchor="middle" fill="var(--ink-faded)">asentamiento</text>
+        <!-- falling sphere -->
+        <circle class="sphere" data-sphere cx="80" cy="34" r="7"
+                fill="#4a4a4a" stroke="var(--ink)" stroke-width="1"/>
+        <circle data-sphere-hl cx="77" cy="31" r="2" fill="rgba(255,255,255,0.45)"/>
+      </svg>
+      <div class="readout">
+        <span class="step" data-step>En reposo</span>
+        <span class="label">Radio de la esfera</span>
+        <span class="value" data-readout-h>—<span class="unit">mm</span></span>
+        <span class="label">Velocidad terminal $v_\\infty$</span>
+        <span class="value" data-readout-tg>—<span class="unit">mm/s</span></span>
+      </div>
+    </div>
+  ` : '';
+
+  wrap.innerHTML = `
+    ${simBanner}
+    <div class="panel-head">
+      <h3>
+        <span class="label">${cfg.subtitle}</span>
+        ${cfg.name}
+      </h3>
+      <div class="ref">
+        $\\eta_{\\rm ref}$ = <strong>${cfg.rho_ref.toFixed(3)}</strong> Pa·s
+        <br><span style="font-size:11px; color:var(--ink-faded);">${cfg.rho_ref_note}</span>
+      </div>
+    </div>
+
+    ${simControls}
+    ${simSchematic}
+
+    <div class="panel-grid">
+      <div class="data-block">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="idx">#</th>
+              <th>
+                <span data-x-label></span>
+                <span class="unit">${cfg.x_units}</span>
+              </th>
+              <th data-xerr-head style="display:none">
+                <span data-xerr-label></span>
+                <span class="unit">${cfg.x_units}</span>
+              </th>
+              <th>
+                <span data-y-label></span>
+                <span class="unit">${cfg.y_units}</span>
+              </th>
+              <th data-yerr-head style="display:none">
+                <span data-yerr-label></span>
+                <span class="unit">${cfg.y_units}</span>
+              </th>
+              <th class="act"></th>
+            </tr>
+          </thead>
+          <tbody data-tbody></tbody>
+        </table>
+        <div class="table-actions">
+          ${cfg.isSimulation ? '' : '<button class="btn" data-add>+ Fila</button><button class="btn ghost" data-paste>⎘ Pegar</button>'}
+          <label class="err-toggle">
+            <input type="checkbox" data-default-errs checked>
+            Usar σ por defecto (${cfg.x_default_err} ${cfg.x_units} / ${cfg.y_default_err} ${cfg.y_units})
+          </label>
+          <span style="flex:1"></span>
+          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-faded);" data-counter></span>
+        </div>
+      </div>
+
+      <div class="plot-block">
+        <div class="plot-frame">
+          <svg viewBox="0 0 480 360" preserveAspectRatio="none" data-plot></svg>
+        </div>
+        <div class="plot-frame residual">
+          <svg viewBox="0 0 480 130" preserveAspectRatio="none" data-residuals></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="result-cell">
+        <span class="key">Pendiente <span data-key-m></span></span>
+        <span class="val" data-slope>—</span>
+      </div>
+      <div class="result-cell">
+        <span class="key">Intercepto <span data-key-b></span></span>
+        <span class="val" data-intercept>—</span>
+      </div>
+      <div class="result-cell">
+        <span class="key"><span data-key-r2></span></span>
+        <span class="val" data-r2>—</span>
+      </div>
+      <div class="result-cell">
+        <span class="key"><span data-key-n></span></span>
+        <span class="val" data-n>—</span>
+      </div>
+      <div class="result-cell">
+        <span class="key">Viscosidad $\\eta$</span>
+        <span class="val" data-rho>—</span>
+      </div>
+      <div class="result-cell error-cell">
+        <span class="key">% de error</span>
+        <span class="val" data-pct>—</span>
+      </div>
+    </div>
+
+    <!-- CUSTOMIZE: MATH_STRIP
+         Two LaTeX rows shown at the bottom of every panel.
+         Row 1 = the model equation (linear relationship).
+         Row 2 = the derived-quantity formula.
+         Match the labels to the language of the lab.
+         Note: backslashes are doubled because we're inside a JS template literal. -->
+    <div class="math-strip">
+      <div class="math-row">
+        <span class="math-label">Modelo</span>
+        <span>$v_t = \\dfrac{2(\\rho_s-\\rho_f)g}{9\\eta}\\, r^{2}$</span>
+      </div>
+      <div class="math-row">
+        <span class="math-label">Viscosidad</span>
+        <span>$\\eta = \\dfrac{2(\\rho_s-\\rho_f)g}{9\\,m}$</span>
+      </div>
+    </div>
+  `;
+  return wrap;
+}
+
+/* ------------------------------------------------------------------
+ * Render KaTeX into specific placeholders (avoids dollar-delimiter parsing)
+ * ------------------------------------------------------------------ */
+function renderPanelMath(panel, cfg) {
+  // table headers
+  const targets = [
+    ['[data-x-label]',     cfg.x_label_tex],
+    ['[data-y-label]',     cfg.y_label_tex],
+    ['[data-xerr-label]',  `\\sigma_{${cfg.x_label_tex}}`],
+    ['[data-yerr-label]',  `\\sigma_{${cfg.y_label_tex.replace(/\//g, '/')}}`],
+    ['[data-key-m]',       'm'],
+    ['[data-key-b]',       'b'],
+    ['[data-key-r2]',      'r^{2}'],
+    ['[data-key-n]',       'N'],
+  ];
+  for (const [sel, tex] of targets) {
+    const el = panel.querySelector(sel);
+    if (el && typeof katex !== 'undefined') {
+      el.innerHTML = '';
+      try { katex.render(tex, el, {throwOnError: false}); }
+      catch (e) { el.textContent = tex; }
+    }
+  }
+  // also process $..$ math in panel-head, math-strip
+  renderMath(panel);
+}
+
+/* ------------------------------------------------------------------
+ * Table render
+ * ------------------------------------------------------------------ */
+function renderRows(panel, cfg) {
+  const tbody = $('[data-tbody]', panel);
+  const rows = STATE[cfg.key].rows;
+  const useDefaults = STATE[cfg.key].useDefaultErrors;
+  $('[data-xerr-head]', panel).style.display = useDefaults ? 'none' : '';
+  $('[data-yerr-head]', panel).style.display = useDefaults ? 'none' : '';
+
+  tbody.innerHTML = '';
+  if (rows.length === 0) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td colspan="${useDefaults ? 4 : 6}" style="padding:18px; text-align:center; font-family:var(--serif); font-style:italic; color:var(--ink-faded);">
+      ${cfg.isSimulation ? 'Pulse «Adquirir datos» para generar mediciones simuladas.' : 'No hay datos. Use «+ Fila» para empezar.'}
+    </td>`;
+    tbody.appendChild(tr);
+  } else {
+    rows.forEach((row, i) => {
+      const tr = document.createElement('tr');
+      const xerrCol = useDefaults ? '' : `<td><input type="number" step="any" class="err" data-xerr data-row="${i}" placeholder="${cfg.x_default_err}" value="${row.xerr ?? ''}"></td>`;
+      const yerrCol = useDefaults ? '' : `<td><input type="number" step="any" class="err" data-yerr data-row="${i}" placeholder="${cfg.y_default_err}" value="${row.yerr ?? ''}"></td>`;
+      const delBtn = cfg.isSimulation ? '' : `<button class="row-del" data-del="${i}" title="Eliminar fila">×</button>`;
+      tr.innerHTML = `
+        <td class="idx">${i+1}</td>
+        <td><input type="number" step="any" data-x data-row="${i}" placeholder="—" value="${row.x ?? ''}" ${cfg.isSimulation ? 'readonly' : ''}></td>
+        ${xerrCol}
+        <td><input type="number" step="any" data-y data-row="${i}" placeholder="—" value="${row.y ?? ''}" ${cfg.isSimulation ? 'readonly' : ''}></td>
+        ${yerrCol}
+        <td class="act">${delBtn}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+  updateCounter(panel, cfg);
+}
+
+function updateCounter(panel, cfg) {
+  const valid = getValidPoints(cfg.key).length;
+  const total = STATE[cfg.key].rows.length;
+  $('[data-counter]', panel).textContent = total > 0 ? `${valid}/${total} pares válidos` : '';
+}
+
+function getValidPoints(key) {
+  const cfg = LAB_CONFIG.fluids.find(f => f.key === key);
+  const useDefaults = STATE[key].useDefaultErrors;
+  return STATE[key].rows
+    .map(r => {
+      const x = parseFloat(r.x);
+      const y = parseFloat(r.y);
+      const xerr = useDefaults ? cfg.x_default_err : (parseFloat(r.xerr) || cfg.x_default_err);
+      const yerr = useDefaults ? cfg.y_default_err : (parseFloat(r.yerr) || cfg.y_default_err);
+      return {x, y, xerr, yerr};
+    })
+    .filter(p => isFinite(p.x) && isFinite(p.y));
+}
+
+/* ------------------------------------------------------------------
+ * Plot render
+ * ------------------------------------------------------------------ */
+function renderPlot(panel, cfg) {
+  const points = getValidPoints(cfg.key);
+  const svg = $('[data-plot]', panel);
+  const resSvg = $('[data-residuals]', panel);
+  svg.innerHTML = '';
+  resSvg.innerHTML = '';
+
+  const W = 480, H = 360;
+  const margin = {l: 56, r: 18, t: 16, b: 50};
+  const innerW = W - margin.l - margin.r;
+  const innerH = H - margin.t - margin.b;
+
+  if (points.length < 2) {
+    svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle"
+      style="font-size:13px; font-style:italic; fill: var(--ink-faded); font-family: var(--serif);">
+      Ingrese al menos 2 pares de datos
+    </text>`;
+    return null;
+  }
+
+  const xs = points.map(p => p.x);
+  const ys = points.map(p => p.y);
+  let xMin = Math.min(...xs), xMax = Math.max(...xs);
+  let yMin = Math.min(...ys), yMax = Math.max(...ys);
+  const xErrMax = Math.max(...points.map(p => p.xerr));
+  const yErrMax = Math.max(...points.map(p => p.yerr));
+  const xPad = Math.max((xMax - xMin) * 0.08, xErrMax * 1.5) || 1;
+  const yPad = Math.max((yMax - yMin) * 0.08, yErrMax * 1.5) || 1;
+  xMin -= xPad; xMax += xPad;
+  yMin -= yPad; yMax += yPad;
+
+  const X = x => margin.l + (x - xMin) / (xMax - xMin) * innerW;
+  const Y = y => margin.t + innerH - (y - yMin) / (yMax - yMin) * innerH;
+
+  function niceTicks(min, max, n=5) {
+    const range = max - min;
+    const step0 = range / (n-1);
+    const mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    const norm = step0 / mag;
+    let step;
+    if      (norm < 1.5) step = 1*mag;
+    else if (norm < 3)   step = 2*mag;
+    else if (norm < 7)   step = 5*mag;
+    else                 step = 10*mag;
+    const start = Math.ceil(min/step) * step;
+    const ticks = [];
+    for (let v = start; v <= max + step*0.001; v += step) ticks.push(v);
+    return ticks;
+  }
+  const xTicks = niceTicks(xMin, xMax);
+  const yTicks = niceTicks(yMin, yMax);
+
+  let s = '';
+  for (const t of xTicks) s += `<line class="grid-line" x1="${X(t)}" y1="${margin.t}" x2="${X(t)}" y2="${margin.t+innerH}"/>`;
+  for (const t of yTicks) s += `<line class="grid-line" x1="${margin.l}" y1="${Y(t)}" x2="${margin.l+innerW}" y2="${Y(t)}"/>`;
+  s += `<line class="axis-line" x1="${margin.l}" y1="${margin.t+innerH}" x2="${margin.l+innerW}" y2="${margin.t+innerH}"/>`;
+  s += `<line class="axis-line" x1="${margin.l}" y1="${margin.t}" x2="${margin.l}" y2="${margin.t+innerH}"/>`;
+  for (const t of xTicks) s += `<text class="tick-label" x="${X(t)}" y="${margin.t+innerH+14}" text-anchor="middle">${fmt(t,3)}</text>`;
+  for (const t of yTicks) s += `<text class="tick-label" x="${margin.l-6}" y="${Y(t)+3}" text-anchor="end">${fmt(t,3)}</text>`;
+  // Plain axis text using Unicode (SVG doesn't render KaTeX)
+  s += `<text class="axis-title italic" x="${margin.l+innerW/2}" y="${H-12}" text-anchor="middle">${cfg.x_label_tex} (${cfg.x_units})</text>`;
+  s += `<text class="axis-title italic" x="${15}" y="${margin.t+innerH/2}" text-anchor="middle" transform="rotate(-90 15 ${margin.t+innerH/2})">${cfg.y_label_tex} (${cfg.y_units})</text>`;
+
+  const fit = linearFit(points);
+  if (fit) {
+    const x1 = xMin, x2 = xMax;
+    const y1 = fit.a + fit.b*x1;
+    const y2 = fit.a + fit.b*x2;
+    s += `<line class="fit-line" x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}"/>`;
+  }
+
+  for (const p of points) {
+    const cx = X(p.x), cy = Y(p.y);
+    if (p.xerr > 0) {
+      const xL = X(p.x - p.xerr), xR = X(p.x + p.xerr);
+      s += `<line class="errbar" x1="${xL}" y1="${cy}" x2="${xR}" y2="${cy}"/>`;
+      s += `<line class="errbar" x1="${xL}" y1="${cy-3}" x2="${xL}" y2="${cy+3}"/>`;
+      s += `<line class="errbar" x1="${xR}" y1="${cy-3}" x2="${xR}" y2="${cy+3}"/>`;
+    }
+    if (p.yerr > 0) {
+      const yU = Y(p.y + p.yerr), yD = Y(p.y - p.yerr);
+      s += `<line class="errbar" x1="${cx}" y1="${yU}" x2="${cx}" y2="${yD}"/>`;
+      s += `<line class="errbar" x1="${cx-3}" y1="${yU}" x2="${cx+3}" y2="${yU}"/>`;
+      s += `<line class="errbar" x1="${cx-3}" y1="${yD}" x2="${cx+3}" y2="${yD}"/>`;
+    }
+  }
+  for (const p of points) s += `<circle class="data-point" cx="${X(p.x)}" cy="${Y(p.y)}" r="4"/>`;
+  svg.innerHTML = s;
+
+  if (fit) {
+    const rW = 480, rH = 130;
+    const rMargin = {l: 56, r: 18, t: 12, b: 28};
+    const rInnerW = rW - rMargin.l - rMargin.r;
+    const rInnerH = rH - rMargin.t - rMargin.b;
+    let rMax = 0;
+    for (const r of fit.residuals) rMax = Math.max(rMax, Math.abs(r.r));
+    rMax = rMax * 1.2 || 1;
+    const RX = x => rMargin.l + (x - xMin) / (xMax - xMin) * rInnerW;
+    const RY = r => rMargin.t + rInnerH/2 - (r/rMax) * (rInnerH/2);
+    let rs = '';
+    rs += `<line class="axis-line" x1="${rMargin.l}" y1="${rMargin.t+rInnerH}" x2="${rMargin.l+rInnerW}" y2="${rMargin.t+rInnerH}"/>`;
+    rs += `<line class="axis-line" x1="${rMargin.l}" y1="${rMargin.t}" x2="${rMargin.l}" y2="${rMargin.t+rInnerH}"/>`;
+    rs += `<line class="residual-zero" x1="${rMargin.l}" y1="${rMargin.t+rInnerH/2}" x2="${rMargin.l+rInnerW}" y2="${rMargin.t+rInnerH/2}"/>`;
+    for (const r of fit.residuals) {
+      rs += `<line class="residual-bar" x1="${RX(r.x)}" y1="${rMargin.t+rInnerH/2}" x2="${RX(r.x)}" y2="${RY(r.r)}"/>`;
+      rs += `<circle class="data-point" cx="${RX(r.x)}" cy="${RY(r.r)}" r="3"/>`;
+    }
+    rs += `<text class="tick-label" x="${rMargin.l-6}" y="${rMargin.t+8}" text-anchor="end">+${fmt(rMax,2)}</text>`;
+    rs += `<text class="tick-label" x="${rMargin.l-6}" y="${rMargin.t+rInnerH+1}" text-anchor="end">${fmt(-rMax,2)}</text>`;
+    rs += `<text class="tick-label" x="${rMargin.l-6}" y="${rMargin.t+rInnerH/2+3}" text-anchor="end">0</text>`;
+    rs += `<text class="axis-title" x="${rMargin.l+rInnerW/2}" y="${rH-8}" text-anchor="middle">residuos</text>`;
+    resSvg.innerHTML = rs;
+  }
+  return fit;
+}
+
+/* ------------------------------------------------------------------
+ * Results card
+ * ------------------------------------------------------------------ */
+function renderResults(panel, cfg, fit) {
+  const slopeEl  = $('[data-slope]', panel);
+  const interEl  = $('[data-intercept]', panel);
+  const r2El     = $('[data-r2]', panel);
+  const nEl      = $('[data-n]', panel);
+  const rhoEl    = $('[data-rho]', panel);
+  const pctEl    = $('[data-pct]', panel);
+
+  if (!fit) {
+    [slopeEl, interEl, r2El, nEl, rhoEl, pctEl].forEach(e => {
+      e.innerHTML = '<span class="pending">—</span>';
+      e.classList.remove('good','warn','bad');
+    });
+    return;
+  }
+  slopeEl.innerHTML = `${fmtUncert(fit.b, fit.sb)} <span class="unit">${cfg.y_units}/${cfg.x_units}</span>`;
+  interEl.innerHTML = `${fmtUncert(fit.a, fit.sa)} <span class="unit">${cfg.y_units}</span>`;
+  r2El.textContent = fit.r2.toFixed(4);
+  nEl.textContent  = fit.n;
+
+  const {rho, rho_err} = computeViscosity(fit.b, fit.sb);
+  if (!isFinite(rho)) {
+    rhoEl.innerHTML = `<span class="pending">requiere ρ, g</span>`;
+    pctEl.innerHTML = `<span class="pending">—</span>`;
+    return;
+  }
+  rhoEl.innerHTML = `${fmtUncert(rho, rho_err)} <span class="unit">Pa·s</span>`;
+  const pct = 100 * (rho - cfg.rho_ref) / cfg.rho_ref;
+  const absPct = Math.abs(pct);
+  pctEl.innerHTML = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)} <span class="unit">%</span>`;
+  pctEl.classList.remove('good','warn','bad');
+  if (absPct < 3)        pctEl.classList.add('good');
+  else if (absPct < 10)  pctEl.classList.add('warn');
+  else                   pctEl.classList.add('bad');
+
+  if (fit.b < 0) {
+    slopeEl.innerHTML += ` <span style="color:var(--bad);font-style:italic;font-size:11px;font-family:var(--sans);text-transform:uppercase;letter-spacing:0.08em;">⚠ revisar signo</span>`;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Refresh
+ * ------------------------------------------------------------------ */
+function refreshPanel(cfg) {
+  const panel = document.querySelector(`.fluid-panel[data-fluid="${cfg.key}"]`);
+  if (!panel) return;
+  updateCounter(panel, cfg);
+  const fit = renderPlot(panel, cfg);
+  renderResults(panel, cfg, fit);
+}
+
+function refreshAll() {
+  LAB_CONFIG.fluids.forEach(refreshPanel);
+}
+
+/* ------------------------------------------------------------------
+ * Stokes simulation — animated
+ *   Genera N esferas de distinto radio, calcula la velocidad terminal
+ *   teórica de Stokes (v = 2(rho_s-rho_f)g/(9 eta) r^2), le añade ruido,
+ *   y registra los pares (r^2, v_inf) en la tabla. La animación deja caer
+ *   una esfera de la marca superior a la inferior a su velocidad terminal,
+ *   mostrando radio y v_inf en vivo. Rows se escriben al terminar.
+ * ------------------------------------------------------------------ */
+function runSimulation(cfg, panel) {
+  const rho_s = parseFloat(($('#rho-s')||{}).value);
+  const rho_f = parseFloat(($('#rho-f')||{}).value);
+  const g     = parseFloat(($('#grav')||{}).value);
+  if (!isFinite(rho_s) || !isFinite(rho_f) || !isFinite(g)) {
+    alert('Defina primero ρ_s, ρ_f y g en §02.');
+    return;
+  }
+  if (rho_s <= rho_f) {
+    alert('La esfera debe ser más densa que el fluido (ρ_s > ρ_f) para que caiga.');
+    return;
+  }
+  const eta_ref = cfg.rho_ref;  // Pa·s, viscosidad "verdadera" de la simulación
+  const N = Math.max(3, Math.min(20, parseInt($('[data-sim-n]', panel).value) || 8));
+  const noisePct = Math.max(0, parseFloat($('[data-sim-noise]', panel).value) || 0);
+  let rMin = parseFloat($('[data-sim-hmin]', panel).value) || 1;
+  let rMax = parseFloat($('[data-sim-hmax]', panel).value) || 4;
+  if (rMax <= rMin) rMax = rMin + 3;
+
+  // Box-Muller Gaussian
+  const gauss = () => {
+    let u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v);
+  };
+
+  // v_terminal (m/s) from Stokes for radius r (m)
+  const C = 2 * (rho_s - rho_f) * g / (9 * eta_ref);   // [1/(m·s)]
+  const vTerm_mm = (r_mm) => {
+    const r_m = r_mm / 1000;
+    return C * r_m * r_m * 1000;  // back to mm/s
+  };
+
+  // Generate spheres up front
+  const radii = [];
+  for (let i = 0; i < N; i++) radii.push(rMin + (rMax - rMin) * i / (N - 1));
+  const rows = radii.map(r => {
+    const v_true = vTerm_mm(r);                 // mm/s
+    const v_noise = gauss() * (noisePct/100) * Math.abs(v_true);
+    const r_noise = gauss() * 0.02 * r;         // small radius scatter
+    const r_meas = r + r_noise;
+    const v_meas = v_true + v_noise;
+    return {
+      x: (r_meas*r_meas).toFixed(3),            // r^2 (mm^2) -> table x
+      y: v_meas.toFixed(3),                     // v_inf (mm/s) -> table y
+      r_true: r, v_true,
+      xerr: '', yerr: '',
+    };
+  });
+
+  // Lock the button
+  const btn = $('[data-sim-go]', panel);
+  btn.disabled = true;
+  const oldText = btn.textContent;
+  btn.textContent = '◌ Adquiriendo…';
+
+  const sch = $('[data-schematic]', panel);
+  if (!sch) { finalize(); return; }
+  const sphere   = $('[data-sphere]',    sch);
+  const sphereHl = $('[data-sphere-hl]', sch);
+  const stepEl   = $('[data-step]',      sch);
+  const readoutR = $('[data-readout-h]', sch);
+  const readoutV = $('[data-readout-tg]',sch);
+
+  // SVG geometry (keep in sync with markup)
+  const Y_TOP = 70, Y_BOT = 200;   // marks
+  const Y_START = 34;              // resting position above top mark
+  const vMaxAll = Math.max(...rows.map(r => r.v_true)) || 1;
+
+  let i = 0;
+  function tick() {
+    if (i >= rows.length) {
+      stepEl.textContent = `✓ ${rows.length} esferas registradas`;
+      sphere.setAttribute('cy', Y_START);
+      sphereHl.setAttribute('cy', Y_START - 3);
+      btn.disabled = false;
+      btn.textContent = oldText;
+      finalize();
+      return;
+    }
+    const row = rows[i];
+    const r = row.r_true;
+    const v = row.v_true;
+    // sphere visual radius: scale 1–4 mm -> 4–9 px
+    const pr = 4 + (r - rMin) / Math.max(0.001,(rMax - rMin)) * 5;
+    sphere.setAttribute('r', pr.toFixed(1));
+
+    // reset to start, then animate fall: duration inversely ~ v (faster spheres fall quicker)
+    sphere.style.transition = 'none';
+    sphereHl.style.transition = 'none';
+    sphere.setAttribute('cy', Y_START);
+    sphereHl.setAttribute('cy', Y_START - 3);
+
+    const fallMs = 300 + 700 * (1 - v / vMaxAll);  // 300–1000 ms
+    // force reflow then animate
+    void sphere.getBoundingClientRect();
+    sphere.style.transition = `cy ${fallMs}ms linear, r 0.18s ease-out`;
+    sphereHl.style.transition = `cy ${fallMs}ms linear`;
+    sphere.setAttribute('cy', Y_BOT);
+    sphereHl.setAttribute('cy', Y_BOT - 3);
+
+    stepEl.textContent = `Esfera ${i+1} / ${rows.length}`;
+    readoutR.innerHTML = `${r.toFixed(2)}<span class="unit">mm</span>`;
+    readoutV.innerHTML = `${v.toFixed(2)}<span class="unit">mm/s</span>`;
+
+    i++;
+    setTimeout(tick, fallMs + 220);
+  }
+
+  function finalize() {
+    STATE[cfg.key].rows = rows.map(r => ({ x: r.x, y: r.y, xerr:'', yerr:'' }));
+    renderRows(panel, cfg);
+    refreshPanel(cfg);
+  }
+
+  tick();
+}
+
+/* ------------------------------------------------------------------
+ * Bind events per panel
+ * ------------------------------------------------------------------ */
+function bindPanel(cfg) {
+  const panel = document.querySelector(`.fluid-panel[data-fluid="${cfg.key}"]`);
+  if (!panel) return;
+
+  panel.addEventListener('input', e => {
+    const t = e.target;
+    if (!t.dataset || t.dataset.row === undefined) return;
+    const i = +t.dataset.row;
+    if (t.matches('input[data-x]'))    STATE[cfg.key].rows[i].x = t.value;
+    if (t.matches('input[data-y]'))    STATE[cfg.key].rows[i].y = t.value;
+    if (t.matches('input[data-xerr]')) STATE[cfg.key].rows[i].xerr = t.value;
+    if (t.matches('input[data-yerr]')) STATE[cfg.key].rows[i].yerr = t.value;
+    refreshPanel(cfg);
+  });
+
+  panel.addEventListener('change', e => {
+    if (e.target.matches('[data-default-errs]')) {
+      STATE[cfg.key].useDefaultErrors = e.target.checked;
+      renderRows(panel, cfg);
+      refreshPanel(cfg);
+    }
+  });
+
+  panel.addEventListener('click', e => {
+    if (e.target.matches('[data-del]')) {
+      const i = +e.target.dataset.del;
+      STATE[cfg.key].rows.splice(i, 1);
+      renderRows(panel, cfg);
+      refreshPanel(cfg);
+    } else if (e.target.matches('[data-add]')) {
+      STATE[cfg.key].rows.push({x:'',y:'',xerr:'',yerr:''});
+      renderRows(panel, cfg);
+    } else if (e.target.matches('[data-paste]')) {
+      pasteFromClipboard(cfg);
+    } else if (e.target.matches('[data-sim-go]')) {
+      runSimulation(cfg, panel);
+    }
+  });
+}
+
+async function pasteFromClipboard(cfg) {
+  let text;
+  try { text = await navigator.clipboard.readText(); }
+  catch (e) { text = prompt('Pegue aquí los datos (separados por tab, coma o espacio; un par x y por línea):'); }
+  if (text) parsePastedData(text, cfg);
+}
+
+function parsePastedData(text, cfg) {
+  const lines = text.trim().split(/\r?\n/);
+  const rows = [];
+  for (const line of lines) {
+    const parts = line.trim().split(/[\s,;\t]+/);
+    if (parts.length >= 2) {
+      const x = parseFloat(parts[0]);
+      const y = parseFloat(parts[1]);
+      if (isFinite(x) && isFinite(y)) {
+        rows.push({x: String(x), y: String(y), xerr:'', yerr:''});
+      }
+    }
+  }
+  if (rows.length > 0) {
+    STATE[cfg.key].rows = rows;
+    const panel = document.querySelector(`.fluid-panel[data-fluid="${cfg.key}"]`);
+    renderRows(panel, cfg);
+    refreshPanel(cfg);
+  } else {
+    alert('No se pudo interpretar los datos pegados.');
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Export / demo / clear
+ * ------------------------------------------------------------------ */
+function exportJSON() {
+  const out = {
+    lab: 'Ley de Stokes — Viscosidad de la glicerina · Fluidos y Termodinámica',
+    timestamp: new Date().toISOString(),
+    setup: {
+      rho_s_kg_m3: parseFloat($('#rho-s').value) || null,
+      rho_s_err_kg_m3: parseFloat($('#rho-s-err').value) || null,
+      rho_f_kg_m3: parseFloat($('#rho-f').value) || null,
+      g_m_s2: parseFloat($('#grav').value) || null,
+      tube_D_mm: parseFloat($('#tube-D').value) || null,
+      tube_D_err_mm: parseFloat($('#tube-D-err').value) || null,
+      group: $('#meta-group').value,
+      members: $('#meta-names').value,
+    },
+    data: {},
+    comments: $('#comments').value,
+    answers: {
+      q1: $('#q1').value, q2: $('#q2').value, q3: $('#q3').value,
+      q4: $('#q4').value, q5: $('#q5').value,
+    },
+  };
+  for (const cfg of LAB_CONFIG.fluids) {
+    const points = getValidPoints(cfg.key);
+    const fit = linearFit(points);
+    let derived = null;
+    if (fit) {
+      const visc = computeViscosity(fit.b, fit.sb);
+      derived = {
+        slope: fit.b, slope_err: fit.sb,
+        intercept: fit.a, intercept_err: fit.sa,
+        r2: fit.r2, n: fit.n,
+        eta_exp: isFinite(visc.rho) ? visc.rho : null,
+        eta_exp_err: isFinite(visc.rho_err) ? visc.rho_err : null,
+        eta_ref: cfg.rho_ref,
+        pct_error: isFinite(visc.rho) ? 100*(visc.rho - cfg.rho_ref)/cfg.rho_ref : null,
+      };
+    }
+    out.data[cfg.key] = {
+      name: cfg.name,
+      is_simulation: !!cfg.isSimulation,
+      eta_ref: cfg.rho_ref,
+      use_default_errors: STATE[cfg.key].useDefaultErrors,
+      x_default_err: cfg.x_default_err,
+      y_default_err: cfg.y_default_err,
+      rows: STATE[cfg.key].rows,
+      fit: derived,
+    };
+  }
+  const blob = new Blob([JSON.stringify(out, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const stamp = new Date().toISOString().slice(0,16).replace(/[:T]/g,'-');
+  a.download = `lab-stokes_${stamp}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function loadDemo() {
+  $('#rho-s').value = '7850';
+  $('#rho-s-err').value = '50';
+  $('#rho-f').value = '1260';
+  $('#grav').value = '9.776';
+  $('#tube-D').value = '30';
+  $('#tube-D-err').value = '0.5';
+  $('#meta-group').value = 'Demo';
+  $('#meta-names').value = 'Datos sintéticos — solo demostración';
+  $('#comments').value = 'Ejemplo: las esferas grandes parecían acercarse al régimen donde Stokes deja de valer. Verificar Re.';
+
+  const rho_s = 7850, rho_f = 1260, g = 9.776, eta = 1.2, D = 30;
+  const C = 2*(rho_s - rho_f)*g/(9*eta);   // 1/(m·s)
+  const radii = [0.5,0.75,1.0,1.25,1.5,1.75,2.0,2.25];   // mm (d/D ≤ 0.16, Faxén fiable)
+  const rnd = () => (Math.random()-0.5);
+
+  for (const cfg of LAB_CONFIG.fluids) {
+    if (cfg.isSimulation) continue;
+    const rows = radii.map(r => {
+      const r_m = r/1000;
+      const v_inf = C*r_m*r_m*1000;          // mm/s, velocidad "infinita"
+      const fax = 1 - 2.104*(2*r/D);          // factor de pared
+      let v;
+      if (cfg.key === 'cruda') {
+        v = v_inf * fax + rnd()*0.04*v_inf;   // medida cruda (sesgada)
+      } else {
+        v = v_inf + rnd()*0.04*v_inf;         // ya corregida
+      }
+      return {x: (r*r).toFixed(3), y: v.toFixed(3), xerr:'', yerr:''};
+    });
+    STATE[cfg.key].rows = rows;
+    const panel = document.querySelector(`.fluid-panel[data-fluid="${cfg.key}"]`);
+    renderRows(panel, cfg);
+  }
+  refreshAll();
+}
+
+function clearAll() {
+  if (!confirm('¿Limpiar todos los datos? Esta acción no se puede deshacer.')) return;
+  $('#rho-s').value = '';
+  $('#rho-s-err').value = '50';
+  $('#rho-f').value = '1260';
+  $('#grav').value = '9.776';
+  $('#tube-D').value = '';
+  $('#tube-D-err').value = '0.5';
+  $('#meta-group').value = '';
+  $('#meta-names').value = '';
+  $('#comments').value = '';
+  ['#q1','#q2','#q3','#q4','#q5'].forEach(id => { const e = $(id); if (e) e.value = ''; });
+  for (const cfg of LAB_CONFIG.fluids) {
+    STATE[cfg.key].rows = Array.from({length: cfg.n_rows}, () => ({x:'',y:'',xerr:'',yerr:''}));
+    const panel = document.querySelector(`.fluid-panel[data-fluid="${cfg.key}"]`);
+    renderRows(panel, cfg);
+  }
+  refreshAll();
+}
+
+/* ------------------------------------------------------------------
+ * INIT
+ * ------------------------------------------------------------------ */
+function init() {
+  if (typeof katex === 'undefined' || typeof renderMathInElement === 'undefined') {
+    setTimeout(init, 50);
+    return;
+  }
+  const container = $('#fluid-panels');
+  for (const cfg of LAB_CONFIG.fluids) {
+    const panel = buildFluidPanel(cfg);
+    container.appendChild(panel);
+    renderPanelMath(panel, cfg);
+    renderRows(panel, cfg);
+    bindPanel(cfg);
+  }
+  ['#rho-s','#rho-s-err','#rho-f','#grav','#tube-D','#tube-D-err'].forEach(id => {
+    const e = $(id); if (e) e.addEventListener('input', refreshAll);
+  });
+
+  $('#btn-export').addEventListener('click', exportJSON);
+  $('#btn-print').addEventListener('click', () => window.print());
+  $('#btn-demo').addEventListener('click', loadDemo);
+  $('#btn-clear').addEventListener('click', clearAll);
+
+  // Render math everywhere ($..$ delimiters)
+  renderMath(document.body);
+
+  refreshAll();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>

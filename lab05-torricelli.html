@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bitácora de Laboratorio · Torricelli</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+<style>
+:root {
+  /* === NEW PALETTE: deep navy + ochre + ivory === */
+  --paper:        #f5f1e8;
+  --paper-soft:   #ebe5d3;
+  --paper-card:   #fbf8f0;
+  --ink:          #142036;
+  --ink-soft:     #2f3e5a;
+  --ink-mid:      #5a6479;
+  --ink-faded:    #8a93a4;
+  --rule:         #c9c1ac;
+  --rule-soft:    #ddd5be;
+  --gold:         #b8860b;
+  --gold-soft:    #e0b651;
+  --gold-pale:    #f0d98a;
+  --rust:         #8b3a2f;
+  --rust-soft:    #c0816f;
+  --teal:         #1a5b6b;
+  --teal-soft:    #6ea0a8;
+  --plum:         #5d2e5f;
+  --plum-soft:    #a07ea2;
+  --good:         #2e6b3a;
+  --warn:         #b8860b;
+  --bad:          #8b2e1f;
+
+  --serif:    'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --sans:     'Inter Tight', system-ui, sans-serif;
+  --mono:     'JetBrains Mono', 'SF Mono', Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-feature-settings: 'ss01', 'ss02', 'liga', 'kern';
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 15% 5%, rgba(184,134,11,0.06) 0%, transparent 35%),
+    radial-gradient(circle at 85% 95%, rgba(20,32,54,0.05) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(139,58,47,0.03) 0%, transparent 60%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.shell { max-width: 1200px; margin: 0 auto; padding: 56px 36px 96px; }
+@media (max-width: 720px) { .shell { padding: 28px 16px 64px; } }
+
+/* === Masthead === */
+.masthead {
+  border-top: 4px double var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 22px 0 18px;
+  margin-bottom: 36px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 24px;
+  position: relative;
+}
+.masthead::before {
+  content: ""; position: absolute;
+  top: 8px; left: 0; right: 0;
+  height: 1px; background: var(--gold); opacity: 0.4;
+}
+.masthead .meta-left, .masthead .meta-right {
+  font-family: var(--sans); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.masthead .meta-right { text-align: right; }
+.masthead h1 {
+  font-family: var(--serif); font-weight: 800;
+  font-size: clamp(28px, 5vw, 46px); line-height: 1;
+  margin: 0; text-align: center;
+  letter-spacing: -0.02em; font-style: italic;
+  color: var(--ink);
+}
+.masthead h1 em {
+  font-weight: 500; font-style: normal;
+  display: block; font-size: 0.32em;
+  letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px;
+  font-family: var(--sans);
+}
+@media (max-width: 720px) {
+  .masthead { grid-template-columns: 1fr; text-align: center; }
+  .masthead .meta-right { text-align: center; }
+}
+
+/* === Lede === */
+.lede {
+  font-family: var(--serif);
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.55;
+  max-width: 64ch;
+  margin: 0 auto 48px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.lede .drop::first-letter {
+  font-size: 3.6em; float: left; line-height: 0.85;
+  padding: 6px 10px 0 0; font-weight: 800;
+  color: var(--gold); font-style: italic;
+}
+
+/* === Section blocks === */
+.section { margin-bottom: 56px; }
+
+.section-head {
+  display: flex; align-items: baseline; gap: 18px;
+  margin-bottom: 22px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+  position: relative;
+}
+.section-head::after {
+  content: ""; position: absolute;
+  bottom: -4px; left: 0;
+  width: 56px; height: 2px; background: var(--gold);
+}
+.section-num {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase;
+}
+.section-title {
+  font-family: var(--serif); font-weight: 700; font-size: 24px;
+  margin: 0; letter-spacing: -0.01em; color: var(--ink);
+}
+.section-aside {
+  margin-left: auto; font-family: var(--sans); font-size: 11px;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-faded);
+}
+
+/* === Big callouts === */
+.callout {
+  position: relative;
+  background: var(--paper-card);
+  border-radius: 4px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 12px 28px -22px rgba(20,32,54,0.25);
+  border: 1px solid var(--rule);
+}
+.callout::before {
+  content: ""; position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 5px; background: var(--callout-color, var(--gold));
+}
+.callout-head {
+  cursor: pointer;
+  padding: 18px 24px 18px 32px;
+  font-family: var(--sans); font-weight: 600;
+  font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase;
+  list-style: none;
+  display: flex; align-items: center; gap: 14px;
+  color: var(--ink); user-select: none;
+}
+.callout-head::-webkit-details-marker { display: none; }
+.callout-head .icon {
+  font-family: var(--serif); font-style: italic; font-weight: 700;
+  font-size: 22px; color: var(--callout-color, var(--gold));
+  width: 28px; text-align: center;
+}
+.callout-head .chev {
+  margin-left: auto; font-family: var(--mono);
+  font-size: 14px; color: var(--ink-faded); transition: transform 0.2s;
+}
+.callout[open] .callout-head .chev { transform: rotate(180deg); }
+.callout-body {
+  padding: 4px 32px 24px;
+  font-family: var(--serif);
+  font-size: 16.5px; line-height: 1.65; color: var(--ink-soft);
+}
+.callout-body ol, .callout-body ul { padding-left: 24px; margin: 8px 0; }
+.callout-body li { margin-bottom: 8px; }
+.callout-body p { margin: 10px 0; }
+.callout-body .equation-block {
+  text-align: center; margin: 18px 0; padding: 14px;
+  background: var(--paper-soft); border-radius: 3px; font-size: 17px;
+}
+.callout-body .note {
+  display: block;
+  background: rgba(184,134,11,0.10);
+  border-left: 3px solid var(--gold);
+  padding: 12px 18px; margin-top: 14px;
+  font-size: 14.5px; color: var(--ink); font-style: italic;
+}
+.callout-body .note.warn {
+  background: rgba(139,46,31,0.08);
+  border-left-color: var(--rust);
+}
+.callout.gold { --callout-color: var(--gold); }
+.callout.teal { --callout-color: var(--teal); }
+.callout.rust { --callout-color: var(--rust); }
+
+/* === Setup === */
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px; padding: 24px;
+  background: var(--paper-card);
+  border: 1px solid var(--rule); border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 8px 24px -18px rgba(20,32,54,0.2);
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-family: var(--sans); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+}
+.field label .hint {
+  font-weight: 400; text-transform: none; letter-spacing: 0;
+  color: var(--ink-faded); margin-left: 4px;
+}
+.field input[type=text],
+.field input[type=number] {
+  font-family: var(--mono); font-size: 15px;
+  padding: 9px 11px; border: 1px solid var(--rule);
+  background: var(--paper); border-radius: 2px; color: var(--ink);
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.field input:focus {
+  outline: none; border-color: var(--gold); background: white;
+  box-shadow: 0 0 0 3px rgba(184,134,11,0.12);
+}
+.field .pair {
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  gap: 6px; align-items: center;
+}
+.field .pair .pm { font-family: var(--mono); color: var(--ink-faded); font-size: 14px; }
+
+/* === Fluid panels === */
+.fluid-panels { display: flex; flex-direction: column; gap: 36px; }
+
+.fluid-panel {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-top: 5px solid var(--panel-accent, var(--gold));
+  border-radius: 4px;
+  padding: 28px 28px 30px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 14px 32px -22px rgba(20,32,54,0.25);
+  position: relative;
+}
+.fluid-panel.water    { --panel-accent: var(--teal); }
+.fluid-panel.alcohol  { --panel-accent: var(--rust); }
+.fluid-panel.mercury  { --panel-accent: var(--plum); }
+.fluid-panel.ideal    { --panel-accent: var(--teal); }
+.fluid-panel.real     { --panel-accent: var(--rust); }
+.fluid-panel.sim      { --panel-accent: var(--plum); }
+
+.fluid-panel.is-sim {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      var(--paper-card) 0,
+      var(--paper-card) 12px,
+      rgba(93,46,95,0.025) 12px,
+      rgba(93,46,95,0.025) 24px
+    );
+}
+.sim-banner {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 11px;
+  background: var(--plum); color: var(--paper);
+  font-family: var(--sans); font-weight: 600;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  border-radius: 2px; margin-bottom: 14px;
+}
+.sim-banner::before { content: "◆"; color: var(--gold-soft); }
+
+.panel-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; margin-bottom: 22px;
+}
+.panel-head h3 {
+  font-family: var(--serif); font-weight: 700; font-style: italic;
+  font-size: 28px; margin: 0; letter-spacing: -0.01em; color: var(--ink);
+}
+.panel-head h3 .label {
+  font-family: var(--sans); font-style: normal; font-weight: 600;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--panel-accent); display: block; margin-bottom: 3px;
+}
+.panel-head .ref {
+  font-family: var(--mono); font-size: 12px; color: var(--ink-mid); text-align: right;
+}
+.panel-head .ref strong { color: var(--ink); font-weight: 600; }
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(0, 1.3fr);
+  gap: 28px;
+}
+@media (max-width: 980px) { .panel-grid { grid-template-columns: 1fr; } }
+
+/* === Sim controls === */
+.sim-controls {
+  background: var(--paper-soft);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 16px 18px; margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px; align-items: end;
+}
+.sim-controls .field label { font-size: 10px; }
+.sim-controls .acquire {
+  font-family: var(--sans); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 9px 14px;
+  background: var(--plum); color: var(--paper);
+  border: none; border-radius: 2px; cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+  height: 38px;
+}
+.sim-controls .acquire:hover { background: var(--ink); }
+.sim-controls .acquire:active { transform: scale(0.98); }
+.sim-controls .acquire:disabled { background: var(--ink-faded); cursor: not-allowed; }
+
+/* === Sim schematic === */
+.sim-schematic {
+  background: linear-gradient(to bottom, var(--paper) 0%, var(--paper-soft) 100%);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) 1fr;
+  gap: 18px;
+  align-items: center;
+}
+.sim-schematic svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+}
+.sim-schematic .readout {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.sim-schematic .readout .label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faded);
+  display: block;
+  margin-top: 6px;
+}
+.sim-schematic .readout .value {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--ink);
+}
+.sim-schematic .readout .value .unit {
+  font-family: var(--mono);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--ink-faded);
+  margin-left: 3px;
+}
+.sim-schematic .readout .step {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--plum);
+  font-weight: 600;
+}
+
+/* SVG element styles */
+.sim-schematic .stand-line { stroke: var(--ink-soft); stroke-width: 2; }
+.sim-schematic .stand-base { fill: var(--ink-soft); }
+.sim-schematic .dyno-body  { fill: var(--paper-card); stroke: var(--ink); stroke-width: 1.2; }
+.sim-schematic .dyno-tick  { stroke: var(--ink-soft); stroke-width: 0.8; }
+.sim-schematic .dyno-needle { stroke: var(--rust); stroke-width: 2; transition: y 0.15s ease-out; }
+.sim-schematic .dyno-needle-head { fill: var(--rust); transition: cy 0.15s ease-out; }
+.sim-schematic .string     { stroke: var(--ink); stroke-width: 1; }
+.sim-schematic .cylinder   { fill: #b4a888; stroke: var(--ink-soft); stroke-width: 1.2; transition: y 0.15s ease-out, height 0.15s ease-out; }
+.sim-schematic .cylinder-cap { fill: #9c8f70; transition: y 0.15s ease-out; }
+.sim-schematic .beaker     { fill: none; stroke: var(--ink-soft); stroke-width: 1.4; }
+.sim-schematic .mercury    { fill: var(--plum); opacity: 0.7; transition: y 0.15s ease-out, height 0.15s ease-out; }
+.sim-schematic .mercury-surface { stroke: var(--plum); stroke-width: 1.2; opacity: 0.85; transition: y1 0.15s ease-out, y2 0.15s ease-out; }
+.sim-schematic .water-line { stroke-dasharray: 3 3; stroke: var(--ink-faded); stroke-width: 0.6; opacity: 0.5; }
+.sim-schematic .label-text { font-family: var(--sans); font-size: 8px; fill: var(--ink-faded); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* === Torricelli schematic === */
+.sim-schematic .vessel-body { fill: rgba(110,160,168,0.18); stroke: var(--ink-soft); stroke-width: 1.4; }
+.sim-schematic .vessel-water { fill: rgba(26,91,107,0.45); transition: y 0.18s ease-out, height 0.18s ease-out; }
+.sim-schematic .vessel-water-surface { stroke: var(--teal); stroke-width: 1.4; opacity: 0.9; transition: y1 0.18s ease-out, y2 0.18s ease-out; }
+.sim-schematic .orifice { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+.sim-schematic .jet-path { fill: none; stroke: var(--teal); stroke-width: 1.6; opacity: 0.85; }
+.sim-schematic .impact { fill: var(--rust); stroke: var(--paper); stroke-width: 1; }
+.sim-schematic .floor-line { stroke: var(--ink-soft); stroke-width: 1.2; }
+.sim-schematic .arrow { stroke: var(--ink-faded); stroke-width: 0.8; fill: none; }
+.sim-schematic .dim-label { font-family: var(--mono); font-size: 8.5px; fill: var(--ink-soft); }
+
+/* === Data table === */
+.data-block { display: flex; flex-direction: column; gap: 10px; }
+
+.data-table {
+  width: 100%; border-collapse: collapse;
+  font-family: var(--mono); font-size: 13.5px;
+}
+.data-table thead th {
+  font-family: var(--sans);
+  font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-soft);
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+.data-table thead th .katex { font-size: 16px; display: inline-block; }
+.data-table thead th[data-xerr-head] .katex,
+.data-table thead th[data-yerr-head] .katex { font-size: 17px; }
+.data-table thead th .unit {
+  display: block; font-family: var(--mono); font-weight: 400;
+  text-transform: none; letter-spacing: 0;
+  color: var(--ink-faded); font-size: 11px; margin-top: 2px;
+}
+.data-table thead th.idx { width: 32px; text-align: center; }
+.data-table thead th.act { width: 32px; }
+.data-table tbody td { padding: 0; border-bottom: 1px solid var(--rule-soft); }
+.data-table tbody td.idx {
+  text-align: center; color: var(--ink-faded);
+  font-size: 12px; width: 32px;
+}
+.data-table tbody td.act { text-align: center; width: 32px; }
+.data-table tbody input {
+  width: 100%; border: none; padding: 8px 6px; background: transparent;
+  font-family: var(--mono); font-size: 13.5px; color: var(--ink);
+  text-align: right;
+}
+.data-table tbody input.err { color: var(--ink-faded); font-size: 12px; }
+.data-table tbody input:focus { outline: none; background: rgba(184,134,11,0.10); }
+.data-table tbody input[readonly] { background: var(--paper-soft); cursor: default; }
+.data-table tbody input.derived { color: var(--teal); font-weight: 500; background: rgba(110,160,168,0.07); }
+.data-table tbody tr:hover td { background: var(--paper-soft); }
+
+.row-del {
+  background: none; border: none; color: var(--ink-faded);
+  cursor: pointer; font-family: var(--mono);
+  font-size: 14px; padding: 2px 6px; border-radius: 2px;
+  transition: color 0.15s, background 0.15s;
+}
+.row-del:hover { color: var(--bad); background: rgba(139,46,31,0.10); }
+
+.table-actions {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+}
+.btn {
+  font-family: var(--sans); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 8px 13px;
+  border: 1px solid var(--rule); background: var(--paper);
+  color: var(--ink-soft); cursor: pointer;
+  border-radius: 2px; transition: all 0.15s;
+}
+.btn:hover {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+}
+.btn.primary {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+}
+.btn.primary:hover {
+  background: var(--gold); border-color: var(--gold); color: var(--ink);
+}
+.btn.ghost { border: 1px dashed var(--rule); }
+
+.err-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-faded); cursor: pointer; user-select: none;
+}
+.err-toggle input { margin: 0; cursor: pointer; }
+
+/* === Plot === */
+.plot-block { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.plot-frame {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 12px;
+  position: relative;
+  aspect-ratio: 4/3;
+  min-height: 280px;
+}
+.plot-frame.residual { aspect-ratio: 5/2; min-height: 130px; }
+.plot-frame svg { display: block; width: 100%; height: 100%; font-family: var(--mono); }
+
+.plot-frame .grid-line { stroke: var(--rule-soft); stroke-width: 0.6; }
+.plot-frame .axis-line { stroke: var(--ink); stroke-width: 1.2; }
+.plot-frame .tick-label { font-size: 10px; fill: var(--ink-soft); }
+.plot-frame .axis-title { font-size: 11px; fill: var(--ink); font-weight: 500; }
+.plot-frame .axis-title.italic {
+  font-family: var(--serif); font-style: italic; font-size: 13px;
+}
+.plot-frame .data-point {
+  fill: var(--panel-accent, var(--gold));
+  stroke: var(--paper-card); stroke-width: 1.4;
+}
+.plot-frame .errbar {
+  stroke: var(--panel-accent, var(--gold));
+  stroke-width: 1.1; opacity: 0.55;
+}
+.plot-frame .fit-line { stroke: var(--ink); stroke-width: 1.6; }
+.plot-frame .residual-zero { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 3; }
+.plot-frame .residual-bar { stroke: var(--panel-accent, var(--gold)); stroke-width: 1.5; }
+
+/* === Results card === */
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px 24px;
+  padding: 22px 24px;
+  margin-top: 20px;
+  background: var(--paper);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  position: relative;
+}
+.results::before, .results::after {
+  content: ""; position: absolute; left: 0; right: 0;
+  height: 1px; background: var(--gold); opacity: 0.5;
+}
+.results::before { top: -5px; }
+.results::after { bottom: -5px; }
+
+.result-cell { display: flex; flex-direction: column; gap: 4px; }
+.result-cell .key {
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faded);
+  display: flex; align-items: center; gap: 6px;
+}
+.result-cell .key .katex { font-size: 12px; color: var(--ink-soft); }
+.result-cell .val {
+  font-family: var(--serif); font-weight: 600; font-size: 22px;
+  color: var(--ink); letter-spacing: -0.01em; font-feature-settings: 'tnum';
+}
+.result-cell .val .unit {
+  font-family: var(--mono); font-size: 11px; font-weight: 400;
+  color: var(--ink-faded); margin-left: 4px;
+}
+.result-cell.error-cell .val.good { color: var(--good); }
+.result-cell.error-cell .val.warn { color: var(--warn); }
+.result-cell.error-cell .val.bad  { color: var(--bad); }
+
+.results .pending {
+  font-family: var(--serif); font-style: italic;
+  font-size: 18px; color: var(--ink-faded); font-weight: 400;
+}
+
+/* === Math strip === */
+.math-strip {
+  margin-top: 14px;
+  padding: 14px 20px;
+  background: var(--paper-soft);
+  border-left: 3px solid var(--panel-accent, var(--gold));
+  font-size: 14px; line-height: 1.7;
+  color: var(--ink-soft);
+  border-radius: 0 2px 2px 0;
+}
+.math-strip .math-row {
+  display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+}
+.math-strip .math-label {
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-faded); min-width: 110px;
+}
+
+/* === Comments === */
+.comments-wrap {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 24px 28px 24px 56px;
+  position: relative;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgba(20,32,54,0.06) 31px,
+      rgba(20,32,54,0.06) 32px
+    );
+  background-position: 0 60px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 8px 24px -18px rgba(20,32,54,0.2);
+}
+.comments-wrap::before {
+  content: ""; position: absolute;
+  top: 0; bottom: 0; left: 40px;
+  width: 1px; background: var(--rust); opacity: 0.4;
+}
+.comments-wrap .comments-intro {
+  font-family: var(--serif); font-style: italic;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+  font-size: 15px; line-height: 1.6;
+}
+.comments-wrap textarea {
+  width: 100%; min-height: 200px;
+  border: none; background: transparent;
+  font-family: var(--serif); font-size: 16px; line-height: 32px;
+  color: var(--ink); resize: vertical;
+  padding: 0;
+}
+.comments-wrap textarea:focus { outline: none; }
+.comments-wrap .meta {
+  margin-top: 12px;
+  font-family: var(--sans); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-faded); text-align: right;
+}
+
+/* === Questions === */
+.questions {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--gold);
+  padding: 24px 30px;
+  border-radius: 0 4px 4px 0;
+}
+.questions ol {
+  font-family: var(--serif); font-size: 16.5px; line-height: 1.65;
+  margin: 0; padding-left: 24px; counter-reset: q;
+}
+.questions li {
+  margin-bottom: 22px; list-style: none;
+  position: relative; counter-increment: q;
+}
+.questions li::before {
+  content: counter(q, lower-roman) ".";
+  font-family: var(--serif); font-style: italic;
+  position: absolute; left: -28px;
+  color: var(--gold); font-weight: 700;
+}
+.questions textarea {
+  width: 100%; margin-top: 10px;
+  padding: 11px 13px;
+  border: 1px solid var(--rule);
+  background: var(--paper); border-radius: 2px;
+  font-family: var(--serif); font-size: 15px; line-height: 1.55;
+  color: var(--ink); resize: vertical; min-height: 70px;
+}
+.questions textarea:focus {
+  outline: none; border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184,134,11,0.12);
+}
+
+/* === Footer === */
+.footer-actions {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  justify-content: center; margin-top: 48px;
+  padding-top: 30px;
+  border-top: 4px double var(--ink);
+  position: relative;
+}
+.footer-actions::before {
+  content: ""; position: absolute;
+  top: -8px; left: 0; right: 0;
+  height: 1px; background: var(--gold); opacity: 0.4;
+}
+.footer-actions .btn { padding: 11px 20px; font-size: 12px; }
+
+.colophon {
+  text-align: center; margin-top: 36px;
+  font-family: var(--sans); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-faded);
+}
+.colophon span { color: var(--gold); font-weight: 600; }
+
+@media print {
+  body { background: white; }
+  .table-actions, .footer-actions, .row-del, .btn,
+  .sim-controls .acquire { display: none !important; }
+  .fluid-panel, .comments-wrap, .questions { break-inside: avoid; box-shadow: none; }
+  .callout:not([open]) .callout-head .chev { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ==================== MASTHEAD ====================
+       CUSTOMIZE: HEADER
+       Replace these strings for each new lab:
+       - meta-left: Institution / department
+       - h1 em: Section subtitle (e.g. "Bitácora de Laboratorio", "Lab Notebook")
+       - h1 (main): Lab title (e.g. "Flotación", "Ohm's Law")
+       - meta-right: Course name + practice/lab number
+       Then update the lede paragraph below it.
+  -->
+  <header class="masthead">
+    <div class="meta-left">
+      Pontificia Universidad Javeriana<br>
+      Depto. de Física
+    </div>
+    <h1>
+      <em>Bitácora de Laboratorio</em>
+      Torricelli
+    </h1>
+    <div class="meta-right">
+      Fluidos y Termodinámica<br>
+      Práctica No. 5
+    </div>
+  </header>
+
+  <p class="lede">
+    <span class="drop">U</span>na guía interactiva para registrar el alcance del chorro,
+    recuperar la velocidad de salida por el orificio, ajustar una ley de potencia
+    $v_2 = C\, h^{n}$ y poner a prueba el resultado de Torricelli — todo sin salir
+    de esta página.
+  </p>
+
+  <!-- ==================== § 01 ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 01</span>
+      <h2 class="section-title">Marco de la práctica</h2>
+      <span class="section-aside">Lea antes de empezar</span>
+    </div>
+
+    <!-- CUSTOMIZE: CALLOUTS
+         Three callouts: Objectives, Procedure, Physical Model.
+         - Replace the <li> bodies in Objectives and Procedure
+         - Replace the equations + prose in Physical Model (use $..$ for inline math, $$..$$ for display)
+         - Keep the .note (gold) and .note.warn (rust) variants for highlighted asides
+         - The first callout can stay open=true for visual hierarchy; the other two close by default
+    -->
+    <details class="callout gold" open>
+      <summary class="callout-head">
+        <span class="icon">⊙</span>
+        Objetivos
+        <span class="chev">▾</span>
+      </summary>
+      <div class="callout-body">
+        <ul>
+          <li>Entender los principios de conservación de un fluido incompresible ideal en movimiento.</li>
+          <li>Aplicar la ecuación de continuidad y la ecuación de Bernoulli para resolver problemas de hidrodinámica.</li>
+          <li>Usar los conocimientos de movimiento (semi)parabólico para poner a prueba el resultado de aplicar Bernoulli y continuidad.</li>
+          <li>Determinar la validez de la aplicación de la ecuación de Bernoulli en el caso del vaso de Torricelli.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="callout teal">
+      <summary class="callout-head">
+        <span class="icon">→</span>
+        Procedimiento
+        <span class="chev">▾</span>
+      </summary>
+      <div class="callout-body">
+        <ol>
+          <li>Llene el vaso de Torricelli con agua hasta una altura conocida (use una de las marcas del recipiente).</li>
+          <li>Ubique el vaso sobre el tanque que contendrá el agua; haga algunos intentos para decidir la configuración con la que trabajará.</li>
+          <li>Destape uno a uno los orificios laterales y mida el alcance horizontal $X$ del chorro. <em>Vuelva a llenar el vaso a la altura original entre orificios.</em></li>
+          <li>Para cada orificio determine la altura $h$ entre el nivel del agua y el orificio, y la distancia vertical $Y$ entre el orificio y el lugar de impacto.</li>
+          <li>La página calculará $v_2$ automáticamente a partir de $X$ y $Y$, y graficará $v_2$ vs $h$.</li>
+          <li>Realice el ajuste no lineal (ley de potencia) de los datos. Compare el exponente recuperado con el valor esperado.</li>
+          <li>Use el coeficiente del ajuste para obtener un valor experimental de $g$ y comparelo porcentualmente con el valor teórico.</li>
+        </ol>
+        <span class="note">El ajuste <strong>no es lineal</strong>: $v_2 = C\, h^{n}$. Se estima $C$ y $n$ por mínimos cuadrados no lineales (Levenberg–Marquardt), sin linealizar mediante logaritmos. El valor inicial proviene de un ajuste log-log preliminar.</span>
+      </div>
+    </details>
+
+    <details class="callout rust">
+      <summary class="callout-head">
+        <span class="icon">∮</span>
+        Modelo físico
+        <span class="chev">▾</span>
+      </summary>
+      <div class="callout-body">
+        <p>De Bernoulli entre la superficie (punto 1) y el orificio (punto 2), suponiendo ambos a presión atmosférica y usando continuidad $A_1 v_1 = A_2 v_2$:</p>
+        <div class="equation-block">$$ v_2 \;=\; \sqrt{\dfrac{2\,g\,h}{1 - (A_2/A_1)^{2}}} $$</div>
+        <p>Cuando $A_1 \gg A_2$, el término $(A_2/A_1)^2 \to 0$ y se recupera el resultado clásico de Torricelli:</p>
+        <div class="equation-block">$$ v_2 \;=\; \sqrt{2gh} $$</div>
+        <p>Experimentalmente, $v_2$ se reconstruye desde el movimiento (semi)parabólico del chorro: si el chorro sale horizontalmente desde altura $Y$ por encima del piso y alcanza horizontalmente $X$, entonces $Y = \tfrac{1}{2}g\,t_v^{2}$ y $X = v_2 t_v$, de donde:</p>
+        <div class="equation-block">$$ v_2 \;=\; \dfrac{X}{\sqrt{2Y/g}} $$</div>
+        <p>Esto se ajusta como una ley de potencia $v_2 = C\,h^{n}$. La pista de la guía es justa: <strong>el ajuste no es lineal en $h$</strong>. Esperamos $n \approx 1/2$. Si el ajuste se realiza correctamente:</p>
+        <div class="equation-block">$$ C \;=\; \sqrt{2g} \quad\Longrightarrow\quad g_{\rm exp} \;=\; \dfrac{C^{2}}{2} $$</div>
+        <span class="note">El exponente $n$ es la <em>prueba</em> física del modelo. Si sale claramente distinto de $1/2$, el flujo no es Torricelli (efectos viscosos, vena contracta, $A_1$ no $\gg A_2$, fluido no ideal). El coeficiente $C$ entrega $g$ solo si $n$ es consistente con $1/2$.</span>
+      </div>
+    </details>
+  </section>
+
+  <!-- ==================== § 02 ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 02</span>
+      <h2 class="section-title">Parámetros del montaje</h2>
+      <span class="section-aside">Comunes a todos los fluidos</span>
+    </div>
+
+    <!-- CUSTOMIZE: SETUP
+         Setup parameters common to all measurement panels.
+         The 4 fields shown are typical: a primary physical parameter (with uncertainty),
+         a secondary parameter (optional), group/date metadata, and integrants.
+         For other labs:
+         - Replace #cyl-r / #cyl-r-err with the primary geometric/calibration parameter
+           (e.g. wire length, sample area, pendulum length). This parameter is used by
+           computeDerived() in the JS so its id MUST match the reference there.
+         - Replace #cyl-m with any secondary parameter (e.g. ambient temperature, room R).
+           Keep optional unless the physics requires it.
+         - The group/integrants fields are pure metadata — keep as-is across all labs.
+    -->
+    <div class="setup-grid">
+      <div class="field">
+        <label>Diámetro del orificio <span class="hint">(mm)</span></label>
+        <div class="pair">
+          <input type="number" id="orif-d" step="0.01" placeholder="p. ej. 4.5" value="">
+          <span class="pm">±</span>
+          <input type="number" id="orif-d-err" step="0.01" placeholder="0.05" value="0.05">
+        </div>
+      </div>
+      <div class="field">
+        <label>Diámetro del vaso <span class="hint">(mm)</span></label>
+        <div class="pair">
+          <input type="number" id="vessel-d" step="0.1" placeholder="p. ej. 90" value="">
+          <span class="pm">±</span>
+          <input type="number" id="vessel-d-err" step="0.1" placeholder="1" value="1">
+        </div>
+      </div>
+      <div class="field">
+        <label>$g$ teórica <span class="hint">(m/s², editable)</span></label>
+        <input type="number" id="g-ref" step="0.001" placeholder="9.781" value="9.781">
+      </div>
+      <div class="field">
+        <label>Grupo / fecha</label>
+        <input type="text" id="meta-group" placeholder="Grupo 03 — 27 may 2026">
+      </div>
+      <div class="field" style="grid-column: span 2;">
+        <label>Integrantes</label>
+        <input type="text" id="meta-names" placeholder="Apellido, Nombre · Apellido, Nombre">
+      </div>
+      <div class="field" style="grid-column: 1 / -1;">
+        <span style="font-family:var(--serif); font-style:italic; font-size:13.5px; color:var(--ink-mid); line-height:1.5;">
+          Nota: el valor de $g$ depende del lugar. Para Bogotá (≈2640 msnm, latitud 4.6°) se suele tomar $g \approx 9.781$ m/s². Si su grupo trabaja con 9.81 m/s² (valor estándar a nivel del mar) edite este campo — afecta el cálculo de $v_2$ a partir de $X, Y$ y el % de error.
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== § 03 ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 03</span>
+      <h2 class="section-title">Datos experimentales y ajuste no lineal</h2>
+      <span class="section-aside">Edite las celdas en blanco</span>
+    </div>
+
+    <div class="fluid-panels" id="fluid-panels"></div>
+  </section>
+
+  <!-- ==================== § 04 ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 04</span>
+      <h2 class="section-title">Comentarios y observaciones</h2>
+      <span class="section-aside">Cuaderno de campo</span>
+    </div>
+
+    <div class="comments-wrap">
+      <p class="comments-intro">
+        Espacio para anotaciones rápidas durante la práctica: incidencias, dudas,
+        observaciones cualitativas, hipótesis preliminares, ideas para la
+        discusión. Estos apuntes le servirán al momento de redactar el informe.
+      </p>
+      <textarea id="comments" placeholder="Anote aquí lo que vea, lo que dude, lo que no esperaba…"></textarea>
+      <div class="meta">Estos comentarios se incluirán en la exportación</div>
+    </div>
+  </section>
+
+  <!-- ==================== § 05 ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 05</span>
+      <h2 class="section-title">Preguntas de discusión</h2>
+      <span class="section-aside">Para entregar</span>
+    </div>
+
+    <!-- CUSTOMIZE: QUESTIONS
+         Discussion questions for the lab. One <li> per question. Each must have
+         a <textarea> with a unique id (q1, q2, ...). The IDs are referenced in
+         exportJSON() — if you add q3, q4, etc., update that function too.
+    -->
+    <div class="questions">
+      <ol>
+        <li>
+          Un reto en el experimento es el cálculo del área $A_1$ del vaso. Postule al menos dos formas distintas para encontrarla (no asuma que basta una sola medición directa con calibrador o regla — discuta las ventajas y limitaciones de cada método).
+          <textarea id="q1" rows="4" placeholder="Escriba aquí su respuesta…"></textarea>
+        </li>
+        <li>
+          Si el recipiente de Torricelli no estuviera abierto a la atmósfera, sino expuesto a una presión $P_1 > P_{\rm atm}$ en su superficie superior, ¿qué esperaría que sucediera con el valor de $v_2$? Justifique cuantitativamente usando Bernoulli.
+          <textarea id="q2" rows="4" placeholder="Escriba aquí su respuesta…"></textarea>
+        </li>
+        <li>
+          Si a alguno de los orificios del vaso de Torricelli se le conectara un tubo completamente horizontal (área constante igual a $A_2$), ¿qué esperaría que sucediera con la presión del fluido dentro del tubo? Justifique haciendo uso de las ecuaciones de Bernoulli y continuidad. <strong>Coméntelo con su profesor antes de finalizar la clase.</strong>
+          <textarea id="q3" rows="4" placeholder="Escriba aquí su respuesta…"></textarea>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="footer-actions">
+    <button class="btn primary" id="btn-export">↓ Exportar resultados (JSON)</button>
+    <button class="btn" id="btn-print">🖨 Imprimir / Guardar PDF</button>
+    <button class="btn ghost" id="btn-demo">↻ Cargar datos de ejemplo</button>
+    <button class="btn ghost" id="btn-clear">⌫ Limpiar todo</button>
+  </div>
+
+  <p class="colophon">
+    Plantilla reutilizable · <span>Sergio Bravo Medina</span> · Depto. de Física PUJ
+  </p>
+
+</div>
+
+<!-- ====================================================================== -->
+<script>
+"use strict";
+
+/* ------------------------------------------------------------------
+ * KaTeX helper
+ * ------------------------------------------------------------------ */
+function renderMath(root) {
+  if (typeof renderMathInElement === 'undefined') return;
+  try {
+    renderMathInElement(root || document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$',  right: '$',  display: false},
+      ],
+      throwOnError: false,
+    });
+  } catch (e) { console.warn('KaTeX render error', e); }
+}
+
+/* ------------------------------------------------------------------
+ * LAB CONFIGURATION
+ *   Two panels:
+ *     - 'measured': lab data (real vessel — Bernoulli with A2/A1 correction
+ *                   recoverable from setup form)
+ *     - 'sim':      virtual ideal Torricelli (A1 >> A2)
+ *   Per-row student input is (h, Y, X) in meters; v2 is computed.
+ * ------------------------------------------------------------------ */
+const LAB_CONFIG = {
+  panels: [
+    {
+      key: 'measured', cssClass: 'ideal',
+      subtitle: 'Datos del laboratorio',
+      name: 'Vaso de Torricelli',
+      n_rows: 6,
+      isSimulation: false,
+      h_err_def: 0.005,   // m  (5 mm — escala/regla)
+      Y_err_def: 0.003,   // m  (3 mm)
+      X_err_def: 0.005,   // m  (5 mm — incertidumbre en el alcance)
+    },
+    {
+      key: 'sim', cssClass: 'sim',
+      subtitle: 'Experimento virtual · Vaso ideal',
+      name: 'Simulación de Torricelli',
+      n_rows: 0,
+      isSimulation: true,
+      h_err_def: 0.0,
+      Y_err_def: 0.0,
+      X_err_def: 0.0,
+    },
+  ],
+};
+
+/* ------------------------------------------------------------------
+ * STATE — rows hold raw measurements h, Y, X (all in meters)
+ * ------------------------------------------------------------------ */
+const STATE = {};
+LAB_CONFIG.panels.forEach(p => {
+  STATE[p.key] = {
+    rows: Array.from({length: p.n_rows}, () => ({h:'', Y:'', X:'', herr:'', Yerr:'', Xerr:''})),
+    useDefaultErrors: true,
+  };
+});
+
+const $ = (q, root=document) => root.querySelector(q);
+
+function getG() {
+  const g = parseFloat($('#g-ref').value);
+  return (isFinite(g) && g > 0) ? g : 9.781;
+}
+
+function fmt(v, digits=4) {
+  if (v === null || v === undefined || !isFinite(v)) return '—';
+  if (v === 0) return '0';
+  const abs = Math.abs(v);
+  if (abs >= 1e4 || abs < 1e-3) return v.toExponential(digits-1);
+  return Number(v.toPrecision(digits)).toString();
+}
+function fmtUncert(val, err) {
+  if (!isFinite(val)) return '—';
+  if (!isFinite(err) || err === 0) return fmt(val, 4);
+  const errExp = Math.floor(Math.log10(Math.abs(err)));
+  const dec = Math.max(0, -errExp + 1);
+  return `${val.toFixed(dec)} ± ${err.toFixed(dec)}`;
+}
+
+/* ------------------------------------------------------------------
+ * v2 from (X, Y) with error propagation
+ *   v2 = X / sqrt(2Y/g) = X * sqrt(g / (2Y))
+ *   dv2/dX = sqrt(g/(2Y))         => contrib (sigma_X * dv2/dX)^2
+ *   dv2/dY = -X * sqrt(g) / (2 * (2Y)^(3/2)) = -v2 / (2Y)
+ *   sigma_v2 = |v2| * sqrt( (sigma_X/X)^2 + (sigma_Y/(2Y))^2 )
+ * ------------------------------------------------------------------ */
+function computeV2(X, Y, g) {
+  if (!isFinite(X) || !isFinite(Y) || Y <= 0 || g <= 0) return NaN;
+  return X * Math.sqrt(g / (2 * Y));
+}
+function computeV2Err(X, Y, sX, sY, g) {
+  const v2 = computeV2(X, Y, g);
+  if (!isFinite(v2) || v2 === 0) return NaN;
+  const relX = X !== 0 ? (sX / Math.abs(X)) : 0;
+  const relY = Y > 0 ? (sY / (2 * Y)) : 0;
+  return Math.abs(v2) * Math.sqrt(relX*relX + relY*relY);
+}
+
+/* ==================================================================
+ * NONLINEAR FIT: v2 = C * h^n   (Levenberg-Marquardt)
+ *   Parameters: p = [C, n]
+ *   Returns: {C, n, sC, sn, r2, N, residuals, iter, converged}
+ *   - Initial guess from log-log linear fit
+ *   - Uncertainties from sqrt(diag(inv(JtJ))) * sigma
+ * ================================================================== */
+function powerFit(points) {
+  const N = points.length;
+  if (N < 3) return null;
+  for (const p of points) {
+    if (!(p.x > 0) || !(p.y > 0)) return null;  // need positive values
+  }
+  // Initial guess: log-log linear fit
+  let sx=0, sy=0, sxx=0, sxy=0;
+  for (const {x,y} of points) {
+    const lx = Math.log(x), ly = Math.log(y);
+    sx+=lx; sy+=ly; sxx+=lx*lx; sxy+=lx*ly;
+  }
+  const denom = N*sxx - sx*sx;
+  if (denom === 0) return null;
+  let n  = (N*sxy - sx*sy) / denom;
+  let C  = Math.exp((sy - n*sx)/N);
+
+  function chi2(C,n) {
+    let s = 0;
+    for (const p of points) { const r = p.y - C*Math.pow(p.x, n); s += r*r; }
+    return s;
+  }
+
+  let lam = 1e-3;
+  let chi = chi2(C,n);
+  let converged = false;
+  const maxIter = 200, tol = 1e-12;
+  let iter = 0;
+  for (; iter < maxIter; iter++) {
+    let JtJ00=0, JtJ01=0, JtJ11=0;
+    let Jtr0=0, Jtr1=0;
+    for (const {x,y} of points) {
+      const xn = Math.pow(x, n);
+      const r = y - C*xn;
+      const dC = xn;
+      const dn = C*xn*Math.log(x);
+      JtJ00 += dC*dC; JtJ01 += dC*dn; JtJ11 += dn*dn;
+      Jtr0  += dC*r;  Jtr1  += dn*r;
+    }
+    const A00 = JtJ00*(1+lam);
+    const A11 = JtJ11*(1+lam);
+    const det = A00*A11 - JtJ01*JtJ01;
+    if (det === 0 || !isFinite(det)) break;
+    const dC = ( A11*Jtr0 - JtJ01*Jtr1) / det;
+    const dn = (-JtJ01*Jtr0 + A00*Jtr1) / det;
+    const Cn = C + dC, nn = n + dn;
+    const chiN = chi2(Cn, nn);
+    if (chiN < chi) {
+      const drop = chi - chiN;
+      C = Cn; n = nn; chi = chiN; lam *= 0.5;
+      if (drop < tol * Math.max(1, chi)) { converged = true; break; }
+    } else {
+      lam *= 4;
+      if (lam > 1e12) break;
+    }
+  }
+  // Final J^T J for covariance
+  let JtJ00=0, JtJ01=0, JtJ11=0;
+  for (const {x,y} of points) {
+    const xn = Math.pow(x, n);
+    const dC = xn, dn = C*xn*Math.log(x);
+    JtJ00 += dC*dC; JtJ01 += dC*dn; JtJ11 += dn*dn;
+  }
+  const det = JtJ00*JtJ11 - JtJ01*JtJ01;
+  const dof = Math.max(1, N - 2);
+  const sigma2 = chi / dof;
+  let sC = NaN, sn = NaN;
+  if (det > 0 && N > 2) {
+    sC = Math.sqrt(sigma2 *  JtJ11 / det);
+    sn = Math.sqrt(sigma2 *  JtJ00 / det);
+  }
+  // r^2 around mean
+  let ybar = 0; for (const p of points) ybar += p.y; ybar /= N;
+  let tss = 0;
+  for (const p of points) tss += (p.y - ybar)*(p.y - ybar);
+  const r2 = tss > 0 ? 1 - chi/tss : 1;
+  // residuals (in original units)
+  const residuals = points.map(p => {
+    const yhat = C * Math.pow(p.x, n);
+    return {x: p.x, y: p.y, yhat, r: p.y - yhat};
+  });
+  return {C, n, sC, sn, r2, N, residuals, iter, converged};
+}
+
+/* ==================================================================
+ * PHYSICS: g from coefficient C
+ *   For the IDEAL Torricelli (A1 >> A2):
+ *     v2 = sqrt(2g)*h^{1/2}  =>  C = sqrt(2g),  g = C^2/2
+ *     sigma_g = |C| * sigma_C
+ *   For the REAL vessel (A2/A1 finite):
+ *     C = sqrt( 2g / (1 - (A2/A1)^2) )
+ *     => g = (C^2/2) * (1 - (A2/A1)^2)
+ *     Use form factor f = (1 - r^4),  r = D_orif / D_vessel  (r = sqrt(A2/A1))
+ *     since (A2/A1)^2 = (D2/D1)^4 = r^4
+ * ================================================================== */
+function gFromCoefficient(C, sC, useRealCorrection) {
+  if (!isFinite(C) || C <= 0) return {g: NaN, gerr: NaN, formFactor: 1};
+  let formFactor = 1.0;
+  let formFactorErr = 0.0;
+  if (useRealCorrection) {
+    const D2 = parseFloat($('#orif-d').value);
+    const D1 = parseFloat($('#vessel-d').value);
+    const sD2 = parseFloat($('#orif-d-err').value) || 0;
+    const sD1 = parseFloat($('#vessel-d-err').value) || 0;
+    if (isFinite(D1) && isFinite(D2) && D1 > 0 && D2 > 0) {
+      const ratio = D2 / D1;
+      const ratio4 = Math.pow(ratio, 4);
+      formFactor = 1 - ratio4;
+      // d(1 - r^4)/dr = -4 r^3,  r = D2/D1
+      // sigma_r^2 = (sD2/D1)^2 + (D2*sD1/D1^2)^2
+      const sRatio2 = Math.pow(sD2/D1, 2) + Math.pow(D2*sD1/(D1*D1), 2);
+      formFactorErr = 4 * Math.pow(ratio, 3) * Math.sqrt(sRatio2);
+    }
+  }
+  const g = (C*C/2) * formFactor;
+  const relC = isFinite(sC) ? (2*sC/Math.abs(C)) : 0;  // d(C^2)/(C^2) = 2 dC/C
+  const relF = formFactor !== 0 ? (formFactorErr / formFactor) : 0;
+  const gerr = Math.abs(g) * Math.sqrt(relC*relC + relF*relF);
+  return {g, gerr, formFactor};
+}
+
+/* ------------------------------------------------------------------
+ * Build a panel — three-column data table (h, Y, X) and an
+ * auto-computed v2 column (read-only, color-coded).
+ * ------------------------------------------------------------------ */
+function buildPanel(cfg) {
+  const wrap = document.createElement('article');
+  wrap.className = `fluid-panel ${cfg.cssClass}` + (cfg.isSimulation ? ' is-sim' : '');
+  wrap.dataset.panel = cfg.key;
+
+  const simBanner = cfg.isSimulation
+    ? `<div class="sim-banner">Simulación · No reemplaza datos de laboratorio</div>` : '';
+
+  const simControls = cfg.isSimulation ? `
+    <div class="sim-controls">
+      <div class="field">
+        <label>Núm. de orificios</label>
+        <input type="number" data-sim-n value="6" min="3" max="15" step="1">
+      </div>
+      <div class="field">
+        <label>Ruido relativo (%)</label>
+        <input type="number" data-sim-noise value="2.0" min="0" max="15" step="0.1">
+      </div>
+      <div class="field">
+        <label>h<sub>min</sub> – h<sub>max</sub> (cm)</label>
+        <div class="pair">
+          <input type="number" data-sim-hmin value="5" step="1">
+          <span class="pm">–</span>
+          <input type="number" data-sim-hmax value="35" step="1">
+        </div>
+      </div>
+      <div class="field">
+        <label>Y del orificio al piso (cm)</label>
+        <input type="number" data-sim-Y value="10" step="0.5">
+      </div>
+      <div class="field">
+        <label>Cociente $A_2/A_1$</label>
+        <input type="number" data-sim-ratio value="0.0" min="0" max="0.5" step="0.01">
+      </div>
+      <button class="acquire" data-sim-go>▶ Adquirir datos</button>
+    </div>
+  ` : '';
+
+  // SVG schematic of vessel + jet (only for simulation panel)
+  const simSchematic = cfg.isSimulation ? `
+    <div class="sim-schematic" data-schematic>
+      <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+        <!-- vessel: a tall cylinder visible as a rectangle -->
+        <rect class="vessel-body" x="55" y="20" width="80" height="170" rx="3"/>
+        <!-- water inside vessel: water level varies; initially at top -->
+        <rect class="vessel-water" data-vessel-water x="57" y="30" width="76" height="158"/>
+        <line class="vessel-water-surface" data-vessel-surface x1="57" y1="30" x2="133" y2="30"/>
+        <!-- orifice on the right wall, vertical position controlled by data-orifice-y -->
+        <circle class="orifice" data-orifice cx="135" cy="160" r="3"/>
+        <!-- h indicator (water surface to orifice) -->
+        <line class="arrow" data-h-line x1="40" y1="30"  x2="40" y2="160"/>
+        <line class="arrow" x1="36" y1="30"  x2="44" y2="30"/>
+        <line class="arrow" data-h-bottom x1="36" y1="160" x2="44" y2="160"/>
+        <text class="dim-label" data-h-label x="32" y="100" text-anchor="end">h</text>
+        <!-- Y indicator (orifice to floor) -->
+        <line class="arrow" data-y-line x1="145" y1="160" x2="145" y2="210"/>
+        <line class="arrow" x1="141" y1="210" x2="149" y2="210"/>
+        <line class="arrow" data-y-top x1="141" y1="160" x2="149" y2="160"/>
+        <text class="dim-label" data-y-label x="152" y="186">Y</text>
+        <!-- floor -->
+        <line class="floor-line" x1="55" y1="210" x2="305" y2="210"/>
+        <!-- jet path -->
+        <path class="jet-path" data-jet d="M 135 160 Q 200 160 200 210"/>
+        <!-- impact point -->
+        <circle class="impact" data-impact cx="200" cy="210" r="3.5"/>
+        <!-- X indicator -->
+        <line class="arrow" data-x-line x1="135" y1="220" x2="200" y2="220"/>
+        <line class="arrow" x1="135" y1="216" x2="135" y2="224"/>
+        <line class="arrow" data-x-right x1="200" y1="216" x2="200" y2="224"/>
+        <text class="dim-label" data-x-label x="167" y="232" text-anchor="middle">X</text>
+      </svg>
+      <div class="readout">
+        <span class="step" data-step>En reposo</span>
+        <span class="label">Altura sobre el orificio</span>
+        <span class="value" data-readout-h>—<span class="unit">cm</span></span>
+        <span class="label">Alcance del chorro</span>
+        <span class="value" data-readout-x>—<span class="unit">cm</span></span>
+        <span class="label">Velocidad teórica</span>
+        <span class="value" data-readout-v>—<span class="unit">m/s</span></span>
+      </div>
+    </div>
+  ` : '';
+
+  wrap.innerHTML = `
+    ${simBanner}
+    <div class="panel-head">
+      <h3>
+        <span class="label">${cfg.subtitle}</span>
+        ${cfg.name}
+      </h3>
+      <div class="ref">
+        $n_{\\rm esperado}$ = <strong>0.5</strong>
+        <br>$C_{\\rm esperado}$ = <strong>$\\sqrt{2g/(1-(A_2/A_1)^4)}$</strong>
+        <br><span style="font-size:11px; color:var(--ink-faded);">$g$ a recuperar del coeficiente</span>
+      </div>
+    </div>
+
+    ${simControls}
+    ${simSchematic}
+
+    <div class="panel-grid">
+      <div class="data-block">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="idx">#</th>
+              <th>
+                <span data-h-label></span>
+                <span class="unit">m</span>
+              </th>
+              <th data-herr-head style="display:none">
+                <span data-herr-label></span>
+                <span class="unit">m</span>
+              </th>
+              <th>
+                <span data-Y-label></span>
+                <span class="unit">m</span>
+              </th>
+              <th data-Yerr-head style="display:none">
+                <span data-Yerr-label></span>
+                <span class="unit">m</span>
+              </th>
+              <th>
+                <span data-X-label></span>
+                <span class="unit">m</span>
+              </th>
+              <th data-Xerr-head style="display:none">
+                <span data-Xerr-label></span>
+                <span class="unit">m</span>
+              </th>
+              <th>
+                <span data-v2-label></span>
+                <span class="unit">m/s</span>
+              </th>
+              <th class="act"></th>
+            </tr>
+          </thead>
+          <tbody data-tbody></tbody>
+        </table>
+        <div class="table-actions">
+          ${cfg.isSimulation ? '' : '<button class="btn" data-add>+ Fila</button><button class="btn ghost" data-paste>⎘ Pegar</button>'}
+          <label class="err-toggle">
+            <input type="checkbox" data-default-errs checked>
+            Usar σ por defecto (h: ${cfg.h_err_def} m, Y: ${cfg.Y_err_def} m, X: ${cfg.X_err_def} m)
+          </label>
+          <span style="flex:1"></span>
+          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-faded);" data-counter></span>
+        </div>
+      </div>
+
+      <div class="plot-block">
+        <div class="plot-frame">
+          <svg viewBox="0 0 480 360" preserveAspectRatio="none" data-plot></svg>
+        </div>
+        <div class="plot-frame residual">
+          <svg viewBox="0 0 480 130" preserveAspectRatio="none" data-residuals></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="result-cell">
+        <span class="key">Coeficiente <span data-key-C></span></span>
+        <span class="val" data-C>—</span>
+      </div>
+      <div class="result-cell">
+        <span class="key">Exponente <span data-key-n></span></span>
+        <span class="val" data-nval>—</span>
+      </div>
+      <div class="result-cell">
+        <span class="key"><span data-key-r2></span></span>
+        <span class="val" data-r2>—</span>
+      </div>
+      <div class="result-cell">
+        <span class="key"><span data-key-N></span></span>
+        <span class="val" data-nfit>—</span>
+      </div>
+      <div class="result-cell">
+        <span class="key">$g$ experimental</span>
+        <span class="val" data-gexp>—</span>
+      </div>
+      <div class="result-cell error-cell">
+        <span class="key">% de error en $g$</span>
+        <span class="val" data-pct>—</span>
+      </div>
+    </div>
+
+    <div class="math-strip">
+      <div class="math-row">
+        <span class="math-label">Velocidad</span>
+        <span>$v_{2} = X \\,/\\, \\sqrt{2Y/g}$</span>
+      </div>
+      <div class="math-row">
+        <span class="math-label">Modelo</span>
+        <span>$v_{2} = C\\, h^{n}$, esperado $n = 1/2$</span>
+      </div>
+      <div class="math-row">
+        <span class="math-label">Recuperar $g$</span>
+        <span>$g = \\dfrac{C^{2}}{2}\\left[1 - (A_{2}/A_{1})^{2}\\right]$</span>
+      </div>
+    </div>
+  `;
+  return wrap;
+}
+
+/* ------------------------------------------------------------------
+ * KaTeX render of panel placeholders
+ * ------------------------------------------------------------------ */
+function renderPanelMath(panel, cfg) {
+  const targets = [
+    ['[data-h-label]',    'h'],
+    ['[data-Y-label]',    'Y'],
+    ['[data-X-label]',    'X'],
+    ['[data-v2-label]',   'v_{2}'],
+    ['[data-herr-label]', '\\sigma_{h}'],
+    ['[data-Yerr-label]', '\\sigma_{Y}'],
+    ['[data-Xerr-label]', '\\sigma_{X}'],
+    ['[data-key-C]',      'C'],
+    ['[data-key-n]',      'n'],
+    ['[data-key-r2]',     'r^{2}'],
+    ['[data-key-N]',      'N'],
+  ];
+  for (const [sel, tex] of targets) {
+    const el = panel.querySelector(sel);
+    if (el && typeof katex !== 'undefined') {
+      el.innerHTML = '';
+      try { katex.render(tex, el, {throwOnError: false}); }
+      catch (e) { el.textContent = tex; }
+    }
+  }
+  renderMath(panel);
+}
+
+/* ------------------------------------------------------------------
+ * Render data rows — three input columns + computed v2 column
+ * ------------------------------------------------------------------ */
+function renderRows(panel, cfg) {
+  const tbody = $('[data-tbody]', panel);
+  const rows = STATE[cfg.key].rows;
+  const useDefaults = STATE[cfg.key].useDefaultErrors;
+  $('[data-herr-head]', panel).style.display = useDefaults ? 'none' : '';
+  $('[data-Yerr-head]', panel).style.display = useDefaults ? 'none' : '';
+  $('[data-Xerr-head]', panel).style.display = useDefaults ? 'none' : '';
+
+  const g = getG();
+  tbody.innerHTML = '';
+  if (rows.length === 0) {
+    const tr = document.createElement('tr');
+    const span = useDefaults ? 5 : 8;
+    tr.innerHTML = `<td colspan="${span}" style="padding:18px; text-align:center; font-family:var(--serif); font-style:italic; color:var(--ink-faded);">
+      ${cfg.isSimulation ? 'Pulse «Adquirir datos» para generar mediciones simuladas.' : 'No hay datos. Use «+ Fila» para empezar.'}
+    </td>`;
+    tbody.appendChild(tr);
+  } else {
+    rows.forEach((row, i) => {
+      const h = parseFloat(row.h);
+      const Y = parseFloat(row.Y);
+      const X = parseFloat(row.X);
+      const v2 = computeV2(X, Y, g);
+      const v2Str = isFinite(v2) ? v2.toFixed(3) : '—';
+
+      const herrCol = useDefaults ? '' : `<td><input type="number" step="any" class="err" data-herr data-row="${i}" placeholder="${cfg.h_err_def}" value="${row.herr ?? ''}"></td>`;
+      const YerrCol = useDefaults ? '' : `<td><input type="number" step="any" class="err" data-Yerr data-row="${i}" placeholder="${cfg.Y_err_def}" value="${row.Yerr ?? ''}"></td>`;
+      const XerrCol = useDefaults ? '' : `<td><input type="number" step="any" class="err" data-Xerr data-row="${i}" placeholder="${cfg.X_err_def}" value="${row.Xerr ?? ''}"></td>`;
+      const delBtn = cfg.isSimulation ? '' : `<button class="row-del" data-del="${i}" title="Eliminar fila">×</button>`;
+      const ro = cfg.isSimulation ? 'readonly' : '';
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="idx">${i+1}</td>
+        <td><input type="number" step="any" data-h data-row="${i}" placeholder="—" value="${row.h ?? ''}" ${ro}></td>
+        ${herrCol}
+        <td><input type="number" step="any" data-Y data-row="${i}" placeholder="—" value="${row.Y ?? ''}" ${ro}></td>
+        ${YerrCol}
+        <td><input type="number" step="any" data-X data-row="${i}" placeholder="—" value="${row.X ?? ''}" ${ro}></td>
+        ${XerrCol}
+        <td><input class="derived" data-v2cell data-row="${i}" readonly value="${v2Str}"></td>
+        <td class="act">${delBtn}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+  updateCounter(panel, cfg);
+}
+
+function updateCounter(panel, cfg) {
+  const valid = getFitPoints(cfg.key).length;
+  const total = STATE[cfg.key].rows.length;
+  $('[data-counter]', panel).textContent = total > 0 ? `${valid}/${total} pares (h, v₂) válidos` : '';
+}
+
+/* ------------------------------------------------------------------
+ * Extract valid (h, v2) pairs with propagated v2 uncertainty for plotting
+ * ------------------------------------------------------------------ */
+function getFitPoints(key) {
+  const cfg = LAB_CONFIG.panels.find(p => p.key === key);
+  const useDefaults = STATE[key].useDefaultErrors;
+  const g = getG();
+  const out = [];
+  for (const r of STATE[key].rows) {
+    const h = parseFloat(r.h);
+    const Y = parseFloat(r.Y);
+    const X = parseFloat(r.X);
+    if (!isFinite(h) || h <= 0) continue;
+    if (!isFinite(Y) || Y <= 0) continue;
+    if (!isFinite(X) || X <= 0) continue;
+    const v2 = computeV2(X, Y, g);
+    if (!isFinite(v2) || v2 <= 0) continue;
+    const sh = useDefaults ? cfg.h_err_def : (parseFloat(r.herr) || cfg.h_err_def);
+    const sY = useDefaults ? cfg.Y_err_def : (parseFloat(r.Yerr) || cfg.Y_err_def);
+    const sX = useDefaults ? cfg.X_err_def : (parseFloat(r.Xerr) || cfg.X_err_def);
+    const sv = computeV2Err(X, Y, sX, sY, g);
+    out.push({x: h, y: v2, xerr: sh, yerr: sv});
+  }
+  return out;
+}
+
+/* ------------------------------------------------------------------
+ * Plot: scatter of (h, v2) + power-law fit curve + residuals
+ * ------------------------------------------------------------------ */
+function renderPlot(panel, cfg) {
+  const svg = $('[data-plot]', panel);
+  const resSvg = $('[data-residuals]', panel);
+  svg.innerHTML = '';
+  resSvg.innerHTML = '';
+  const points = getFitPoints(cfg.key);
+  if (points.length < 2) return null;
+
+  const W = 480, H = 360;
+  const margin = {l: 60, r: 18, t: 22, b: 50};
+  const innerW = W - margin.l - margin.r;
+  const innerH = H - margin.t - margin.b;
+
+  let xMin = Infinity, xMax = -Infinity, yMin = Infinity, yMax = -Infinity;
+  for (const p of points) {
+    xMin = Math.min(xMin, p.x - (p.xerr||0));
+    xMax = Math.max(xMax, p.x + (p.xerr||0));
+    yMin = Math.min(yMin, p.y - (p.yerr||0));
+    yMax = Math.max(yMax, p.y + (p.yerr||0));
+  }
+  // include origin for the power-law visual context
+  xMin = Math.max(0, Math.min(xMin, 0));
+  yMin = Math.max(0, Math.min(yMin, 0));
+  if (xMax === xMin) xMax = xMin + 1;
+  if (yMax === yMin) yMax = yMin + 1;
+  const xPad = (xMax - xMin) * 0.06;
+  const yPad = (yMax - yMin) * 0.08;
+  xMax += xPad;
+  yMax += yPad;
+
+  const X = x => margin.l + (x - xMin) / (xMax - xMin) * innerW;
+  const Y = y => margin.t + innerH - (y - yMin) / (yMax - yMin) * innerH;
+
+  function niceTicks(min, max, n=5) {
+    const range = max - min;
+    const step0 = range / (n-1);
+    const mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    const norm = step0 / mag;
+    let step;
+    if (norm < 1.5) step = 1*mag;
+    else if (norm < 3) step = 2*mag;
+    else if (norm < 7) step = 5*mag;
+    else step = 10*mag;
+    const start = Math.ceil(min/step) * step;
+    const ticks = [];
+    for (let v = start; v <= max + step*0.001; v += step) ticks.push(v);
+    return ticks;
+  }
+  const xTicks = niceTicks(xMin, xMax);
+  const yTicks = niceTicks(yMin, yMax);
+
+  let s = '';
+  for (const t of xTicks) s += `<line class="grid-line" x1="${X(t)}" y1="${margin.t}" x2="${X(t)}" y2="${margin.t+innerH}"/>`;
+  for (const t of yTicks) s += `<line class="grid-line" x1="${margin.l}" y1="${Y(t)}" x2="${margin.l+innerW}" y2="${Y(t)}"/>`;
+  s += `<line class="axis-line" x1="${margin.l}" y1="${margin.t+innerH}" x2="${margin.l+innerW}" y2="${margin.t+innerH}"/>`;
+  s += `<line class="axis-line" x1="${margin.l}" y1="${margin.t}" x2="${margin.l}" y2="${margin.t+innerH}"/>`;
+  for (const t of xTicks) s += `<text class="tick-label" x="${X(t)}" y="${margin.t+innerH+14}" text-anchor="middle">${fmt(t,3)}</text>`;
+  for (const t of yTicks) s += `<text class="tick-label" x="${margin.l-6}" y="${Y(t)+3}" text-anchor="end">${fmt(t,3)}</text>`;
+  s += `<text class="axis-title italic" x="${margin.l+innerW/2}" y="${H-12}" text-anchor="middle">h (m)</text>`;
+  s += `<text class="axis-title italic" x="${15}" y="${margin.t+innerH/2}" text-anchor="middle" transform="rotate(-90 15 ${margin.t+innerH/2})">v₂ (m/s)</text>`;
+
+  const fit = powerFit(points);
+  if (fit) {
+    // smooth curve  v = C * h^n
+    const Npts = 80;
+    const xs = [];
+    for (let i = 0; i <= Npts; i++) xs.push(xMin + (xMax-xMin) * i/Npts);
+    let d = '';
+    let started = false;
+    for (const xx of xs) {
+      if (xx <= 0) continue;  // power law undefined at h=0 for non-integer n unless n>0
+      const yy = fit.C * Math.pow(xx, fit.n);
+      if (!isFinite(yy)) continue;
+      d += (started ? ' L ' : 'M ') + X(xx) + ' ' + Y(yy);
+      started = true;
+    }
+    if (d) s += `<path class="fit-line" d="${d}" fill="none"/>`;
+  }
+
+  for (const p of points) {
+    const cx = X(p.x), cy = Y(p.y);
+    if (p.xerr > 0) {
+      const xL = X(p.x - p.xerr), xR = X(p.x + p.xerr);
+      s += `<line class="errbar" x1="${xL}" y1="${cy}" x2="${xR}" y2="${cy}"/>`;
+      s += `<line class="errbar" x1="${xL}" y1="${cy-3}" x2="${xL}" y2="${cy+3}"/>`;
+      s += `<line class="errbar" x1="${xR}" y1="${cy-3}" x2="${xR}" y2="${cy+3}"/>`;
+    }
+    if (p.yerr > 0) {
+      const yU = Y(p.y + p.yerr), yD = Y(p.y - p.yerr);
+      s += `<line class="errbar" x1="${cx}" y1="${yU}" x2="${cx}" y2="${yD}"/>`;
+      s += `<line class="errbar" x1="${cx-3}" y1="${yU}" x2="${cx+3}" y2="${yU}"/>`;
+      s += `<line class="errbar" x1="${cx-3}" y1="${yD}" x2="${cx+3}" y2="${yD}"/>`;
+    }
+  }
+  for (const p of points) s += `<circle class="data-point" cx="${X(p.x)}" cy="${Y(p.y)}" r="4"/>`;
+  svg.innerHTML = s;
+
+  if (fit) {
+    const rW = 480, rH = 130;
+    const rMargin = {l: 60, r: 18, t: 12, b: 28};
+    const rInnerW = rW - rMargin.l - rMargin.r;
+    const rInnerH = rH - rMargin.t - rMargin.b;
+    let rMax = 0;
+    for (const r of fit.residuals) rMax = Math.max(rMax, Math.abs(r.r));
+    rMax = rMax * 1.2 || 1;
+    const RX = x => rMargin.l + (x - xMin) / (xMax - xMin) * rInnerW;
+    const RY = r => rMargin.t + rInnerH/2 - (r/rMax) * (rInnerH/2);
+    let rs = '';
+    rs += `<line class="axis-line" x1="${rMargin.l}" y1="${rMargin.t+rInnerH}" x2="${rMargin.l+rInnerW}" y2="${rMargin.t+rInnerH}"/>`;
+    rs += `<line class="axis-line" x1="${rMargin.l}" y1="${rMargin.t}" x2="${rMargin.l}" y2="${rMargin.t+rInnerH}"/>`;
+    rs += `<line class="residual-zero" x1="${rMargin.l}" y1="${rMargin.t+rInnerH/2}" x2="${rMargin.l+rInnerW}" y2="${rMargin.t+rInnerH/2}"/>`;
+    for (const r of fit.residuals) {
+      rs += `<line class="residual-bar" x1="${RX(r.x)}" y1="${rMargin.t+rInnerH/2}" x2="${RX(r.x)}" y2="${RY(r.r)}"/>`;
+      rs += `<circle class="data-point" cx="${RX(r.x)}" cy="${RY(r.r)}" r="3"/>`;
+    }
+    rs += `<text class="tick-label" x="${rMargin.l-6}" y="${rMargin.t+8}" text-anchor="end">+${fmt(rMax,2)}</text>`;
+    rs += `<text class="tick-label" x="${rMargin.l-6}" y="${rMargin.t+rInnerH+1}" text-anchor="end">${fmt(-rMax,2)}</text>`;
+    rs += `<text class="tick-label" x="${rMargin.l-6}" y="${rMargin.t+rInnerH/2+3}" text-anchor="end">0</text>`;
+    rs += `<text class="axis-title" x="${rMargin.l+rInnerW/2}" y="${rH-8}" text-anchor="middle">residuos (m/s)</text>`;
+    resSvg.innerHTML = rs;
+  }
+  return fit;
+}
+
+/* ------------------------------------------------------------------
+ * Results card
+ * ------------------------------------------------------------------ */
+function renderResults(panel, cfg, fit) {
+  const CEl   = $('[data-C]', panel);
+  const nEl   = $('[data-nval]', panel);
+  const r2El  = $('[data-r2]', panel);
+  const NEl   = $('[data-nfit]', panel);
+  const gEl   = $('[data-gexp]', panel);
+  const pctEl = $('[data-pct]', panel);
+
+  if (!fit) {
+    [CEl, nEl, r2El, NEl, gEl, pctEl].forEach(e => {
+      e.innerHTML = '<span class="pending">—</span>';
+      e.classList.remove('good','warn','bad');
+    });
+    return;
+  }
+  CEl.innerHTML = `${fmtUncert(fit.C, fit.sC)} <span class="unit">m<sup>${(1-fit.n).toFixed(2)}</sup>/s</span>`;
+  nEl.innerHTML = `${fmtUncert(fit.n, fit.sn)}`;
+  // Visual flag if n significantly differs from 0.5
+  if (isFinite(fit.sn) && fit.sn > 0) {
+    const sigma_dev = Math.abs(fit.n - 0.5) / fit.sn;
+    if (sigma_dev > 3) {
+      nEl.innerHTML += ` <span style="color:var(--bad);font-style:italic;font-size:11px;font-family:var(--sans);text-transform:uppercase;letter-spacing:0.08em;">⚠ n ≠ 1/2 (>3σ)</span>`;
+    } else if (sigma_dev > 1.5) {
+      nEl.innerHTML += ` <span style="color:var(--warn);font-style:italic;font-size:11px;font-family:var(--sans);text-transform:uppercase;letter-spacing:0.08em;">⚠ n vs 1/2 (~${sigma_dev.toFixed(1)}σ)</span>`;
+    }
+  }
+  r2El.textContent = fit.r2.toFixed(4);
+  NEl.textContent  = fit.N;
+
+  // Recover g — use real-vessel correction only for the measured panel (sim is ideal)
+  const useReal = !cfg.isSimulation;
+  const {g, gerr, formFactor} = gFromCoefficient(fit.C, fit.sC, useReal);
+  if (!isFinite(g) || g <= 0) {
+    gEl.textContent = '—'; pctEl.textContent = '—'; return;
+  }
+  const corrTag = (useReal && Math.abs(formFactor - 1) > 1e-6)
+    ? ` <span style="font-size:10px;color:var(--ink-faded);font-family:var(--sans);text-transform:uppercase;letter-spacing:0.08em;">corr. $A_2/A_1$</span>`
+    : '';
+  gEl.innerHTML = `${fmtUncert(g, gerr)} <span class="unit">m/s²</span>${corrTag}`;
+  const gRef = getG();
+  const pct = 100 * (g - gRef) / gRef;
+  const absPct = Math.abs(pct);
+  pctEl.innerHTML = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)} <span class="unit">%</span>`;
+  pctEl.classList.remove('good','warn','bad');
+  if (absPct < 3)        pctEl.classList.add('good');
+  else if (absPct < 10)  pctEl.classList.add('warn');
+  else                   pctEl.classList.add('bad');
+}
+
+/* ------------------------------------------------------------------
+ * Refresh
+ * ------------------------------------------------------------------ */
+function refreshPanel(cfg) {
+  const panel = document.querySelector(`.fluid-panel[data-panel="${cfg.key}"]`);
+  if (!panel) return;
+  // Re-render the v2 column live (input changes affect derived value)
+  const g = getG();
+  for (const inp of panel.querySelectorAll('[data-v2cell]')) {
+    const i = +inp.dataset.row;
+    const row = STATE[cfg.key].rows[i];
+    if (!row) continue;
+    const v2 = computeV2(parseFloat(row.X), parseFloat(row.Y), g);
+    inp.value = isFinite(v2) ? v2.toFixed(3) : '—';
+  }
+  updateCounter(panel, cfg);
+  const fit = renderPlot(panel, cfg);
+  renderResults(panel, cfg, fit);
+}
+function refreshAll() {
+  LAB_CONFIG.panels.forEach(refreshPanel);
+}
+
+/* ------------------------------------------------------------------
+ * Simulation — animated. Generates h, Y, X consistent with the ideal
+ * Torricelli (with optional A2/A1 correction), then animates the
+ * vessel + jet schematic measurement-by-measurement.
+ * ------------------------------------------------------------------ */
+function runSimulation(cfg, panel) {
+  const g = getG();
+  const N      = Math.max(3, Math.min(15, parseInt($('[data-sim-n]', panel).value) || 6));
+  const noise  = Math.max(0, parseFloat($('[data-sim-noise]', panel).value) || 0) / 100;
+  const hMin_cm = parseFloat($('[data-sim-hmin]', panel).value) || 5;
+  const hMax_cm = parseFloat($('[data-sim-hmax]', panel).value) || 35;
+  const Y_cm    = parseFloat($('[data-sim-Y]', panel).value) || 10;
+  const ratio   = Math.max(0, Math.min(0.5, parseFloat($('[data-sim-ratio]', panel).value) || 0));  // = D2/D1
+
+  const Y_m = Y_cm / 100;
+  const formFactor = 1 - Math.pow(ratio, 4);  // (1 - (A2/A1)^2) since (A2/A1)^2 = (D2/D1)^4
+  const v2_of_h = h => Math.sqrt(2 * g * h / formFactor);
+
+  // Box-Muller Gaussian
+  const gauss = () => {
+    let u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v);
+  };
+
+  // Generate measurements
+  const hs_cm = [];
+  for (let i = 0; i < N; i++) hs_cm.push(hMin_cm + (hMax_cm - hMin_cm)*i/(N-1));
+  const measurements = hs_cm.map(h_cm => {
+    const h_m = h_cm/100;
+    const v2_true = v2_of_h(h_m);
+    // tv = sqrt(2Y/g),  X_true = v2 * tv
+    const tv = Math.sqrt(2*Y_m/g);
+    const X_true = v2_true * tv;
+    // add noise to the *measured* X (and tiny noise to Y, h)
+    const X_meas = X_true * (1 + noise * gauss());
+    const h_meas = h_m + 0.001 * gauss();  // ±1 mm noise on h
+    const Y_meas = Y_m + 0.0005 * gauss(); // ±0.5 mm noise on Y
+    return {h_true: h_m, h_meas, Y_true: Y_m, Y_meas, X_true, X_meas, v2_true};
+  });
+
+  // Lock button + grab schematic elements
+  const btn = $('[data-sim-go]', panel);
+  btn.disabled = true;
+  const oldText = btn.textContent;
+  btn.textContent = '◌ Adquiriendo…';
+
+  const sch = $('[data-schematic]', panel);
+  const orifice    = $('[data-orifice]',         sch);
+  const jet        = $('[data-jet]',             sch);
+  const impact     = $('[data-impact]',          sch);
+  const xLine      = $('[data-x-line]',          sch);
+  const xLabel     = $('[data-x-label]',         sch);
+  const xRight     = $('[data-x-right]',         sch);
+  const hLine      = $('[data-h-line]',          sch);
+  const hBottom    = $('[data-h-bottom]',        sch);
+  const hLabel     = $('[data-h-label]',         sch);
+  const yLine      = $('[data-y-line]',          sch);
+  const yTop       = $('[data-y-top]',           sch);
+  const yLabel     = $('[data-y-label]',         sch);
+  const water      = $('[data-vessel-water]',    sch);
+  const waterSurf  = $('[data-vessel-surface]',  sch);
+  const stepEl     = $('[data-step]',            sch);
+  const readoutH   = $('[data-readout-h]',       sch);
+  const readoutX   = $('[data-readout-x]',       sch);
+  const readoutV   = $('[data-readout-v]',       sch);
+
+  // SVG geometry constants — vessel x [55..135], floor y=210, water-surface top y=30
+  // Water surface stays at top y=30 (vessel always "full" to the mark in real practice).
+  // The orifice moves up/down to reflect the chosen h.
+  const VESSEL_X_RIGHT = 135;
+  const WATER_SURFACE_Y = 30;
+  const FLOOR_Y = 210;
+  const PX_PER_M = (FLOOR_Y - WATER_SURFACE_Y) / 0.30; // ~30 cm vessel in SVG
+
+  // Map physical h (m) and X (m) to SVG pixels
+  // The orifice y = water_surface_y + h_visual (clamped to a sensible range)
+  function hToPxBelowSurface(h_m) {
+    const ymax = FLOOR_Y - 10; // a hair above the floor
+    const px = WATER_SURFACE_Y + Math.min(h_m, 0.30) * PX_PER_M;
+    return Math.min(px, ymax);
+  }
+  function xToPx(X_m) {
+    // 1 m of physical X mapped to ~120 px of SVG horizontal space; cap at SVG right edge ~305
+    const px_per_m_X = 120;
+    return Math.min(305, VESSEL_X_RIGHT + X_m * px_per_m_X);
+  }
+
+  // Step through measurements with timed animation
+  const stepDelay = 380;
+  let i = 0;
+  function tick() {
+    if (i >= measurements.length) {
+      stepEl.textContent = `✓ ${measurements.length} mediciones registradas`;
+      btn.disabled = false;
+      btn.textContent = oldText;
+      finalize();
+      return;
+    }
+    const m = measurements[i];
+    // Position the orifice
+    const oy = hToPxBelowSurface(m.h_true);
+    orifice.setAttribute('cy', oy);
+    // h indicator from surface down to orifice
+    hLine.setAttribute('y2', oy);
+    hBottom.setAttribute('y1', oy);
+    hBottom.setAttribute('y2', oy);
+    hLabel.setAttribute('y', (WATER_SURFACE_Y + oy) / 2 + 3);
+    // Y indicator from orifice down to floor
+    yLine.setAttribute('y1', oy);
+    yTop.setAttribute('y1', oy);
+    yTop.setAttribute('y2', oy);
+    yLabel.setAttribute('y', (oy + FLOOR_Y) / 2 + 3);
+    // Impact X
+    const impactPx = xToPx(m.X_meas);
+    impact.setAttribute('cx', impactPx);
+    xLine.setAttribute('x2', impactPx);
+    xRight.setAttribute('x1', impactPx);
+    xRight.setAttribute('x2', impactPx);
+    xLine.setAttribute('y1', FLOOR_Y + 10);
+    xLine.setAttribute('y2', FLOOR_Y + 10);
+    xLabel.setAttribute('x', (VESSEL_X_RIGHT + impactPx) / 2);
+    xLabel.setAttribute('y', FLOOR_Y + 22);
+    // Parabolic jet path: start (VESSEL_X_RIGHT, oy), control point (mid-x, oy), end (impactPx, FLOOR_Y)
+    const cx = (VESSEL_X_RIGHT + impactPx) / 2;
+    // Use a quadratic curve with control point near the apex of the parabola
+    jet.setAttribute('d', `M ${VESSEL_X_RIGHT} ${oy} Q ${cx} ${oy} ${impactPx} ${FLOOR_Y}`);
+    // Readouts
+    stepEl.textContent = `Medición ${i+1} / ${measurements.length}`;
+    readoutH.innerHTML = `${(m.h_meas*100).toFixed(1)}<span class="unit">cm</span>`;
+    readoutX.innerHTML = `${(m.X_meas*100).toFixed(1)}<span class="unit">cm</span>`;
+    readoutV.innerHTML = `${m.v2_true.toFixed(2)}<span class="unit">m/s</span>`;
+    i++;
+    setTimeout(tick, stepDelay);
+  }
+
+  function finalize() {
+    STATE[cfg.key].rows = measurements.map(m => ({
+      h: m.h_meas.toFixed(4),
+      Y: m.Y_meas.toFixed(4),
+      X: m.X_meas.toFixed(4),
+      herr:'', Yerr:'', Xerr:'',
+    }));
+    renderRows(panel, cfg);
+    refreshPanel(cfg);
+  }
+  tick();
+}
+
+/* ------------------------------------------------------------------
+ * Event binding
+ * ------------------------------------------------------------------ */
+function bindPanel(cfg) {
+  const panel = document.querySelector(`.fluid-panel[data-panel="${cfg.key}"]`);
+  if (!panel) return;
+
+  panel.addEventListener('input', e => {
+    const t = e.target;
+    if (!t.dataset || t.dataset.row === undefined) return;
+    const i = +t.dataset.row;
+    const row = STATE[cfg.key].rows[i];
+    if (!row) return;
+    if (t.matches('input[data-h]'))    row.h    = t.value;
+    if (t.matches('input[data-Y]'))    row.Y    = t.value;
+    if (t.matches('input[data-X]'))    row.X    = t.value;
+    if (t.matches('input[data-herr]')) row.herr = t.value;
+    if (t.matches('input[data-Yerr]')) row.Yerr = t.value;
+    if (t.matches('input[data-Xerr]')) row.Xerr = t.value;
+    refreshPanel(cfg);
+  });
+
+  panel.addEventListener('change', e => {
+    if (e.target.matches('[data-default-errs]')) {
+      STATE[cfg.key].useDefaultErrors = e.target.checked;
+      renderRows(panel, cfg);
+      refreshPanel(cfg);
+    }
+  });
+
+  panel.addEventListener('click', e => {
+    if (e.target.matches('[data-del]')) {
+      const i = +e.target.dataset.del;
+      STATE[cfg.key].rows.splice(i, 1);
+      renderRows(panel, cfg);
+      refreshPanel(cfg);
+    } else if (e.target.matches('[data-add]')) {
+      STATE[cfg.key].rows.push({h:'',Y:'',X:'',herr:'',Yerr:'',Xerr:''});
+      renderRows(panel, cfg);
+    } else if (e.target.matches('[data-paste]')) {
+      pasteFromClipboard(cfg);
+    } else if (e.target.matches('[data-sim-go]')) {
+      runSimulation(cfg, panel);
+    }
+  });
+}
+
+async function pasteFromClipboard(cfg) {
+  let text;
+  try { text = await navigator.clipboard.readText(); }
+  catch (e) { text = prompt('Pegue aquí los datos (separados por tab/coma/espacio; tres columnas: h, Y, X — todas en metros — una fila por orificio):'); }
+  if (text) parsePastedData(text, cfg);
+}
+
+function parsePastedData(text, cfg) {
+  const lines = text.trim().split(/\r?\n/);
+  const rows = [];
+  for (const line of lines) {
+    const parts = line.trim().split(/[\s,;\t]+/);
+    if (parts.length >= 3) {
+      const h = parseFloat(parts[0]);
+      const Y = parseFloat(parts[1]);
+      const X = parseFloat(parts[2]);
+      if (isFinite(h) && isFinite(Y) && isFinite(X)) {
+        rows.push({h:String(h), Y:String(Y), X:String(X), herr:'', Yerr:'', Xerr:''});
+      }
+    }
+  }
+  if (rows.length > 0) {
+    STATE[cfg.key].rows = rows;
+    const panel = document.querySelector(`.fluid-panel[data-panel="${cfg.key}"]`);
+    renderRows(panel, cfg);
+    refreshPanel(cfg);
+  } else {
+    alert('No se pudo interpretar los datos pegados. Esperaba 3 columnas: h, Y, X en metros.');
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Export / demo / clear
+ * ------------------------------------------------------------------ */
+function exportJSON() {
+  const g = getG();
+  const out = {
+    lab: 'Lab 5 — Torricelli · Fluidos y Termodinámica',
+    timestamp: new Date().toISOString(),
+    setup: {
+      orifice_diameter_mm: parseFloat($('#orif-d').value) || null,
+      orifice_diameter_err_mm: parseFloat($('#orif-d-err').value) || null,
+      vessel_diameter_mm: parseFloat($('#vessel-d').value) || null,
+      vessel_diameter_err_mm: parseFloat($('#vessel-d-err').value) || null,
+      g_reference_m_s2: g,
+      group: $('#meta-group').value,
+      members: $('#meta-names').value,
+    },
+    data: {},
+    comments: $('#comments').value,
+    answers: { q1: $('#q1').value, q2: $('#q2').value, q3: $('#q3').value },
+  };
+  for (const cfg of LAB_CONFIG.panels) {
+    const points = getFitPoints(cfg.key);
+    const fit = powerFit(points);
+    let derived = null;
+    if (fit) {
+      const useReal = !cfg.isSimulation;
+      const gres = gFromCoefficient(fit.C, fit.sC, useReal);
+      derived = {
+        C: fit.C, C_err: fit.sC,
+        n: fit.n, n_err: fit.sn,
+        r2: fit.r2, N: fit.N,
+        g_exp: gres.g, g_exp_err: gres.gerr,
+        g_ref: g, form_factor: gres.formFactor,
+        pct_error_g: isFinite(gres.g) ? 100*(gres.g - g)/g : null,
+      };
+    }
+    out.data[cfg.key] = {
+      name: cfg.name,
+      is_simulation: !!cfg.isSimulation,
+      use_default_errors: STATE[cfg.key].useDefaultErrors,
+      defaults: { h_err: cfg.h_err_def, Y_err: cfg.Y_err_def, X_err: cfg.X_err_def },
+      rows: STATE[cfg.key].rows,
+      fit: derived,
+    };
+  }
+  const blob = new Blob([JSON.stringify(out, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const stamp = new Date().toISOString().slice(0,16).replace(/[:T]/g,'-');
+  a.download = `lab5-torricelli_${stamp}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function loadDemo() {
+  $('#orif-d').value = '4.50';
+  $('#orif-d-err').value = '0.05';
+  $('#vessel-d').value = '90';
+  $('#vessel-d-err').value = '1';
+  $('#g-ref').value = '9.781';
+  $('#meta-group').value = 'Demo';
+  $('#meta-names').value = 'Datos sintéticos — solo demostración';
+  $('#comments').value = 'Ejemplo: al destapar el orificio inferior, la velocidad de salida era visiblemente mayor; al destapar el superior el chorro alcanzó menos distancia. Verificar que el nivel del vaso esté en la marca correcta antes de cada medición.';
+  // Generate noisy data on the measured panel
+  const g = 9.781;
+  const D2 = 4.5/1000, D1 = 90/1000;
+  const formFactor = 1 - Math.pow(D2/D1, 4);
+  const Y_m = 0.10;
+  const tv = Math.sqrt(2*Y_m/g);
+  const hs = [0.05, 0.10, 0.15, 0.20, 0.25, 0.30];
+  const noise = 0.015;
+  const cfg = LAB_CONFIG.panels.find(p => p.key === 'measured');
+  STATE.measured.rows = hs.map(h => {
+    const v2 = Math.sqrt(2*g*h/formFactor);
+    const X = v2 * tv * (1 + noise*(Math.random()*2-1));
+    return {h: h.toFixed(4), Y: Y_m.toFixed(4), X: X.toFixed(4), herr:'', Yerr:'', Xerr:''};
+  });
+  const panel = document.querySelector(`.fluid-panel[data-panel="measured"]`);
+  renderRows(panel, cfg);
+  refreshAll();
+}
+
+function clearAll() {
+  if (!confirm('¿Limpiar todos los datos? Esta acción no se puede deshacer.')) return;
+  $('#orif-d').value = '';
+  $('#orif-d-err').value = '0.05';
+  $('#vessel-d').value = '';
+  $('#vessel-d-err').value = '1';
+  $('#g-ref').value = '9.781';
+  $('#meta-group').value = '';
+  $('#meta-names').value = '';
+  $('#comments').value = '';
+  $('#q1').value = ''; $('#q2').value = ''; $('#q3').value = '';
+  for (const cfg of LAB_CONFIG.panels) {
+    STATE[cfg.key].rows = Array.from({length: cfg.n_rows}, () => ({h:'',Y:'',X:'',herr:'',Yerr:'',Xerr:''}));
+    const panel = document.querySelector(`.fluid-panel[data-panel="${cfg.key}"]`);
+    renderRows(panel, cfg);
+  }
+  refreshAll();
+}
+
+/* ------------------------------------------------------------------
+ * INIT
+ * ------------------------------------------------------------------ */
+function init() {
+  if (typeof katex === 'undefined' || typeof renderMathInElement === 'undefined') {
+    setTimeout(init, 50);
+    return;
+  }
+  const container = $('#fluid-panels');
+  for (const cfg of LAB_CONFIG.panels) {
+    const panel = buildPanel(cfg);
+    container.appendChild(panel);
+    renderPanelMath(panel, cfg);
+    renderRows(panel, cfg);
+    bindPanel(cfg);
+  }
+  // Setup-form fields that affect derived quantities
+  ['#orif-d','#orif-d-err','#vessel-d','#vessel-d-err','#g-ref'].forEach(sel => {
+    const el = $(sel);
+    if (el) el.addEventListener('input', refreshAll);
+  });
+
+  $('#btn-export').addEventListener('click', exportJSON);
+  $('#btn-print').addEventListener('click', () => window.print());
+  $('#btn-demo').addEventListener('click', loadDemo);
+  $('#btn-clear').addEventListener('click', clearAll);
+
+  renderMath(document.body);
+  refreshAll();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>

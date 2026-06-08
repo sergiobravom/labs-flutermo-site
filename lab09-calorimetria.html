@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bitácora de Laboratorio · Calorimetría</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+<style>
+:root {
+  --paper:#f5f1e8; --paper-soft:#ebe5d3; --paper-card:#fbf8f0;
+  --ink:#142036; --ink-soft:#2f3e5a; --ink-mid:#5a6479; --ink-faded:#8a93a4;
+  --rule:#c9c1ac; --rule-soft:#ddd5be;
+  --gold:#b8860b; --gold-soft:#e0b651; --gold-pale:#f0d98a;
+  --rust:#8b3a2f; --rust-soft:#c0816f;
+  --teal:#1a5b6b; --teal-soft:#6ea0a8;
+  --plum:#5d2e5f; --plum-soft:#a07ea2;
+  --good:#2e6b3a; --warn:#b8860b; --bad:#8b2e1f;
+  --serif:'Fraunces','Iowan Old Style',Georgia,serif;
+  --sans:'Inter Tight',system-ui,sans-serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-feature-settings:'ss01','ss02','liga','kern';
+  text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;}
+body{background-image:
+  radial-gradient(circle at 15% 5%,rgba(184,134,11,0.06) 0%,transparent 35%),
+  radial-gradient(circle at 85% 95%,rgba(20,32,54,0.05) 0%,transparent 40%),
+  radial-gradient(circle at 50% 50%,rgba(139,58,47,0.03) 0%,transparent 60%);
+  background-attachment:fixed;min-height:100vh;}
+.shell{max-width:1200px;margin:0 auto;padding:56px 36px 96px;}
+@media(max-width:720px){.shell{padding:28px 16px 64px;}}
+
+/* Masthead */
+.masthead{border-top:4px double var(--ink);border-bottom:1px solid var(--ink);
+  padding:22px 0 18px;margin-bottom:36px;display:grid;
+  grid-template-columns:1fr auto 1fr;align-items:baseline;gap:24px;position:relative;}
+.masthead::before{content:"";position:absolute;top:8px;left:0;right:0;height:1px;background:var(--gold);opacity:.4;}
+.masthead .meta-left,.masthead .meta-right{font-family:var(--sans);font-size:11px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);}
+.masthead .meta-right{text-align:right;}
+.masthead h1{font-family:var(--serif);font-weight:800;font-size:clamp(28px,5vw,46px);
+  line-height:1;margin:0;text-align:center;letter-spacing:-.02em;font-style:italic;color:var(--ink);}
+.masthead h1 em{font-weight:500;font-style:normal;display:block;font-size:.32em;
+  letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-family:var(--sans);}
+@media(max-width:720px){.masthead{grid-template-columns:1fr;text-align:center;}.masthead .meta-right{text-align:center;}}
+
+.lede{font-family:var(--serif);font-size:clamp(17px,2vw,20px);line-height:1.55;
+  max-width:64ch;margin:0 auto 48px;text-align:center;color:var(--ink-soft);}
+.lede .drop::first-letter{font-size:3.6em;float:left;line-height:.85;padding:6px 10px 0 0;
+  font-weight:800;color:var(--gold);font-style:italic;}
+
+.section{margin-bottom:56px;}
+.section-head{display:flex;align-items:baseline;gap:18px;margin-bottom:22px;
+  padding-bottom:12px;border-bottom:1px solid var(--ink);position:relative;}
+.section-head::after{content:"";position:absolute;bottom:-4px;left:0;width:56px;height:2px;background:var(--gold);}
+.section-num{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--gold);
+  letter-spacing:.15em;text-transform:uppercase;}
+.section-title{font-family:var(--serif);font-weight:700;font-size:24px;margin:0;letter-spacing:-.01em;color:var(--ink);}
+.section-aside{margin-left:auto;font-family:var(--sans);font-size:11px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--ink-faded);}
+
+/* Callouts */
+.callout{position:relative;background:var(--paper-card);border-radius:4px;margin-bottom:18px;
+  overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.03),0 12px 28px -22px rgba(20,32,54,.25);border:1px solid var(--rule);}
+.callout::before{content:"";position:absolute;top:0;left:0;bottom:0;width:5px;background:var(--callout-color,var(--gold));}
+.callout-head{cursor:pointer;padding:18px 24px 18px 32px;font-family:var(--sans);font-weight:600;
+  font-size:14px;letter-spacing:.06em;text-transform:uppercase;list-style:none;
+  display:flex;align-items:center;gap:14px;color:var(--ink);user-select:none;}
+.callout-head::-webkit-details-marker{display:none;}
+.callout-head .icon{font-family:var(--serif);font-style:italic;font-weight:700;font-size:22px;
+  color:var(--callout-color,var(--gold));width:28px;text-align:center;}
+.callout-head .chev{margin-left:auto;font-family:var(--mono);font-size:14px;color:var(--ink-faded);transition:transform .2s;}
+.callout[open] .callout-head .chev{transform:rotate(180deg);}
+.callout-body{padding:4px 32px 24px;font-family:var(--serif);font-size:16.5px;line-height:1.65;color:var(--ink-soft);}
+.callout-body ol,.callout-body ul{padding-left:24px;margin:8px 0;}
+.callout-body li{margin-bottom:8px;}
+.callout-body p{margin:10px 0;}
+.callout-body .equation-block{text-align:center;margin:18px 0;padding:14px;background:var(--paper-soft);border-radius:3px;font-size:17px;}
+.callout-body .note{display:block;background:rgba(184,134,11,.10);border-left:3px solid var(--gold);
+  padding:12px 18px;margin-top:14px;font-size:14.5px;color:var(--ink);font-style:italic;}
+.callout-body .note.warn{background:rgba(139,46,31,.08);border-left-color:var(--rust);}
+.callout.gold{--callout-color:var(--gold);}
+.callout.teal{--callout-color:var(--teal);}
+.callout.rust{--callout-color:var(--rust);}
+
+/* Setup */
+.setup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:24px;
+  background:var(--paper-card);border:1px solid var(--rule);border-radius:4px;
+  box-shadow:0 1px 0 rgba(0,0,0,.03),0 8px 24px -18px rgba(20,32,54,.2);}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field label{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-soft);}
+.field label .hint{font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-faded);margin-left:4px;}
+.field input[type=text],.field input[type=number],.field select{font-family:var(--mono);font-size:15px;
+  padding:9px 11px;border:1px solid var(--rule);background:var(--paper);border-radius:2px;color:var(--ink);
+  transition:border-color .15s,background .15s,box-shadow .15s;}
+.field input:focus,.field select:focus{outline:none;border-color:var(--gold);background:white;box-shadow:0 0 0 3px rgba(184,134,11,.12);}
+.field .pair{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;}
+.field .pair .pm{font-family:var(--mono);color:var(--ink-faded);font-size:14px;}
+
+/* Panels */
+.panels{display:flex;flex-direction:column;gap:36px;}
+.panel{background:var(--paper-card);border:1px solid var(--rule);border-top:5px solid var(--panel-accent,var(--gold));
+  border-radius:4px;padding:28px 28px 30px;box-shadow:0 1px 0 rgba(0,0,0,.03),0 14px 32px -22px rgba(20,32,54,.25);position:relative;}
+.panel.calib{--panel-accent:var(--teal);}
+.panel.specheat{--panel-accent:var(--rust);}
+.panel.sim{--panel-accent:var(--plum);}
+.panel.is-sim{background:repeating-linear-gradient(45deg,var(--paper-card) 0,var(--paper-card) 12px,
+  rgba(93,46,95,.025) 12px,rgba(93,46,95,.025) 24px);}
+.sim-banner{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;background:var(--plum);color:var(--paper);
+  font-family:var(--sans);font-weight:600;font-size:10px;letter-spacing:.18em;text-transform:uppercase;border-radius:2px;margin-bottom:14px;}
+.sim-banner::before{content:"◆";color:var(--gold-soft);}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px;}
+.panel-head h3{font-family:var(--serif);font-weight:700;font-style:italic;font-size:28px;margin:0;letter-spacing:-.01em;color:var(--ink);}
+.panel-head h3 .label{font-family:var(--sans);font-style:normal;font-weight:600;font-size:10px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--panel-accent);display:block;margin-bottom:3px;}
+.panel-head .ref{font-family:var(--mono);font-size:12px;color:var(--ink-mid);text-align:right;}
+.panel-head .ref strong{color:var(--ink);font-weight:600;}
+
+/* input grid for direct-calc panels */
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:8px;}
+.calc-grid .field input{text-align:right;}
+
+/* Results card */
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 24px;
+  padding:22px 24px;margin-top:20px;background:var(--paper);border-top:2px solid var(--ink);
+  border-bottom:2px solid var(--ink);position:relative;}
+.results::before,.results::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--gold);opacity:.5;}
+.results::before{top:-5px;} .results::after{bottom:-5px;}
+.result-cell{display:flex;flex-direction:column;gap:4px;}
+.result-cell .key{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-faded);display:flex;align-items:center;gap:6px;}
+.result-cell .key .katex{font-size:12px;color:var(--ink-soft);}
+.result-cell .val{font-family:var(--serif);font-weight:600;font-size:22px;color:var(--ink);
+  letter-spacing:-.01em;font-feature-settings:'tnum';}
+.result-cell .val .unit{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--ink-faded);margin-left:4px;}
+.result-cell.error-cell .val.good{color:var(--good);}
+.result-cell.error-cell .val.warn{color:var(--warn);}
+.result-cell.error-cell .val.bad{color:var(--bad);}
+.results .pending{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink-faded);font-weight:400;}
+
+/* Math strip */
+.math-strip{margin-top:14px;padding:14px 20px;background:var(--paper-soft);
+  border-left:3px solid var(--panel-accent,var(--gold));font-size:14px;line-height:1.7;color:var(--ink-soft);border-radius:0 2px 2px 0;}
+.math-strip .math-row{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;}
+.math-strip .math-label{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-faded);min-width:110px;}
+
+/* Buttons */
+.btn{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  padding:8px 13px;border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft);cursor:pointer;border-radius:2px;transition:all .15s;}
+.btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.btn.primary:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);}
+.btn.ghost{border:1px dashed var(--rule);}
+.notice{font-family:var(--sans);font-size:12px;color:var(--ink-mid);background:rgba(184,134,11,.08);
+  border-left:3px solid var(--gold);padding:10px 14px;border-radius:0 2px 2px 0;margin-top:10px;}
+.notice.bad{background:rgba(139,46,31,.08);border-left-color:var(--rust);color:var(--rust);}
+
+/* ===== State-change simulation module ===== */
+.sim-controls{background:var(--paper-soft);border:1px solid var(--rule);border-radius:3px;
+  padding:16px 18px;margin-bottom:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;align-items:end;}
+.sim-controls .field label{font-size:10px;}
+.sim-controls .acquire{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;padding:9px 14px;background:var(--plum);color:var(--paper);border:none;border-radius:2px;
+  cursor:pointer;transition:background .15s,transform .05s;height:38px;}
+.sim-controls .acquire:hover{background:var(--ink);}
+.sim-controls .acquire:active{transform:scale(.98);}
+.sim-controls .acquire:disabled{background:var(--ink-faded);cursor:not-allowed;}
+
+.sim-stage{display:grid;grid-template-columns:1.4fr .9fr;gap:22px;}
+@media(max-width:900px){.sim-stage{grid-template-columns:1fr;}}
+.curve-frame{background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:12px;position:relative;aspect-ratio:4/3;min-height:300px;}
+.curve-frame svg{display:block;width:100%;height:100%;font-family:var(--mono);}
+.curve-frame .grid-line{stroke:var(--rule-soft);stroke-width:.6;}
+.curve-frame .axis-line{stroke:var(--ink);stroke-width:1.2;}
+.curve-frame .tick-label{font-size:10px;fill:var(--ink-soft);}
+.curve-frame .axis-title{font-size:11px;fill:var(--ink);font-weight:500;}
+.curve-frame .seg-solid{stroke:var(--teal);stroke-width:2.4;fill:none;}
+.curve-frame .seg-fusion{stroke:var(--gold);stroke-width:2.4;fill:none;}
+.curve-frame .seg-liquid{stroke:var(--rust);stroke-width:2.4;fill:none;}
+.curve-frame .seg-vapor{stroke:var(--plum);stroke-width:2.4;fill:none;}
+.curve-frame .seg-gas{stroke:var(--ink-mid);stroke-width:2.4;fill:none;}
+.curve-frame .seg-dim{opacity:.18;}
+.curve-frame .marker{fill:var(--ink);stroke:var(--paper-card);stroke-width:1.6;}
+.curve-frame .plateau-band{fill:rgba(184,134,11,.07);}
+.curve-frame .seg-cap{font-family:var(--sans);font-size:8.5px;fill:var(--ink-faded);letter-spacing:.06em;text-transform:uppercase;}
+
+.beaker-stage{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:flex-start;}
+.beaker-stage svg{width:100%;max-width:200px;height:auto;}
+.phase-readout{width:100%;font-family:var(--mono);font-size:13px;color:var(--ink-soft);line-height:1.6;
+  background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:12px 14px;}
+.phase-readout .label{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-faded);display:block;margin-top:6px;}
+.phase-readout .value{font-family:var(--serif);font-style:italic;font-weight:600;font-size:18px;color:var(--ink);}
+.phase-readout .value .unit{font-family:var(--mono);font-style:normal;font-weight:400;font-size:11px;color:var(--ink-faded);margin-left:3px;}
+.phase-readout .phase-tag{font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--plum);}
+/* beaker svg — glassware + phases */
+.beaker-stage .glass-body{fill:rgba(180,200,210,0.10);stroke:var(--ink-soft);stroke-width:1.8;stroke-linejoin:round;}
+.beaker-stage .glass-shine{fill:rgba(255,255,255,0.45);}
+.beaker-stage .glass-rim{fill:none;stroke:var(--ink-soft);stroke-width:1.8;}
+.beaker-stage .liquid-body{transition:y .25s ease,height .25s ease;}
+.beaker-stage .liquid-surface{transition:transform .25s ease;}
+.beaker-stage .ice-face{stroke:rgba(80,120,140,0.55);stroke-width:0.8;stroke-linejoin:round;transition:opacity .35s;}
+.beaker-stage .ice-shine{fill:rgba(255,255,255,0.6);transition:opacity .35s;}
+.beaker-stage .bubble{stroke:rgba(255,255,255,0.7);stroke-width:0.5;}
+.beaker-stage .vapor-w{fill:none;stroke-linecap:round;}
+.beaker-stage .flame-outer{fill:#e8932e;}
+.beaker-stage .flame-inner{fill:#f3d24e;}
+.beaker-stage .flame-core{fill:#8fc7e6;}
+.beaker-stage .burner{fill:var(--ink-soft);}
+.beaker-stage .burner-neck{stroke:var(--ink-soft);stroke-width:3;}
+.beaker-stage .therm-glass{fill:var(--paper-card);stroke:var(--ink-soft);stroke-width:1;}
+.beaker-stage .therm-fluid{fill:var(--rust);transition:y .25s ease,height .25s ease;}
+.beaker-stage .therm-bulb{fill:var(--rust);stroke:var(--ink-soft);stroke-width:1;}
+
+/* Comments */
+.comments-wrap{background:var(--paper-card);border:1px solid var(--rule);border-radius:4px;
+  padding:24px 28px 24px 56px;position:relative;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(20,32,54,.06) 31px,rgba(20,32,54,.06) 32px);
+  background-position:0 60px;box-shadow:0 1px 0 rgba(0,0,0,.03),0 8px 24px -18px rgba(20,32,54,.2);}
+.comments-wrap::before{content:"";position:absolute;top:0;bottom:0;left:40px;width:1px;background:var(--rust);opacity:.4;}
+.comments-wrap .comments-intro{font-family:var(--serif);font-style:italic;color:var(--ink-soft);margin:0 0 14px;font-size:15px;line-height:1.6;}
+.comments-wrap textarea{width:100%;min-height:160px;border:none;background:transparent;
+  font-family:var(--serif);font-size:16px;line-height:32px;color:var(--ink);resize:vertical;padding:0;}
+.comments-wrap textarea:focus{outline:none;}
+
+/* Questions */
+.questions{background:var(--paper-card);border:1px solid var(--rule);border-left:5px solid var(--gold);padding:24px 30px;border-radius:0 4px 4px 0;}
+.questions ol{font-family:var(--serif);font-size:16.5px;line-height:1.65;margin:0;padding-left:24px;counter-reset:q;}
+.questions li{margin-bottom:22px;list-style:none;position:relative;counter-increment:q;}
+.questions li::before{content:counter(q,lower-roman) ".";font-family:var(--serif);font-style:italic;
+  position:absolute;left:-28px;color:var(--gold);font-weight:700;}
+.questions textarea{width:100%;margin-top:10px;padding:11px 13px;border:1px solid var(--rule);background:var(--paper);
+  border-radius:2px;font-family:var(--serif);font-size:15px;line-height:1.55;color:var(--ink);resize:vertical;min-height:70px;}
+.questions textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,134,11,.12);}
+
+/* Footer */
+.footer-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:48px;
+  padding-top:30px;border-top:4px double var(--ink);position:relative;}
+.footer-actions::before{content:"";position:absolute;top:-8px;left:0;right:0;height:1px;background:var(--gold);opacity:.4;}
+.footer-actions .btn{padding:11px 20px;font-size:12px;}
+.colophon{text-align:center;margin-top:36px;font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faded);}
+.colophon span{color:var(--gold);font-weight:600;}
+
+@media print{
+  body{background:white;}
+  .footer-actions,.btn,.sim-controls .acquire{display:none!important;}
+  .panel,.comments-wrap,.questions{break-inside:avoid;box-shadow:none;}
+  .callout:not([open]) .callout-head .chev{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="meta-left">Pontificia Universidad Javeriana<br>Depto. de Física</div>
+    <h1><em>Bitácora de Laboratorio</em>Calorimetría</h1>
+    <div class="meta-right">Fluidos y Termodinámica<br>Práctica · Calorimetría</div>
+  </header>
+
+  <p class="lede"><span class="drop">M</span>edir cuánta energía cabe en un grado de temperatura. Calibramos el calorímetro con agua fría y caliente para obtener su capacidad calorífica $C_{\mathrm{cal}}$; luego, con esa pieza ya conocida, despejamos el calor específico de un metal. Al final, un módulo de simulación deja ver lo que el semestre no alcanza: una sustancia recorriendo sus cambios de estado.</p>
+
+  <!-- OBJETIVOS / PROCEDIMIENTO / MODELO -->
+  <section class="section">
+    <div class="section-head"><span class="section-num">00</span><h2 class="section-title">Antes de empezar</h2><span class="section-aside">Lea y despliegue</span></div>
+
+    <details class="callout gold" open>
+      <summary class="callout-head"><span class="icon">i</span>Objetivos<span class="chev">▾</span></summary>
+      <div class="callout-body"><ol>
+        <li>Entender la calorimetría como una aplicación directa de la conservación de la energía: $\sum_i Q_i = 0$.</li>
+        <li>Determinar la capacidad calorífica del calorímetro $C_{\mathrm{cal}}$ por calibración.</li>
+        <li>Medir el calor específico $c_b$ de un sólido usando el calorímetro ya calibrado y compararlo con su valor de tabla.</li>
+        <li>Propagar incertidumbres y discutir la fuente de error sistemático dominante.</li>
+        <li>Visualizar los cambios de estado de una sustancia en una curva de calentamiento $T$ vs $Q$ (módulo de simulación).</li>
+      </ol></div>
+    </details>
+
+    <details class="callout teal">
+      <summary class="callout-head"><span class="icon">ii</span>Procedimiento<span class="chev">▾</span></summary>
+      <div class="callout-body">
+        <p><strong>Parte 1 — Calibración.</strong></p>
+        <ol>
+          <li>Pese el calorímetro vacío. Añada una masa $m_f$ de agua fría; espere a que agua y calorímetro lleguen a una temperatura estable $T_f$.</li>
+          <li>Caliente otra porción de agua <strong>sin pasar de 65&nbsp;°C</strong>; mida su masa $m_c$.</li>
+          <li>Justo antes de verter, mida $T_c$. Vierta, tape, agite y registre la temperatura de equilibrio $T_e$.</li>
+          <li>Calcule $C_{\mathrm{cal}}$. Repita 3 veces y promedie.</li>
+        </ol>
+        <p><strong>Parte 2 — Calor específico.</strong></p>
+        <ol>
+          <li>Pese el bloque ($m_b$) e introdúzcalo con el agua fría; espere el equilibrio a $T_f$.</li>
+          <li>Caliente agua (&le;&nbsp;65&nbsp;°C), mida $m_c$ y, antes de verter, $T_c$.</li>
+          <li>Vierta, tape, agite y registre $T_e'$. Despeje $c_b$ usando el $C_{\mathrm{cal}}$ de la Parte 1.</li>
+        </ol>
+        <span class="note warn">El dato más crítico es $T_c$ medido en el instante previo a verter: el agua se enfría al trasvasarla. No use la temperatura de la plancha.</span>
+      </div>
+    </details>
+
+    <details class="callout rust">
+      <summary class="callout-head"><span class="icon">iii</span>Modelo físico<span class="chev">▾</span></summary>
+      <div class="callout-body">
+        <p>Si el recipiente está bien aislado, el calor cedido por los cuerpos calientes iguala al absorbido por los fríos. Con el calor sensible $Q = m\,c\,\Delta T$ y la capacidad del calorímetro $Q_{\mathrm{cal}} = C_{\mathrm{cal}}\,\Delta T$:</p>
+        <div class="equation-block">$$ m_c c_w (T_e - T_c) + m_f c_w (T_e - T_f) + C_{\mathrm{cal}}(T_e - T_f) = 0 $$</div>
+        <p>De aquí, en la Parte 1, se despeja la incógnita $C_{\mathrm{cal}}$:</p>
+        <div class="equation-block">$$ C_{\mathrm{cal}} = \dfrac{m_c c_w (T_c - T_e)}{T_e - T_f} - m_f c_w $$</div>
+        <p>En la Parte 2 se agrega el bloque ($m_b c_b$) y la única incógnita pasa a ser $c_b$:</p>
+        <div class="equation-block">$$ c_b = \dfrac{m_c c_w (T_c - T_e') - (m_f c_w + C_{\mathrm{cal}})(T_e' - T_f)}{m_b (T_e' - T_f)} $$</div>
+        <span class="note">Como $T_e' - T_f$ aparece en el denominador, cuando esa diferencia es pequeña el error relativo de $c_b$ se dispara. Por eso conviene maximizar el contraste de temperaturas.</span>
+      </div>
+    </details>
+  </section>
+
+  <!-- SETUP -->
+  <section class="section">
+    <div class="section-head"><span class="section-num">01</span><h2 class="section-title">Constantes</h2><span class="section-aside">Comunes a todo</span></div>
+    <div class="setup-grid">
+      <div class="field">
+        <label>Calor específico del agua $c_w$ <span class="hint">J/(kg·K)</span></label>
+        <input type="number" id="cw" value="4186" step="1">
+      </div>
+      <div class="field">
+        <label>Incertidumbre de masa $\delta m$ <span class="hint">kg · misma balanza</span></label>
+        <input type="number" id="dm" value="0.001" step="0.0001">
+      </div>
+      <div class="field">
+        <label>Incertidumbre de temperatura $\delta T$ <span class="hint">°C</span></label>
+        <input type="number" id="dT" value="0.5" step="0.1">
+      </div>
+    </div>
+  </section>
+
+  <!-- MEASUREMENT PANELS -->
+  <section class="section">
+    <div class="section-head"><span class="section-num">02</span><h2 class="section-title">Medición</h2><span class="section-aside">Cálculo en vivo</span></div>
+    <div class="panels">
+
+      <!-- PART 1: Calibration -->
+      <div class="panel calib">
+        <div class="panel-head">
+          <h3><span class="label">Parte 1</span>Calibración</h3>
+          <div class="ref">Incógnita: <strong>$C_{\mathrm{cal}}$ (J/K)</strong></div>
+        </div>
+        <div class="calc-grid">
+          <div class="field"><label>$m_f$ agua fría <span class="hint">kg</span></label><input type="number" class="cal-in" id="c_mf" step="0.001" value="0.150"></div>
+          <div class="field"><label>$T_f$ inicial <span class="hint">°C</span></label><input type="number" class="cal-in" id="c_Tf" step="0.1" value="18"></div>
+          <div class="field"><label>$m_c$ agua caliente <span class="hint">kg</span></label><input type="number" class="cal-in" id="c_mc" step="0.001" value="0.150"></div>
+          <div class="field"><label>$T_c$ caliente (al verter) <span class="hint">°C</span></label><input type="number" class="cal-in" id="c_Tc" step="0.1" value="60"></div>
+          <div class="field"><label>$T_e$ equilibrio <span class="hint">°C</span></label><input type="number" class="cal-in" id="c_Te" step="0.1" value="37"></div>
+        </div>
+        <div class="results" id="cal-results"></div>
+        <div class="math-strip">
+          <div class="math-row"><span class="math-label">Modelo</span><span>$C_{\mathrm{cal}} = \dfrac{m_c c_w (T_c - T_e)}{T_e - T_f} - m_f c_w$</span></div>
+          <div class="math-row"><span class="math-label">Incertidumbre</span><span>$\delta C_{\mathrm{cal}} = \sqrt{\sum_i \left(\partial_{x_i} C_{\mathrm{cal}}\,\delta x_i\right)^2}$</span></div>
+        </div>
+        <div class="notice" id="cal-notice" style="display:none"></div>
+      </div>
+
+      <!-- PART 2: Specific heat -->
+      <div class="panel specheat">
+        <div class="panel-head">
+          <h3><span class="label">Parte 2</span>Calor específico</h3>
+          <div class="ref" id="sp-ref"></div>
+        </div>
+        <div class="calc-grid">
+          <div class="field"><label>Material</label>
+            <select id="s_mat" class="cal-in"></select>
+          </div>
+          <div class="field"><label>$m_b$ bloque <span class="hint">kg</span></label><input type="number" class="cal-in" id="s_mb" step="0.001" value="0.050"></div>
+          <div class="field"><label>$m_f$ agua fría <span class="hint">kg</span></label><input type="number" class="cal-in" id="s_mf" step="0.001" value="0.150"></div>
+          <div class="field"><label>$T_f$ inicial <span class="hint">°C</span></label><input type="number" class="cal-in" id="s_Tf" step="0.1" value="18"></div>
+          <div class="field"><label>$m_c$ agua caliente <span class="hint">kg</span></label><input type="number" class="cal-in" id="s_mc" step="0.001" value="0.150"></div>
+          <div class="field"><label>$T_c$ caliente (al verter) <span class="hint">°C</span></label><input type="number" class="cal-in" id="s_Tc" step="0.1" value="60"></div>
+          <div class="field"><label>$T_e'$ equilibrio <span class="hint">°C</span></label><input type="number" class="cal-in" id="s_Te" step="0.01" value="36.74"></div>
+        </div>
+        <div class="results" id="sp-results"></div>
+        <div class="math-strip">
+          <div class="math-row"><span class="math-label">Modelo</span><span>$c_b = \dfrac{m_c c_w (T_c - T_e') - (m_f c_w + C_{\mathrm{cal}})(T_e' - T_f)}{m_b (T_e' - T_f)}$</span></div>
+          <div class="math-row"><span class="math-label">Usa</span><span>$C_{\mathrm{cal}}$ promedio de la Parte 1</span></div>
+        </div>
+        <div class="notice" id="sp-notice" style="display:none"></div>
+      </div>
+
+      <!-- SIMULATION: state changes -->
+      <div class="panel sim is-sim">
+        <span class="sim-banner">Simulación · Cambios de estado · No reemplaza datos de laboratorio</span>
+        <div class="panel-head">
+          <h3><span class="label">Módulo virtual</span>Curva de calentamiento</h3>
+          <div class="ref">$T$ vs $Q$ · mesetas de fusión y ebullición</div>
+        </div>
+        <div class="sim-controls">
+          <div class="field"><label>Sustancia</label><select id="sim_sub"></select></div>
+          <div class="field"><label>Masa <span class="hint">kg</span></label><input type="number" id="sim_m" value="0.100" step="0.01" min="0.001"></div>
+          <div class="field"><label>$T$ inicial <span class="hint">°C</span></label><input type="number" id="sim_T0" value="-20" step="1"></div>
+          <div class="field"><label>$T$ final <span class="hint">°C</span></label><input type="number" id="sim_T1" value="140" step="1"></div>
+          <button class="acquire" id="sim_run">▶ Animar</button>
+        </div>
+        <div class="sim-stage">
+          <div class="curve-frame"><svg id="sim_svg" viewBox="0 0 460 345" preserveAspectRatio="xMidYMid meet"></svg></div>
+          <div class="beaker-stage">
+            <svg id="beaker_svg" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid meet"></svg>
+            <div class="phase-readout" id="sim_readout"></div>
+          </div>
+        </div>
+        <div class="math-strip">
+          <div class="math-row"><span class="math-label">Rampas</span><span>$Q = m c\,\Delta T$ &nbsp;(la pendiente $dT/dQ = 1/mc$)</span></div>
+          <div class="math-row"><span class="math-label">Mesetas</span><span>$Q = m L$ &nbsp;($T$ constante mientras cambia la fase)</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMMENTS -->
+  <section class="section">
+    <div class="section-head"><span class="section-num">03</span><h2 class="section-title">Observaciones</h2><span class="section-aside">Cuaderno</span></div>
+    <div class="comments-wrap">
+      <p class="comments-intro">Anote condiciones, anomalías y decisiones: ¿el agua se enfrió al trasvasar?, ¿el bloque venía húmedo?, ¿cuántos segundos pasaron destapado?</p>
+      <textarea id="comments" placeholder="Escriba aquí…"></textarea>
+    </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section class="section">
+    <div class="section-head"><span class="section-num">04</span><h2 class="section-title">Preguntas</h2><span class="section-aside">Para el informe</span></div>
+    <div class="questions">
+      <ol>
+        <li>En la Parte 1, ¿qué pasaría con $C_{\mathrm{cal}}$ si despreciara por completo el calorímetro? ¿Grande o pequeño en su montaje? Justifique con sus datos.<textarea data-q="1"></textarea></li>
+        <li>El valor de tabla del $c$ de un metal está a temperatura ambiente y sus equilibrios ocurren cerca de ambiente. ¿Introduce error apreciable? ¿Cuándo sí importaría la dependencia de $c$ con $T$?<textarea data-q="2"></textarea></li>
+        <li>Si olvidó tapar el calorímetro, ¿en qué dirección (mayor/menor) se sesga su $c_b$ medido? Argumente desde el balance de energía.<textarea data-q="3"></textarea></li>
+        <li>En el módulo de cambios de estado: ¿por qué la meseta de ebullición del agua es mucho más larga que la de fusión? ¿Qué cantidad física lo explica?<textarea data-q="4"></textarea></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="footer-actions">
+    <button class="btn primary" id="btn-export">⬇ Exportar JSON</button>
+    <button class="btn" id="btn-print">⎙ Imprimir / PDF</button>
+    <button class="btn ghost" id="btn-clear">↺ Limpiar</button>
+  </div>
+  <div class="colophon">Bitácora interactiva · <span>Fluidos y Termodinámica</span> · PUJ</div>
+
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+
+function renderMath(root){
+  if(typeof renderMathInElement==='undefined') return;
+  try{ renderMathInElement(root||document.body,{
+    delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+    throwOnError:false});
+  }catch(e){console.warn('KaTeX',e);}
+}
+const fmt=(x,d=2)=>{ if(!isFinite(x)) return '—'; const a=Math.abs(x);
+  if(a!==0&&(a<1e-2||a>=1e5)) return x.toExponential(2);
+  return x.toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d}); };
+const errClass=p=>p<=5?'good':p<=15?'warn':'bad';
+
+/* ---- reference specific heats (J/kg·K, ~25°C) ---- */
+const MATERIALS=[
+  {name:'Cobre',c:385},{name:'Zinc',c:388},{name:'Plomo',c:128},
+  {name:'Aluminio',c:897},{name:'Hierro',c:449},{name:'Latón',c:380},
+  {name:'Plata',c:235},{name:'Estaño',c:227},{name:'Otro (sin tabla)',c:null},
+];
+
+/* ---- substances for the state-change module ----
+   c_* in J/kgK, L in J/kg, temps in °C. */
+const SUBSTANCES={
+  'Agua':      {c_s:2090,c_l:4186,c_v:2010, Tf:0,   Tb:100, Lf:334000, Lv:2256000, color:'#6ea0a8'},
+  'Etanol':    {c_s:1200,c_l:2440,c_v:1430, Tf:-114,Tb:78,  Lf:108000, Lv:855000,  color:'#c0816f'},
+  'Mercurio':  {c_s:140, c_l:140, c_v:104,  Tf:-39, Tb:357, Lf:11400,  Lv:294000,  color:'#a07ea2'},
+  'Plomo':     {c_s:128, c_l:142, c_v:138,  Tf:327, Tb:1749,Lf:23000,  Lv:858000,  color:'#5a6479'},
+  'Nitrógeno': {c_s:1040,c_l:2040,c_v:1040, Tf:-210,Tb:-196,Lf:25700,  Lv:199000,  color:'#1a5b6b'},
+};
+
+/* ======================= PART 1: calibration ======================= */
+function computeCalibration(){
+  const cw=+$('#cw').value, dm=+$('#dm').value, dT=+$('#dT').value;
+  const mf=+$('#c_mf').value, Tf=+$('#c_Tf').value, mc=+$('#c_mc').value, Tc=+$('#c_Tc').value, Te=+$('#c_Te').value;
+  const D=Te-Tf, N=Tc-Te;
+  const valid = isFinite(mf)&&isFinite(mc)&&isFinite(Tf)&&isFinite(Tc)&&isFinite(Te)&&Math.abs(D)>1e-9;
+  let Ccal=NaN, dCcal=NaN;
+  if(valid){
+    Ccal = mc*cw*N/D - mf*cw;
+    // partials: dC/dmc=cw*N/D ; dC/dmf=-cw ; dC/dTc=mc*cw/D ;
+    // dC/dTe = -mc*cw*(Tc-Tf)/D^2 ; dC/dTf = mc*cw*N/D^2
+    const dC_dmc=cw*N/D, dC_dmf=-cw, dC_dTc=mc*cw/D,
+          dC_dTe=-mc*cw*(Tc-Tf)/(D*D), dC_dTf=mc*cw*N/(D*D);
+    dCcal=Math.sqrt((dC_dmc*dm)**2+(dC_dmf*dm)**2+(dC_dTc*dT)**2+(dC_dTe*dT)**2+(dC_dTf*dT)**2);
+  }
+  // render
+  const box=$('#cal-results');
+  if(!valid){ box.innerHTML='<span class="pending">Complete los datos (y asegúrese de que $T_e \\ne T_f$).</span>'; renderMath(box); }
+  else{
+    const relPct = Math.abs(dCcal/Ccal*100);
+    box.innerHTML=`
+      <div class="result-cell"><span class="key">$C_{\\mathrm{cal}}$</span><span class="val">${fmt(Ccal,1)}<span class="unit">J/K</span></span></div>
+      <div class="result-cell"><span class="key">$\\delta C_{\\mathrm{cal}}$</span><span class="val">${fmt(dCcal,1)}<span class="unit">J/K</span></span></div>
+      <div class="result-cell error-cell"><span class="key">error relativo</span><span class="val ${errClass(relPct)}">${fmt(relPct,1)}<span class="unit">%</span></span></div>
+      <div class="result-cell"><span class="key">$T_e - T_f$</span><span class="val">${fmt(D,1)}<span class="unit">°C</span></span></div>`;
+    renderMath(box);
+  }
+  // notices / sanity checks
+  const nt=$('#cal-notice'); let msg='',bad=false;
+  if(valid){
+    if(Ccal<0){ msg='⚠ $C_{\\mathrm{cal}}$ salió negativo: revise el orden de las temperaturas ($T_c>T_e>T_f$) y las masas.'; bad=true; }
+    else if(Math.abs(D)<2){ msg='⚠ $T_e-T_f$ es muy pequeño: el error relativo se dispara. Use agua más caliente (≤65 °C) o más fría.'; bad=true; }
+    else if(Tc>65){ msg='⚠ $T_c$ supera 65 °C: riesgo de evaporación/ebullición que sesga la masa. (Cálculo realizado de todos modos.)'; }
+  }
+  nt.style.display=msg?'block':'none'; nt.className='notice'+(bad?' bad':''); nt.innerHTML=msg; if(msg) renderMath(nt);
+  return {Ccal,dCcal,valid};
+}
+
+/* ======================= PART 2: specific heat ======================= */
+function computeSpecificHeat(cal){
+  const cw=+$('#cw').value, dm=+$('#dm').value, dT=+$('#dT').value;
+  const mb=+$('#s_mb').value, mf=+$('#s_mf').value, Tf=+$('#s_Tf').value,
+        mc=+$('#s_mc').value, Tc=+$('#s_Tc').value, Tep=+$('#s_Te').value;
+  const matName=$('#s_mat').value;
+  const mat=MATERIALS.find(m=>m.name===matName)||{c:null};
+  const Ccal=cal.Ccal, dCcal=cal.dCcal;
+  const D=Tep-Tf;
+  const valid = cal.valid&&isFinite(mb)&&mb>0&&isFinite(mf)&&isFinite(Tf)&&isFinite(mc)&&isFinite(Tc)&&isFinite(Tep)&&Math.abs(D)>1e-9;
+  let cb=NaN,dcb=NaN,pct=NaN;
+  if(valid){
+    const A=mf*cw+Ccal;
+    cb=(mc*cw*(Tc-Tep)-A*D)/(mb*D);
+    // partials (treat δm_c=δm_f=δm_b=dm):
+    const d_mb=-cb/mb;
+    const d_mc=cw*(Tc-Tep)/(mb*D);
+    const d_mf=-cw/mb;
+    const d_Ccal=-1/mb;
+    const d_Tc=mc*cw/(mb*D);
+    const d_Tf=A/(mb*D)+cb/D;
+    const d_Tep=(-mc*cw-A)/(mb*D)-cb/D;
+    dcb=Math.sqrt((d_mb*dm)**2+(d_mc*dm)**2+(d_mf*dm)**2+(d_Ccal*dCcal)**2
+                 +(d_Tc*dT)**2+(d_Tf*dT)**2+(d_Tep*dT)**2);
+    if(mat.c!=null) pct=Math.abs(cb-mat.c)/mat.c*100;
+  }
+  // ref display
+  $('#sp-ref').innerHTML = mat.c!=null ? `Tabla: <strong>${mat.c} J/kg·K</strong>` : 'Sin valor de tabla';
+  renderMath($('#sp-ref'));
+  const box=$('#sp-results');
+  if(!cal.valid){ box.innerHTML='<span class="pending">Primero complete la calibración (Parte 1).</span>'; }
+  else if(!valid){ box.innerHTML='<span class="pending">Complete los datos (y $T_e\' \\ne T_f$, $m_b>0$).</span>'; }
+  else{
+    let errCell = mat.c!=null
+      ? `<div class="result-cell error-cell"><span class="key">% error</span><span class="val ${errClass(pct)}">${fmt(pct,1)}<span class="unit">%</span></span></div>`
+      : `<div class="result-cell"><span class="key">% error</span><span class="val pending">sin tabla</span></div>`;
+    box.innerHTML=`
+      <div class="result-cell"><span class="key">$c_b$</span><span class="val">${fmt(cb,0)}<span class="unit">J/kg·K</span></span></div>
+      <div class="result-cell"><span class="key">$\\delta c_b$</span><span class="val">${fmt(dcb,0)}<span class="unit">J/kg·K</span></span></div>
+      ${errCell}
+      <div class="result-cell"><span class="key">$T_e' - T_f$</span><span class="val">${fmt(D,1)}<span class="unit">°C</span></span></div>`;
+  }
+  renderMath(box);
+  const nt=$('#sp-notice'); let msg='',bad=false;
+  if(valid){
+    if(cb<0){ msg='⚠ $c_b<0$: revise temperaturas y masas; el bloque debe partir frío ($T_f$) y el agua caliente ceder calor.'; bad=true; }
+    else if(Math.abs(D)<2){ msg='⚠ $T_e\'-T_f$ muy pequeño: $\\delta c_b$ se vuelve enorme (está en el denominador). Aumente el contraste de temperaturas o la masa de agua caliente.'; bad=true; }
+    else if(Tc>65){ msg='⚠ $T_c$ supera 65 °C: cuide la evaporación.'; }
+  }
+  nt.style.display=msg?'block':'none'; nt.className='notice'+(bad?' bad':''); nt.innerHTML=msg; if(msg) renderMath(nt);
+}
+
+function refreshAll(){ const cal=computeCalibration(); computeSpecificHeat(cal); }
+
+/* ======================= STATE-CHANGE SIMULATION ======================= */
+let simTimer=null;
+function buildSegments(sub,m,T0,T1){
+  // Returns ordered list of segments with cumulative Q. Handles arbitrary T0<T1
+  // crossing none/one/both transitions.
+  const segs=[];
+  let Q=0, T=T0;
+  const pushRamp=(c,Ta,Tb,phase)=>{ if(Tb<=Ta) return; const dQ=m*c*(Tb-Ta);
+    segs.push({type:'ramp',phase,Ta,Tb,Q0:Q,Q1:Q+dQ}); Q+=dQ; };
+  const pushPlateau=(L,Tp,phase)=>{ const dQ=m*L; segs.push({type:'plateau',phase,Tp,Q0:Q,Q1:Q+dQ}); Q+=dQ; };
+  // clamp segments to [T0,T1]
+  const Tf=sub.Tf, Tb=sub.Tb;
+  let cur=T0;
+  // solid ramp up to min(Tf,T1)
+  if(cur<Tf){ const top=Math.min(Tf,T1); pushRamp(sub.c_s,cur,top,'sólido'); cur=top; }
+  if(cur>=Tf && T1>Tf && Math.abs(cur-Tf)<1e-9){ // at fusion point and continuing
+    pushPlateau(sub.Lf,Tf,'fusión'); }
+  // liquid ramp
+  if(cur<Tb && T1>cur){ const bot=Math.max(cur,Tf); const top=Math.min(Tb,T1);
+    if(top>bot){ pushRamp(sub.c_l,bot,top,'líquido'); cur=top; } }
+  if(cur>=Tb && T1>Tb && Math.abs(cur-Tb)<1e-9){ pushPlateau(sub.Lv,Tb,'ebullición'); }
+  // gas ramp
+  if(T1>Tb && cur>=Tb){ pushRamp(sub.c_v,Tb,T1,'gas'); cur=T1; }
+  return {segs,Qtot:Q};
+}
+
+function drawCurve(sub,model,progressQ){
+  const svg=$('#sim_svg'); const W=460,H=345, pad={l:52,r:14,t:16,b:40};
+  const Qtot=model.Qtot||1;
+  // y range
+  const T0=+$('#sim_T0').value, T1=+$('#sim_T1').value;
+  const yMin=Math.min(T0,T1), yMax=Math.max(T0,T1);
+  const sx=q=>pad.l+(q/Qtot)*(W-pad.l-pad.r);
+  const sy=t=>H-pad.b-((t-yMin)/((yMax-yMin)||1))*(H-pad.t-pad.b);
+  const phaseCls={'sólido':'seg-solid','fusión':'seg-fusion','líquido':'seg-liquid','ebullición':'seg-vapor','gas':'seg-gas'};
+  let el='';
+  // gridlines + y ticks
+  const nTicks=6;
+  for(let i=0;i<=nTicks;i++){ const t=yMin+(yMax-yMin)*i/nTicks; const y=sy(t);
+    el+=`<line class="grid-line" x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}"/>`;
+    el+=`<text class="tick-label" x="${pad.l-6}" y="${y+3}" text-anchor="end">${Math.round(t)}</text>`; }
+  // plateau bands
+  model.segs.forEach(s=>{ if(s.type==='plateau'){ const x0=sx(s.Q0),x1=sx(s.Q1);
+    el+=`<rect class="plateau-band" x="${x0}" y="${pad.t}" width="${Math.max(0,x1-x0)}" height="${H-pad.t-pad.b}"/>`; } });
+  // axes
+  el+=`<line class="axis-line" x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H-pad.b}"/>`;
+  el+=`<line class="axis-line" x1="${pad.l}" y1="${H-pad.b}" x2="${W-pad.r}" y2="${H-pad.b}"/>`;
+  el+=`<text class="axis-title" x="${pad.l-38}" y="${pad.t+4}" >T (°C)</text>`;
+  el+=`<text class="axis-title" x="${W-pad.r}" y="${H-8}" text-anchor="end">Q (kJ) →</text>`;
+  // x ticks (kJ)
+  for(let i=0;i<=5;i++){ const q=Qtot*i/5; const x=sx(q);
+    el+=`<text class="tick-label" x="${x}" y="${H-pad.b+14}" text-anchor="middle">${fmt(q/1000,0)}</text>`; }
+  // full path, dim if beyond progress
+  const drawSeg=(s,dim)=>{ const cls=phaseCls[s.phase]+(dim?' seg-dim':'');
+    if(s.type==='ramp'){ return `<line class="${cls}" x1="${sx(s.Q0)}" y1="${sy(s.Ta)}" x2="${sx(s.Q1)}" y2="${sy(s.Tb)}"/>`; }
+    else { const y=sy(s.Tp); return `<line class="${cls}" x1="${sx(s.Q0)}" y1="${y}" x2="${sx(s.Q1)}" y2="${y}"/>`; } };
+  model.segs.forEach(s=>{ const dim = progressQ!=null && s.Q0>progressQ; el+=drawSeg(s,dim); });
+  // segment captions
+  model.segs.forEach(s=>{ const xm=sx((s.Q0+s.Q1)/2); let ty;
+    if(s.type==='plateau'){ ty=sy(s.Tp)-6; } else { ty=sy((s.Ta+s.Tb)/2)-6; }
+    el+=`<text class="seg-cap" x="${xm}" y="${ty}" text-anchor="middle">${s.phase}</text>`; });
+  // moving marker
+  if(progressQ!=null){
+    // find current T at progressQ
+    let curT=T0,seg=model.segs[0];
+    for(const s of model.segs){ if(progressQ>=s.Q0&&progressQ<=s.Q1){ seg=s;
+      curT = s.type==='ramp' ? s.Ta+(s.Tb-s.Ta)*((progressQ-s.Q0)/((s.Q1-s.Q0)||1)) : s.Tp; break; }
+      if(progressQ>s.Q1) curT = s.type==='ramp'?s.Tb:s.Tp; }
+    el+=`<circle class="marker" cx="${sx(progressQ)}" cy="${sy(curT)}" r="5"/>`;
+  }
+  svg.innerHTML=el;
+}
+
+function drawBeaker(sub,phase,frac,t){
+  // frac = progress within current phase (0..1); t = time in ms for continuous motion
+  const svg=$('#beaker_svg');
+  t = t||0;
+  const isSolid = phase==='sólido';
+  const isFusion = phase==='fusión';
+  const isLiquid = phase==='líquido';
+  const isBoil = phase==='ebullición';
+  const isGas = phase==='gas';
+  const liqColor = sub.color;
+
+  // --- geometry (viewBox 0 0 200 220) ---
+  const gx=58, gw=84, gTop=60, gBot=182;        // glass inner box
+  // liquid level (fraction of glass height filled), 0..0.80
+  let level;
+  if(isSolid)        level = 0.0;
+  else if(isFusion)  level = 0.18 + 0.42*frac;   // melt: ice -> water rising
+  else if(isLiquid)  level = 0.62;
+  else if(isBoil)    level = 0.62 - 0.30*frac;    // boil away
+  else /*gas*/       level = 0.04;
+  level=Math.max(0,Math.min(0.80,level));
+  const liqH=level*(gBot-gTop);
+  const liqTopY=gBot-liqH;
+
+  // --- glass body (beaker w/ rounded base + pouring rim) ---
+  const glass=`
+    <path class="glass-body" d="M${gx-2} ${gTop-4}
+      L${gx} ${gTop} L${gx} ${gBot} Q${gx} ${gBot+8} ${gx+8} ${gBot+8}
+      L${gx+gw-8} ${gBot+8} Q${gx+gw} ${gBot+8} ${gx+gw} ${gBot}
+      L${gx+gw} ${gTop} L${gx+gw+2} ${gTop-4}"/>
+    <path class="glass-rim" d="M${gx-3} ${gTop-4} q4 -5 9 -2 M${gx+gw+3} ${gTop-4} q-4 -5 -9 -2"/>
+    <rect class="glass-shine" x="${gx+6}" y="${gTop+8}" width="5" height="${gBot-gTop-20}" rx="2.5" opacity="0.5"/>`;
+
+  // --- liquid with wavy surface ---
+  let liquid='';
+  if(level>0.001){
+    const amp=isBoil?3.2:1.4, k=0.5;
+    const phase0=t/420;
+    let surf=`M${gx} ${liqTopY}`;
+    for(let xx=0; xx<=gw; xx+=6){
+      const yy=liqTopY + amp*Math.sin(k*xx*0.25 + phase0);
+      surf+=` L${gx+xx} ${yy.toFixed(1)}`;
+    }
+    surf+=` L${gx+gw} ${gBot} L${gx} ${gBot} Z`;
+    liquid=`
+      <path class="liquid-body" d="${surf}" fill="${liqColor}" opacity="0.62"/>
+      <path d="${surf}" fill="${liqColor}" opacity="0.18" transform="translate(0,2)"/>`;
+  }
+
+  // --- faceted translucent ice (solid + during fusion shrinking) ---
+  let ice='';
+  if(isSolid||isFusion){
+    const op = isFusion ? Math.max(0,1-frac) : 1;        // melts away
+    const cy = isFusion ? (gBot-14 - frac*6) : gBot-16;  // sinks slightly into meltwater
+    const cx=gx+gw/2;
+    ice=`<g style="opacity:${op.toFixed(2)}">
+      <polygon class="ice-face" points="${cx-22},${cy} ${cx-14},${cy-22} ${cx+6},${cy-26} ${cx+22},${cy-10} ${cx+18},${cy+8} ${cx-10},${cy+10}" fill="#cfe6ef"/>
+      <polygon class="ice-face" points="${cx-14},${cy-22} ${cx+6},${cy-26} ${cx-2},${cy-6} ${cx-12},${cy-2}" fill="#e4f2f7"/>
+      <polygon class="ice-shine" points="${cx-10},${cy-18} ${cx+2},${cy-21} ${cx-3},${cy-9}" opacity="0.7"/>
+      <polygon class="ice-face" points="${cx+6},${cy-26} ${cx+22},${cy-10} ${cx+10},${cy-6} ${cx-2},${cy-6}" fill="#bcd9e4"/>
+    </g>`;
+  }
+
+  // --- rising bubbles (boil) born at floor, grow + accelerate upward ---
+  let bubbles='';
+  if(isBoil){
+    const N=9;
+    for(let i=0;i<N;i++){
+      const seed=i*97.13;
+      const cyclePos=((t/1100)+ i/N) % 1;            // 0..1 ascent
+      const startY=gBot-4, endY=liqTopY+2;
+      const by=startY + (endY-startY)*cyclePos;
+      const bx=gx+10 + ((seed*53)%(gw-20)) + Math.sin(cyclePos*8+seed)*2;
+      const r=1.2 + cyclePos*3.0 + (i%3)*0.4;        // grow as they rise
+      const op=Math.min(0.85, 0.25+cyclePos*0.7);
+      bubbles+=`<circle class="bubble" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${r.toFixed(1)}" fill="${liqColor}" fill-opacity="0.25" style="opacity:${op.toFixed(2)}"/>`;
+    }
+  }
+
+  // --- vapor plumes escaping the top (boil and gas) ---
+  let vapor='';
+  if(isBoil||isGas){
+    const nP=isGas?4:3;
+    for(let i=0;i<nP;i++){
+      const px=gx+18+i*((gw-30)/(nP-1||1));
+      const rise=((t/900)+i*0.3)%1;                  // wisp travels up + fades
+      const baseY=(isGas?gTop+30:liqTopY) - rise*46;
+      const sway=Math.sin(t/500 + i)*5;
+      const op=(isGas?0.55:0.45)*(1-rise);
+      vapor+=`<path class="vapor-w" stroke="#c9b6cb" stroke-width="${(2.2-rise*1).toFixed(1)}"
+        d="M${px} ${baseY} q${(6+sway).toFixed(1)} -12 0 -22 q${(-6-sway).toFixed(1)} -12 0 -22"
+        style="opacity:${Math.max(0,op).toFixed(2)}"/>`;
+    }
+  }
+
+  // --- thermometer on the right, fluid rises with phase progress ---
+  const tFill = isSolid?0.18:isFusion?0.30:isLiquid?0.45+0.25*frac:isBoil?0.78:0.92;
+  const thX=gx+gw+14, thTop=gTop+6, thBot=gBot-6, thH=thBot-thTop;
+  const fluidY=thBot-tFill*thH;
+  const therm=`
+    <rect class="therm-glass" x="${thX-3}" y="${thTop}" width="6" height="${thH}" rx="3"/>
+    <rect class="therm-fluid" x="${thX-1.6}" y="${fluidY.toFixed(1)}" width="3.2" height="${(thBot-fluidY).toFixed(1)}" rx="1.6"/>
+    <circle class="therm-bulb" cx="${thX}" cy="${thBot+4}" r="5.5"/>`;
+
+  // --- burner + flame (on while heating; off only when fully gas) ---
+  const flameOn = !isGas;
+  const flick = 1 + 0.12*Math.sin(t/90);
+  const fx=gx+gw/2, fBase=gBot+8;          // glass bottom ~190
+  // flame group origin sits just under the glass; everything kept under y=220
+  const flame = `
+    <g class="flame" style="opacity:${flameOn?1:0}" transform="translate(${fx} ${fBase+20}) scale(${flick.toFixed(3)})">
+      <path class="flame-outer" d="M0 0 C-10 -8 -9 -22 0 -30 C9 -22 10 -8 0 0 Z"/>
+      <path class="flame-inner" d="M0 -3 C-6 -9 -5 -18 0 -24 C5 -18 6 -9 0 -3 Z"/>
+      <path class="flame-core"  d="M0 -4 C-2.5 -8 -2.5 -14 0 -18 C2.5 -14 2.5 -8 0 -4 Z"/>
+    </g>
+    <rect class="burner" x="${fx-8}" y="${fBase+20}" width="16" height="6" rx="2"/>
+    <line class="burner-neck" x1="${fx}" y1="${fBase+26}" x2="${fx}" y2="${fBase+32}"/>
+    <rect class="burner" x="${fx-14}" y="${fBase+32}" width="28" height="5" rx="2.5"/>`;
+
+  svg.innerHTML = `${flame}${glass}${liquid}${ice}${bubbles}${vapor}${therm}`;
+}
+
+function phaseTagText(phase){
+  return {'sólido':'Fase sólida','fusión':'Fusión (latente)','líquido':'Fase líquida',
+          'ebullición':'Ebullición (latente)','gas':'Fase gas'}[phase]||phase;
+}
+
+function runStateSim(){
+  if(simTimer){ clearInterval(simTimer); simTimer=null; }
+  const subName=$('#sim_sub').value, sub=SUBSTANCES[subName];
+  const m=+$('#sim_m').value, T0=+$('#sim_T0').value, T1=+$('#sim_T1').value;
+  if(!(m>0)||!(T1>T0)){ $('#sim_readout').innerHTML='<span class="phase-tag">Revise: masa &gt;0 y T final &gt; T inicial.</span>'; return; }
+  const model=buildSegments(sub,m,T0,T1);
+  if(!model.segs.length){ $('#sim_readout').innerHTML='<span class="phase-tag">Rango sin tramos válidos.</span>'; return; }
+  const Qtot=model.Qtot;
+  const btn=$('#sim_run'); btn.disabled=true; btn.textContent='Animando…';
+  const steps=320, dt=Qtot/steps; let q=0;     // more steps = slower, smoother
+  const tStart=performance.now();
+  drawCurve(sub,model,0);
+  simTimer=setInterval(()=>{
+    q+=dt; if(q>=Qtot){ q=Qtot; }
+    const tNow=performance.now()-tStart;
+    // current segment
+    let seg=model.segs[model.segs.length-1], frac=1, curT=T1;
+    for(const s of model.segs){ if(q>=s.Q0&&q<=s.Q1){ seg=s; frac=(q-s.Q0)/((s.Q1-s.Q0)||1);
+      curT = s.type==='ramp'? s.Ta+(s.Tb-s.Ta)*frac : s.Tp; break; } }
+    drawCurve(sub,model,q);
+    drawBeaker(sub,seg.phase,frac,tNow);
+    $('#sim_readout').innerHTML=`
+      <span class="phase-tag">${phaseTagText(seg.phase)}</span>
+      <span class="label">Temperatura</span><span class="value">${fmt(curT,1)}<span class="unit">°C</span></span>
+      <span class="label">Calor entregado</span><span class="value">${fmt(q/1000,1)}<span class="unit">kJ</span></span>
+      <span class="label">% del total</span><span class="value">${fmt(q/Qtot*100,0)}<span class="unit">%</span></span>`;
+    if(q>=Qtot){ clearInterval(simTimer); simTimer=null; btn.disabled=false; btn.textContent='▶ Animar';
+      const boil=model.segs.find(s=>s.phase==='ebullición');
+      if(boil){ const fr=(boil.Q1-boil.Q0)/Qtot*100;
+        $('#sim_readout').innerHTML+=`<span class="label">Meseta ebullición</span><span class="value">${fmt(fr,0)}<span class="unit">% del calor total</span></span>`; }
+    }
+  },45);                                          // 320 × 45 ms ≈ 14 s total
+}
+
+/* ======================= EXPORT / CLEAR ======================= */
+function exportJSON(){
+  const cal=computeCalibration();
+  const out={
+    lab:'Calorimetría', generated:new Date().toISOString(),
+    constants:{cw:+$('#cw').value,dm:+$('#dm').value,dT:+$('#dT').value},
+    part1_calibration:{
+      inputs:{mf:+$('#c_mf').value,Tf:+$('#c_Tf').value,mc:+$('#c_mc').value,Tc:+$('#c_Tc').value,Te:+$('#c_Te').value},
+      Ccal:cal.Ccal,dCcal:cal.dCcal},
+    part2_specific_heat:{
+      material:$('#s_mat').value,
+      inputs:{mb:+$('#s_mb').value,mf:+$('#s_mf').value,Tf:+$('#s_Tf').value,mc:+$('#s_mc').value,Tc:+$('#s_Tc').value,Te_prime:+$('#s_Te').value}},
+    state_change_simulation:{is_simulation:true,substance:$('#sim_sub').value,
+      m:+$('#sim_m').value,T0:+$('#sim_T0').value,T1:+$('#sim_T1').value},
+    comments:$('#comments').value,
+    answers:$$('.questions textarea').map(t=>({q:t.dataset.q,a:t.value})),
+  };
+  const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='calorimetria_bitacora.json'; a.click(); URL.revokeObjectURL(a.href);
+}
+function clearAll(){
+  if(!confirm('¿Limpiar todos los datos ingresados?')) return;
+  $$('.cal-in').forEach(el=>{ if(el.tagName==='SELECT') el.selectedIndex=0; else el.value=''; });
+  $('#comments').value=''; $$('.questions textarea').forEach(t=>t.value='');
+  refreshAll();
+}
+
+/* ======================= INIT ======================= */
+function init(){
+  // populate material select
+  const sel=$('#s_mat'); MATERIALS.forEach((m,i)=>{ const o=document.createElement('option');
+    o.value=m.name; o.textContent=m.c!=null?`${m.name} (${m.c})`:m.name; sel.appendChild(o); });
+  // populate substance select
+  const ss=$('#sim_sub'); Object.keys(SUBSTANCES).forEach(k=>{ const o=document.createElement('option');
+    o.value=k; o.textContent=k; ss.appendChild(o); });
+  // listeners
+  ['#cw','#dm','#dT'].forEach(s=>$(s).addEventListener('input',refreshAll));
+  $$('.cal-in').forEach(el=>el.addEventListener('input',refreshAll));
+  $('#s_mat').addEventListener('change',refreshAll);
+  $('#sim_run').addEventListener('click',runStateSim);
+  $('#btn-export').addEventListener('click',exportJSON);
+  $('#btn-print').addEventListener('click',()=>window.print());
+  $('#btn-clear').addEventListener('click',clearAll);
+  renderMath(document.body);
+  refreshAll();
+  // initial static curve for default substance (water)
+  const sub=SUBSTANCES[$('#sim_sub').value];
+  const model=buildSegments(sub,+$('#sim_m').value,+$('#sim_T0').value,+$('#sim_T1').value);
+  drawCurve(sub,model,null);
+  drawBeaker(sub,'sólido',0);
+  $('#sim_readout').innerHTML='<span class="phase-tag">Listo</span><span class="label">Pulse «Animar» para recorrer la curva.</span>';
+}
+if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>

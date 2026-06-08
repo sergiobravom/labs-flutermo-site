@@ -1,0 +1,3437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#f5f1e8">
+<meta name="supported-color-schemes" content="light">
+<title>Bitácora · Conductividad Térmica · Fluidos y Termodinámica</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+<style>
+:root {
+  /* === NEW PALETTE: deep navy + ochre + ivory === */
+  --paper:        #f5f1e8;
+  --paper-soft:   #ebe5d3;
+  --paper-card:   #fbf8f0;
+  --ink:          #142036;
+  --ink-soft:     #2f3e5a;
+  --ink-mid:      #5a6479;
+  --ink-faded:    #8a93a4;
+  --rule:         #c9c1ac;
+  --rule-soft:    #ddd5be;
+  --gold:         #b8860b;
+  --gold-soft:    #e0b651;
+  --gold-pale:    #f0d98a;
+  --rust:         #8b3a2f;
+  --rust-soft:    #c0816f;
+  --teal:         #1a5b6b;
+  --teal-soft:    #6ea0a8;
+  --plum:         #5d2e5f;
+  --plum-soft:    #a07ea2;
+  --good:         #2e6b3a;
+  --warn:         #b8860b;
+  --bad:          #8b2e1f;
+
+  --serif:    'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --sans:     'Inter Tight', system-ui, sans-serif;
+  --mono:     'JetBrains Mono', 'SF Mono', Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-feature-settings: 'ss01', 'ss02', 'liga', 'kern';
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+
+input, select, textarea, button { color-scheme: light; }
+
+body {
+  background-image:
+    radial-gradient(circle at 15% 5%, rgba(184,134,11,0.06) 0%, transparent 35%),
+    radial-gradient(circle at 85% 95%, rgba(20,32,54,0.05) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(139,58,47,0.03) 0%, transparent 60%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.shell { max-width: 1200px; margin: 0 auto; padding: 56px 36px 96px; }
+@media (max-width: 720px) { .shell { padding: 28px 16px 64px; } }
+
+/* === Masthead === */
+.masthead {
+  border-top: 4px double var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 22px 0 18px;
+  margin-bottom: 36px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 24px;
+  position: relative;
+}
+.masthead::before {
+  content: ""; position: absolute;
+  top: 8px; left: 0; right: 0;
+  height: 1px; background: var(--gold); opacity: 0.4;
+}
+.masthead .meta-left, .masthead .meta-right {
+  font-family: var(--sans); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.masthead .meta-right { text-align: right; }
+.masthead h1 {
+  font-family: var(--serif); font-weight: 800;
+  font-size: clamp(28px, 5vw, 46px); line-height: 1;
+  margin: 0; text-align: center;
+  letter-spacing: -0.02em; font-style: italic;
+  color: var(--ink);
+}
+.masthead h1 em {
+  font-weight: 500; font-style: normal;
+  display: block; font-size: 0.32em;
+  letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px;
+  font-family: var(--sans);
+}
+@media (max-width: 720px) {
+  .masthead { grid-template-columns: 1fr; text-align: center; }
+  .masthead .meta-right { text-align: center; }
+}
+
+/* === Lede === */
+.lede {
+  font-family: var(--serif);
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.55;
+  max-width: 64ch;
+  margin: 0 auto 48px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.lede .drop::first-letter {
+  font-size: 3.6em; float: left; line-height: 0.85;
+  padding: 6px 10px 0 0; font-weight: 800;
+  color: var(--gold); font-style: italic;
+}
+
+/* === Section blocks === */
+.section { margin-bottom: 56px; }
+
+.section-head {
+  display: flex; align-items: baseline; gap: 18px;
+  margin-bottom: 22px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+  position: relative;
+}
+.section-head::after {
+  content: ""; position: absolute;
+  bottom: -4px; left: 0;
+  width: 56px; height: 2px; background: var(--gold);
+}
+.section-num {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase;
+}
+.section-title {
+  font-family: var(--serif); font-weight: 700; font-size: 24px;
+  margin: 0; letter-spacing: -0.01em; color: var(--ink);
+}
+.section-aside {
+  margin-left: auto; font-family: var(--sans); font-size: 11px;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-faded);
+}
+
+/* === Big callouts === */
+.callout {
+  position: relative;
+  background: var(--paper-card);
+  border-radius: 4px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 12px 28px -22px rgba(20,32,54,0.25);
+  border: 1px solid var(--rule);
+}
+.callout::before {
+  content: ""; position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 5px; background: var(--callout-color, var(--gold));
+}
+.callout-head {
+  cursor: pointer;
+  padding: 18px 24px 18px 32px;
+  font-family: var(--sans); font-weight: 600;
+  font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase;
+  list-style: none;
+  display: flex; align-items: center; gap: 14px;
+  color: var(--ink); user-select: none;
+}
+.callout-head::-webkit-details-marker { display: none; }
+.callout-head .icon {
+  font-family: var(--serif); font-style: italic; font-weight: 700;
+  font-size: 22px; color: var(--callout-color, var(--gold));
+  width: 28px; text-align: center;
+}
+.callout-head .chev {
+  margin-left: auto; font-family: var(--mono);
+  font-size: 14px; color: var(--ink-faded); transition: transform 0.2s;
+}
+.callout[open] .callout-head .chev { transform: rotate(180deg); }
+.callout-body {
+  padding: 4px 32px 24px;
+  font-family: var(--serif);
+  font-size: 16.5px; line-height: 1.65; color: var(--ink-soft);
+}
+.callout-body ol, .callout-body ul { padding-left: 24px; margin: 8px 0; }
+.callout-body li { margin-bottom: 8px; }
+.callout-body p { margin: 10px 0; }
+.callout-body .equation-block {
+  text-align: center; margin: 18px 0; padding: 14px;
+  background: var(--paper-soft); border-radius: 3px; font-size: 17px;
+}
+.callout-body .note {
+  display: block;
+  background: rgba(184,134,11,0.10);
+  border-left: 3px solid var(--gold);
+  padding: 12px 18px; margin-top: 14px;
+  font-size: 14.5px; color: var(--ink); font-style: italic;
+}
+.callout-body .note.warn {
+  background: rgba(139,46,31,0.08);
+  border-left-color: var(--rust);
+}
+.callout.gold { --callout-color: var(--gold); }
+.callout.teal { --callout-color: var(--teal); }
+.callout.rust { --callout-color: var(--rust); }
+
+/* === Setup === */
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px; padding: 24px;
+  background: var(--paper-card);
+  border: 1px solid var(--rule); border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 8px 24px -18px rgba(20,32,54,0.2);
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-family: var(--sans); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+}
+.field label .hint {
+  font-weight: 400; text-transform: none; letter-spacing: 0;
+  color: var(--ink-faded); margin-left: 4px;
+}
+.field input[type=text],
+.field input[type=number] {
+  font-family: var(--mono); font-size: 15px;
+  padding: 9px 11px; border: 1px solid var(--rule);
+  background: var(--paper); border-radius: 2px; color: var(--ink);
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.field input:focus {
+  outline: none; border-color: var(--gold); background: white;
+  box-shadow: 0 0 0 3px rgba(184,134,11,0.12);
+}
+.field .pair {
+  display: grid; grid-template-columns: 1.4fr auto 1fr;
+  gap: 6px; align-items: center;
+}
+.field .pair input { min-width: 0; }   /* allow grid items to shrink */
+.field .pair .pm { font-family: var(--mono); color: var(--ink-faded); font-size: 14px; }
+
+/* === Fluid panels === */
+.fluid-panels { display: flex; flex-direction: column; gap: 36px; }
+
+.fluid-panel {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-top: 5px solid var(--panel-accent, var(--gold));
+  border-radius: 4px;
+  padding: 28px 28px 30px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 14px 32px -22px rgba(20,32,54,0.25);
+  position: relative;
+}
+.fluid-panel.water    { --panel-accent: var(--teal); }
+.fluid-panel.alcohol  { --panel-accent: var(--rust); }
+.fluid-panel.mercury  { --panel-accent: var(--plum); }
+.fluid-panel.steady   { --panel-accent: var(--teal); }
+.fluid-panel.transient{ --panel-accent: var(--rust); }
+.fluid-panel.simrod   { --panel-accent: var(--plum); }
+
+.fluid-panel.is-sim {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      var(--paper-card) 0,
+      var(--paper-card) 12px,
+      rgba(93,46,95,0.025) 12px,
+      rgba(93,46,95,0.025) 24px
+    );
+}
+.sim-banner {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 11px;
+  background: var(--plum); color: var(--paper);
+  font-family: var(--sans); font-weight: 600;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  border-radius: 2px; margin-bottom: 14px;
+}
+.sim-banner::before { content: "◆"; color: var(--gold-soft); }
+
+.panel-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; margin-bottom: 22px;
+}
+.panel-head h3 {
+  font-family: var(--serif); font-weight: 700; font-style: italic;
+  font-size: 28px; margin: 0; letter-spacing: -0.01em; color: var(--ink);
+}
+.panel-head h3 .label {
+  font-family: var(--sans); font-style: normal; font-weight: 600;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--panel-accent); display: block; margin-bottom: 3px;
+}
+.panel-head .ref {
+  font-family: var(--mono); font-size: 12px; color: var(--ink-mid); text-align: right;
+}
+.panel-head .ref strong { color: var(--ink); font-weight: 600; }
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(0, 1.3fr);
+  gap: 28px;
+}
+@media (max-width: 980px) { .panel-grid { grid-template-columns: 1fr; } }
+
+/* === Sim controls === */
+.sim-controls {
+  background: var(--paper-soft);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 16px 18px; margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px; align-items: end;
+}
+.sim-controls .field label { font-size: 10px; }
+.sim-controls .acquire {
+  font-family: var(--sans); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 9px 14px;
+  background: var(--plum); color: var(--paper);
+  border: none; border-radius: 2px; cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+  height: 38px;
+}
+.sim-controls .acquire:hover { background: var(--ink); }
+.sim-controls .acquire:active { transform: scale(0.98); }
+.sim-controls .acquire:disabled { background: var(--ink-faded); cursor: not-allowed; }
+
+/* === Sim schematic === */
+.sim-schematic {
+  background: linear-gradient(to bottom, var(--paper) 0%, var(--paper-soft) 100%);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) 1fr;
+  gap: 18px;
+  align-items: center;
+}
+.sim-schematic svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+}
+.sim-schematic .readout {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.sim-schematic .readout .label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faded);
+  display: block;
+  margin-top: 6px;
+}
+.sim-schematic .readout .value {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--ink);
+}
+.sim-schematic .readout .value .unit {
+  font-family: var(--mono);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--ink-faded);
+  margin-left: 3px;
+}
+.sim-schematic .readout .step {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--plum);
+  font-weight: 600;
+}
+
+/* === Final results card (cross-panel k computation) === */
+.final-results {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-top: 5px solid var(--gold);
+  border-radius: 4px;
+  padding: 26px 28px 24px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 14px 32px -22px rgba(20,32,54,0.25);
+  position: relative;
+}
+.final-results h3 {
+  font-family: var(--serif); font-weight: 700; font-style: italic;
+  font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; color: var(--ink);
+}
+.final-results h3 .label {
+  font-family: var(--sans); font-style: normal; font-weight: 600;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); display: block; margin-bottom: 3px;
+}
+.final-results .lede-mini {
+  font-family: var(--serif); font-style: italic;
+  color: var(--ink-soft); font-size: 14.5px; line-height: 1.55;
+  margin: 6px 0 18px; max-width: 70ch;
+}
+.final-results .results { margin-top: 10px; }
+
+/* === Simulation panel sub-blocks (steady + transient stacked) === */
+.sim-stack { display: flex; flex-direction: column; gap: 22px; }
+.sim-substack {
+  border: 1px dashed var(--rule);
+  border-radius: 3px;
+  padding: 16px 18px 18px;
+  background: rgba(245,241,232,0.5);
+}
+.sim-substack-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin: 0 0 12px;
+  font-family: var(--sans);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--plum);
+}
+.sim-substack-head .sub-fit {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--ink-soft); letter-spacing: 0;
+  text-transform: none; font-weight: 400;
+}
+.sim-substack-head .sub-fit strong { color: var(--ink); font-weight: 600; }
+.sim-substack .panel-grid { gap: 22px; }
+@media (max-width: 980px) { .sim-substack .panel-grid { gap: 18px; } }
+
+/* === Rod schematic styles === */
+.sim-schematic .rod { fill: #c8a05a; stroke: var(--ink-soft); stroke-width: 1.2; }
+.sim-schematic .rod-bar { stroke: var(--ink); stroke-width: 0.8; }
+.sim-schematic .reservoir { fill: var(--paper-card); stroke: var(--ink-soft); stroke-width: 1.2; }
+.sim-schematic .reservoir.hot { fill: rgba(139,46,31,0.15); stroke: var(--rust); }
+.sim-schematic .reservoir.cold { fill: rgba(26,91,107,0.15); stroke: var(--teal); }
+.sim-schematic .water-fill { fill: rgba(26,91,107,0.35); transition: y 0.2s ease, height 0.2s ease, fill 0.2s ease; }
+.sim-schematic .ice-cube { fill: #cfe7eb; stroke: var(--teal); stroke-width: 0.6; transition: opacity 0.4s ease; }
+.sim-schematic .heat-arrow { stroke: var(--rust); stroke-width: 1.6; fill: none; opacity: 0.7; }
+.sim-schematic .heat-arrow.flow { animation: heatPulse 1.2s ease-in-out infinite; }
+@keyframes heatPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.85; }
+}
+.sim-schematic .temp-tick { stroke: var(--ink-soft); stroke-width: 0.6; opacity: 0.5; }
+.sim-schematic .temp-label { font-family: var(--mono); font-size: 7px; fill: var(--ink-faded); }
+.sim-schematic .stage-label {
+  font-family: var(--sans); font-size: 8px; fill: var(--plum);
+  font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+.sim-schematic .stand-base { fill: var(--ink-soft); }
+.sim-schematic .dyno-body  { fill: var(--paper-card); stroke: var(--ink); stroke-width: 1.2; }
+.sim-schematic .dyno-tick  { stroke: var(--ink-soft); stroke-width: 0.8; }
+.sim-schematic .dyno-needle { stroke: var(--rust); stroke-width: 2; transition: y 0.15s ease-out; }
+.sim-schematic .dyno-needle-head { fill: var(--rust); transition: cy 0.15s ease-out; }
+.sim-schematic .string     { stroke: var(--ink); stroke-width: 1; }
+.sim-schematic .cylinder   { fill: #b4a888; stroke: var(--ink-soft); stroke-width: 1.2; transition: y 0.15s ease-out, height 0.15s ease-out; }
+.sim-schematic .cylinder-cap { fill: #9c8f70; transition: y 0.15s ease-out; }
+.sim-schematic .beaker     { fill: none; stroke: var(--ink-soft); stroke-width: 1.4; }
+.sim-schematic .mercury    { fill: var(--plum); opacity: 0.7; transition: y 0.15s ease-out, height 0.15s ease-out; }
+.sim-schematic .mercury-surface { stroke: var(--plum); stroke-width: 1.2; opacity: 0.85; transition: y1 0.15s ease-out, y2 0.15s ease-out; }
+.sim-schematic .water-line { stroke-dasharray: 3 3; stroke: var(--ink-faded); stroke-width: 0.6; opacity: 0.5; }
+.sim-schematic .label-text { font-family: var(--sans); font-size: 8px; fill: var(--ink-faded); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* === Data table === */
+.data-block { display: flex; flex-direction: column; gap: 10px; }
+
+.data-table {
+  width: 100%; border-collapse: collapse;
+  font-family: var(--mono); font-size: 13.5px;
+}
+.data-table thead th {
+  font-family: var(--sans);
+  font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-soft);
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+.data-table thead th .katex { font-size: 16px; display: inline-block; }
+.data-table thead th[data-xerr-head] .katex,
+.data-table thead th[data-yerr-head] .katex { font-size: 17px; }
+.data-table thead th .unit {
+  display: block; font-family: var(--mono); font-weight: 400;
+  text-transform: none; letter-spacing: 0;
+  color: var(--ink-faded); font-size: 11px; margin-top: 2px;
+}
+.data-table thead th.idx { width: 32px; text-align: center; }
+.data-table thead th.act { width: 32px; }
+.data-table tbody td { padding: 0; border-bottom: 1px solid var(--rule-soft); }
+.data-table tbody td.idx {
+  text-align: center; color: var(--ink-faded);
+  font-size: 12px; width: 32px;
+}
+.data-table tbody td.act { text-align: center; width: 32px; }
+.data-table tbody input {
+  width: 100%; border: none; padding: 8px 6px; background: transparent;
+  font-family: var(--mono); font-size: 13.5px; color: var(--ink);
+  text-align: right;
+}
+.data-table tbody input.err { color: var(--ink-faded); font-size: 12px; }
+.data-table tbody input:focus { outline: none; background: rgba(184,134,11,0.10); }
+.data-table tbody input[readonly] { background: var(--paper-soft); cursor: default; }
+.data-table tbody tr:hover td { background: var(--paper-soft); }
+
+.row-del {
+  background: none; border: none; color: var(--ink-faded);
+  cursor: pointer; font-family: var(--mono);
+  font-size: 14px; padding: 2px 6px; border-radius: 2px;
+  transition: color 0.15s, background 0.15s;
+}
+.row-del:hover { color: var(--bad); background: rgba(139,46,31,0.10); }
+
+.table-actions {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+}
+.btn {
+  font-family: var(--sans); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 8px 13px;
+  border: 1px solid var(--rule); background: var(--paper);
+  color: var(--ink-soft); cursor: pointer;
+  border-radius: 2px; transition: all 0.15s;
+}
+.btn:hover {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+}
+.btn.primary {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+}
+.btn.primary:hover {
+  background: var(--gold); border-color: var(--gold); color: var(--ink);
+}
+.btn.ghost { border: 1px dashed var(--rule); }
+
+.err-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-faded); cursor: pointer; user-select: none;
+}
+.err-toggle input { margin: 0; cursor: pointer; }
+
+/* === Plot === */
+.plot-block { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.plot-frame {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 12px;
+  position: relative;
+  aspect-ratio: 4/3;
+  min-height: 280px;
+}
+.plot-frame.residual { aspect-ratio: 5/2; min-height: 130px; }
+.plot-frame svg { display: block; width: 100%; height: 100%; font-family: var(--mono); }
+
+.plot-frame .grid-line { stroke: var(--rule-soft); stroke-width: 0.6; }
+.plot-frame .axis-line { stroke: var(--ink); stroke-width: 1.2; }
+.plot-frame .tick-label { font-size: 10px; fill: var(--ink-soft); }
+.plot-frame .axis-title { font-size: 11px; fill: var(--ink); font-weight: 500; }
+.plot-frame .axis-title.italic {
+  font-family: var(--serif); font-style: italic; font-size: 13px;
+}
+.plot-frame .data-point {
+  fill: var(--panel-accent, var(--gold));
+  stroke: var(--paper-card); stroke-width: 1.4;
+}
+.plot-frame .errbar {
+  stroke: var(--panel-accent, var(--gold));
+  stroke-width: 1.1; opacity: 0.55;
+}
+.plot-frame .fit-line { stroke: var(--ink); stroke-width: 1.6; }
+.plot-frame .residual-zero { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 3; }
+.plot-frame .residual-bar { stroke: var(--panel-accent, var(--gold)); stroke-width: 1.5; }
+
+/* === Results card === */
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px 24px;
+  padding: 22px 24px;
+  margin-top: 20px;
+  background: var(--paper);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  position: relative;
+}
+.results::before, .results::after {
+  content: ""; position: absolute; left: 0; right: 0;
+  height: 1px; background: var(--gold); opacity: 0.5;
+}
+.results::before { top: -5px; }
+.results::after { bottom: -5px; }
+
+.result-cell { display: flex; flex-direction: column; gap: 4px; }
+.result-cell .key {
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faded);
+  display: flex; align-items: center; gap: 6px;
+}
+.result-cell .key .katex { font-size: 12px; color: var(--ink-soft); }
+.result-cell .val {
+  font-family: var(--serif); font-weight: 600; font-size: 22px;
+  color: var(--ink); letter-spacing: -0.01em; font-feature-settings: 'tnum';
+}
+.result-cell .val .unit {
+  font-family: var(--mono); font-size: 11px; font-weight: 400;
+  color: var(--ink-faded); margin-left: 4px;
+}
+.result-cell.error-cell .val.good { color: var(--good); }
+.result-cell.error-cell .val.warn { color: var(--warn); }
+.result-cell.error-cell .val.bad  { color: var(--bad); }
+
+.results .pending {
+  font-family: var(--serif); font-style: italic;
+  font-size: 18px; color: var(--ink-faded); font-weight: 400;
+}
+
+/* === Math strip === */
+.math-strip {
+  margin-top: 14px;
+  padding: 14px 20px;
+  background: var(--paper-soft);
+  border-left: 3px solid var(--panel-accent, var(--gold));
+  font-size: 14px; line-height: 1.7;
+  color: var(--ink-soft);
+  border-radius: 0 2px 2px 0;
+}
+.math-strip .math-row {
+  display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+}
+.math-strip .math-label {
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-faded); min-width: 110px;
+}
+
+/* === Comments === */
+.comments-wrap {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 24px 28px 24px 56px;
+  position: relative;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgba(20,32,54,0.06) 31px,
+      rgba(20,32,54,0.06) 32px
+    );
+  background-position: 0 60px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 8px 24px -18px rgba(20,32,54,0.2);
+}
+.comments-wrap::before {
+  content: ""; position: absolute;
+  top: 0; bottom: 0; left: 40px;
+  width: 1px; background: var(--rust); opacity: 0.4;
+}
+.comments-wrap .comments-intro {
+  font-family: var(--serif); font-style: italic;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+  font-size: 15px; line-height: 1.6;
+}
+.comments-wrap textarea {
+  width: 100%; min-height: 200px;
+  border: none; background: transparent;
+  font-family: var(--serif); font-size: 16px; line-height: 32px;
+  color: var(--ink); resize: vertical;
+  padding: 0;
+}
+.comments-wrap textarea:focus { outline: none; }
+.comments-wrap .meta {
+  margin-top: 12px;
+  font-family: var(--sans); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-faded); text-align: right;
+}
+
+/* === Questions === */
+.questions {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--gold);
+  padding: 24px 30px;
+  border-radius: 0 4px 4px 0;
+}
+.questions ol {
+  font-family: var(--serif); font-size: 16.5px; line-height: 1.65;
+  margin: 0; padding-left: 24px; counter-reset: q;
+}
+.questions li {
+  margin-bottom: 22px; list-style: none;
+  position: relative; counter-increment: q;
+}
+.questions li::before {
+  content: counter(q, lower-roman) ".";
+  font-family: var(--serif); font-style: italic;
+  position: absolute; left: -28px;
+  color: var(--gold); font-weight: 700;
+}
+.questions textarea {
+  width: 100%; margin-top: 10px;
+  padding: 11px 13px;
+  border: 1px solid var(--rule);
+  background: var(--paper); border-radius: 2px;
+  font-family: var(--serif); font-size: 15px; line-height: 1.55;
+  color: var(--ink); resize: vertical; min-height: 70px;
+}
+.questions textarea:focus {
+  outline: none; border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184,134,11,0.12);
+}
+
+/* === Conclusions === */
+.conclusions-wrap {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--teal);
+  border-radius: 0 4px 4px 0;
+  padding: 24px 28px;
+}
+.conclusions-wrap .prompts {
+  font-family: var(--serif); font-style: italic;
+  color: var(--ink-soft); font-size: 14.5px; line-height: 1.6;
+  margin: 0 0 14px; padding-left: 18px;
+}
+.conclusions-wrap .prompts li { margin-bottom: 6px; }
+.conclusions-wrap textarea {
+  width: 100%; min-height: 220px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule); background: var(--paper); border-radius: 2px;
+  font-family: var(--serif); font-size: 15.5px; line-height: 1.7;
+  color: var(--ink); resize: vertical;
+}
+.conclusions-wrap textarea:focus {
+  outline: none; border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(26,91,107,0.15);
+}
+.conclusions-wrap .meta {
+  margin-top: 10px;
+  font-family: var(--sans); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-faded); display: flex; justify-content: space-between;
+}
+
+/* === Bibliography === */
+.biblio-wrap {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--rust);
+  border-radius: 0 4px 4px 0;
+  padding: 24px 28px;
+}
+.biblio-wrap .intro {
+  font-family: var(--serif); font-style: italic;
+  color: var(--ink-soft); font-size: 14.5px; line-height: 1.55;
+  margin: 0 0 18px; max-width: 70ch;
+}
+.biblio-wrap .intro code {
+  font-family: var(--mono); font-size: 12.5px;
+  background: var(--paper-soft); padding: 1px 5px; border-radius: 2px;
+  font-style: normal;
+}
+.biblio-list { display: flex; flex-direction: column; gap: 14px; }
+.biblio-row {
+  background: var(--paper);
+  border: 1px solid var(--rule-soft); border-radius: 3px;
+  padding: 14px 16px;
+}
+.biblio-row .biblio-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr) 80px;
+  gap: 10px 12px;
+}
+.biblio-row .biblio-fields .full { grid-column: 1 / -1; }
+.biblio-row label {
+  font-family: var(--sans); font-size: 9.5px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faded);
+  display: block; margin-bottom: 3px;
+}
+.biblio-row input,
+.biblio-row select {
+  width: 100%; padding: 7px 9px;
+  font-family: var(--mono); font-size: 13px;
+  border: 1px solid var(--rule); background: var(--paper-card);
+  color: var(--ink); border-radius: 2px;
+}
+.biblio-row input:focus, .biblio-row select:focus {
+  outline: none; border-color: var(--rust);
+  box-shadow: 0 0 0 3px rgba(139,58,47,0.10);
+}
+.biblio-row .preview {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: 14px; line-height: 1.5;
+  color: var(--ink); padding: 10px 12px;
+  background: var(--paper-soft);
+  border-left: 2px solid var(--rust); border-radius: 0 2px 2px 0;
+}
+.biblio-row .preview .pending {
+  font-style: italic; color: var(--ink-faded); font-size: 13px;
+}
+.biblio-row .row-controls {
+  margin-top: 8px; display: flex; justify-content: flex-end; gap: 8px;
+}
+.biblio-row .row-del-btn {
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  background: none; border: 1px solid var(--rule);
+  color: var(--ink-faded); padding: 5px 10px; border-radius: 2px;
+  cursor: pointer; transition: all 0.15s;
+}
+.biblio-row .row-del-btn:hover {
+  background: rgba(139,46,31,0.10); color: var(--bad); border-color: var(--bad);
+}
+.biblio-actions {
+  margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;
+}
+
+/* === Footer === */
+.footer-actions {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  justify-content: center; margin-top: 48px;
+  padding-top: 30px;
+  border-top: 4px double var(--ink);
+  position: relative;
+}
+.footer-actions::before {
+  content: ""; position: absolute;
+  top: -8px; left: 0; right: 0;
+  height: 1px; background: var(--gold); opacity: 0.4;
+}
+.footer-actions .btn { padding: 11px 20px; font-size: 12px; }
+
+.colophon {
+  text-align: center; margin-top: 36px;
+  font-family: var(--sans); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-faded);
+}
+.colophon span { color: var(--gold); font-weight: 600; }
+
+/* ===========================================================
+ * Mobile: < 720px (phones in portrait)
+ * Goals:
+ *   - Everything fits in 360–420 px viewport without horizontal scroll
+ *   - Tables are scrollable wrappers so they don't break the layout
+ *   - Touch targets ≥ 36px
+ *   - Setup form, sim controls, results cards stack to single column
+ *   - Schematic stacks above its readout; readout uses full width
+ * =========================================================== */
+@media (max-width: 720px) {
+  /* Section headings: smaller, allow aside to wrap */
+  .section-head { gap: 10px; flex-wrap: wrap; padding-bottom: 8px; }
+  .section-title { font-size: 19px; }
+  .section-aside { font-size: 9.5px; margin-left: 0; flex-basis: 100%; }
+  .section-num { font-size: 10px; }
+  .section { margin-bottom: 36px; }
+
+  /* Callouts: tighter padding */
+  .callout-head { padding: 14px 14px 14px 22px; font-size: 12px; gap: 10px; }
+  .callout-head .icon { font-size: 18px; width: 22px; }
+  .callout-body { padding: 4px 18px 18px; font-size: 15px; }
+  .callout-body ol, .callout-body ul { padding-left: 18px; }
+  .callout-body .equation-block { font-size: 14px; padding: 10px 6px; overflow-x: auto; }
+  .callout-body .equation-block .katex-display { margin: 0; }
+
+  /* Setup form: single column */
+  .setup-grid {
+    grid-template-columns: 1fr;
+    gap: 12px; padding: 16px;
+  }
+  .setup-grid .field[style*="grid-column"] { grid-column: span 1 !important; }
+  .field input[type=text],
+  .field input[type=number],
+  .field select { font-size: 16px; padding: 10px 11px; min-height: 42px; }
+  .field .pair { grid-template-columns: 1.4fr auto 1fr; gap: 4px; }
+
+  /* Fluid panels: tighter padding */
+  .fluid-panel { padding: 18px 16px 20px; }
+  .panel-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 16px; }
+  .panel-head h3 { font-size: 22px; }
+  .panel-head .ref { text-align: left; font-size: 11px; }
+
+  /* Tables: wrap in horizontal scroll instead of breaking */
+  .data-block { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .data-table { font-size: 12.5px; min-width: 320px; }
+  .data-table thead th { padding: 6px 4px; font-size: 9.5px; }
+  .data-table tbody input { padding: 8px 5px; font-size: 13px; min-height: 36px; }
+  .data-table thead th.idx, .data-table tbody td.idx { width: 26px; }
+
+  /* Table actions: stack and stretch */
+  .table-actions { flex-direction: column; align-items: stretch; gap: 6px; }
+  .table-actions .btn { padding: 10px 12px; min-height: 38px; }
+  .err-toggle { font-size: 9.5px; padding-top: 4px; }
+  .table-actions [data-counter] { text-align: right; padding-top: 2px; }
+
+  /* Sim controls: stack into single column, button full width */
+  .sim-controls { grid-template-columns: 1fr; gap: 10px; padding: 12px 14px; }
+  .sim-controls .acquire { width: 100%; padding: 12px 14px; min-height: 44px; font-size: 12px; }
+
+  /* Sim schematic: stack vertically (svg above readout), shrink svg */
+  .sim-schematic {
+    grid-template-columns: 1fr;
+    gap: 12px; padding: 12px;
+  }
+  .sim-schematic svg { max-height: 200px; max-width: 200px; margin: 0 auto; }
+  .sim-schematic .readout { font-size: 12px; }
+  .sim-schematic .readout .value { font-size: 16px; }
+
+  /* Sim sub-stack: tighter */
+  .sim-substack { padding: 12px 12px 14px; }
+  .sim-substack-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .sim-substack-head .sub-fit { font-size: 10px; }
+
+  /* Results cards: tighter, single column on smallest screens */
+  .results { grid-template-columns: 1fr 1fr; gap: 14px 16px; padding: 16px 14px; }
+  .result-cell .key { font-size: 9px; }
+  .result-cell .val { font-size: 17px; }
+  .result-cell[style*="grid-column"] { grid-column: span 2 !important; }
+
+  /* Final results card */
+  .final-results { padding: 18px 14px 16px; }
+  .final-results h3 { font-size: 19px; }
+  .final-results .lede-mini { font-size: 13.5px; }
+
+  /* Math strip */
+  .math-strip { padding: 10px 14px; font-size: 13px; overflow-x: auto; }
+  .math-strip .math-row { gap: 8px; }
+  .math-strip .math-label { min-width: 0; flex-basis: 100%; font-size: 9px; }
+  .math-strip .katex { font-size: 14px; }
+
+  /* Comments + questions */
+  .comments-wrap { padding: 18px 18px 18px 36px; }
+  .comments-wrap::before { left: 24px; }
+  .questions { padding: 18px 18px 18px 28px; }
+  .questions ol { font-size: 14.5px; padding-left: 16px; }
+  .questions li::before { left: -22px; }
+  .questions textarea { font-size: 14px; }
+
+  /* Conclusions + bibliography */
+  .conclusions-wrap { padding: 18px 16px; }
+  .conclusions-wrap textarea { font-size: 14.5px; }
+  .biblio-wrap { padding: 18px 16px; }
+  .biblio-row .biblio-fields { grid-template-columns: 1fr; gap: 8px; }
+  .biblio-row .biblio-fields .full { grid-column: 1; }
+  .biblio-row input, .biblio-row select { font-size: 14px; padding: 9px 10px; min-height: 38px; }
+  .biblio-actions { flex-direction: column; }
+  .biblio-actions .btn { width: 100%; min-height: 38px; }
+
+  /* Footer */
+  .footer-actions { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 22px; margin-top: 32px; }
+  .footer-actions .btn { padding: 12px 16px; min-height: 44px; font-size: 12px; }
+}
+
+/* Even smaller screens (≤ 380 px): final-results + sim-results tighten further */
+@media (max-width: 420px) {
+  .results { grid-template-columns: 1fr; }
+  .result-cell[style*="grid-column"] { grid-column: span 1 !important; }
+  .data-table { font-size: 11.5px; min-width: 280px; }
+  .data-table tbody input { font-size: 12px; }
+}
+
+@media print {
+  body { background: white; }
+  .table-actions, .footer-actions, .row-del, .btn,
+  .sim-controls .acquire,
+  .biblio-actions, .biblio-row .row-controls { display: none !important; }
+  .fluid-panel, .comments-wrap, .questions, .conclusions-wrap, .biblio-wrap { break-inside: avoid; box-shadow: none; }
+  /* Force callouts open in print so the lab guide is visible */
+  .callout { box-shadow: none; }
+  .callout .callout-head .chev { display: none; }
+  .callout .callout-body { display: block !important; }
+  /* Bibliography preview is the only thing that matters in print */
+  .biblio-row .biblio-fields { display: none; }
+  .biblio-row .preview { background: transparent; border-left: none; padding: 0; margin: 0; }
+  .biblio-row { padding: 4px 0; border: none; }
+  /* Section heads should not be widows */
+  .section-head { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ==================== MASTHEAD ====================
+       CUSTOMIZE: HEADER
+       Replace these strings for each new lab:
+       - meta-left: Institution / department
+       - h1 em: Section subtitle (e.g. "Bitácora de Laboratorio", "Lab Notebook")
+       - h1 (main): Lab title (e.g. "Flotación", "Ohm's Law")
+       - meta-right: Course name + practice/lab number
+       Then update the lede paragraph below it.
+  -->
+  <header class="masthead">
+    <div class="meta-left">
+      Pontificia Universidad Javeriana<br>
+      Depto. de Física
+    </div>
+    <h1>
+      <em>Bitácora de Laboratorio</em>
+      Conductividad Térmica
+    </h1>
+    <div class="meta-right">
+      Fluidos y Termodinámica<br>
+      2025–30
+    </div>
+  </header>
+
+  <p class="lede">
+    <span class="drop">U</span>na guía interactiva para estudiar la conducción de
+    calor en una varilla metálica: medir el perfil $T(x)$ en régimen estacionario,
+    estimar la corriente de calor $\dot Q$ a partir del calentamiento del agua
+    fría, y combinar ambos resultados para obtener la conductividad térmica
+    experimental $k$.
+  </p>
+
+  <!-- ==================== § 01 ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 01</span>
+      <h2 class="section-title">Marco de la práctica</h2>
+      <span class="section-aside">Lea antes de empezar</span>
+    </div>
+
+    <!-- CUSTOMIZE: CALLOUTS
+         Three callouts: Objectives, Procedure, Physical Model.
+         - Replace the <li> bodies in Objectives and Procedure
+         - Replace the equations + prose in Physical Model (use $..$ for inline math, $$..$$ for display)
+         - Keep the .note (gold) and .note.warn (rust) variants for highlighted asides
+         - The first callout can stay open=true for visual hierarchy; the other two close by default
+    -->
+    <details class="callout gold" open>
+      <summary class="callout-head">
+        <span class="icon">⊙</span>
+        Objetivos
+        <span class="chev">▾</span>
+      </summary>
+      <div class="callout-body">
+        <ul>
+          <li>Estudiar experimentalmente la conducción de calor a lo largo de una varilla metálica.</li>
+          <li>Verificar si, bajo régimen aproximadamente estacionario, el perfil $T(x)$ es lineal.</li>
+          <li>Estimar la corriente de calor $\dot Q$ a partir del calentamiento del agua fría una vez retirado el hielo.</li>
+          <li>Determinar la conductividad térmica $k$ del cobre o del aluminio y compararla con un valor de referencia.</li>
+          <li>Identificar fuentes de error sistemático: pérdidas al ambiente, resistencia de contacto, desviaciones del régimen estacionario.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="callout teal">
+      <summary class="callout-head">
+        <span class="icon">→</span>
+        Procedimiento
+        <span class="chev">▾</span>
+      </summary>
+      <div class="callout-body">
+        <p><strong>Parte A · Régimen estacionario.</strong></p>
+        <ol>
+          <li>Instalar la varilla vertical entre los dos recipientes; el de agua con hielo va arriba por seguridad.</li>
+          <li>Calentar el recipiente inferior y esperar a que el sistema alcance un estado aproximadamente estacionario.</li>
+          <li>Medir el diámetro $d$ de la varilla con calibrador y registrarlo en §02.</li>
+          <li>Elegir varias posiciones $x_i$ a lo largo de la varilla y registrar $T(x_i)$ en la tabla del Panel A.</li>
+        </ol>
+        <p><strong>Parte B · Régimen transitorio.</strong></p>
+        <ol>
+          <li>Una vez tomado el perfil, retirar cuidadosamente el hielo del recipiente superior.</li>
+          <li>Pesar el agua fría y el recipiente de aluminio; registrar las masas en §02.</li>
+          <li>Registrar $(t_i, T_i)$ del agua fría con incrementos de aproximadamente $0.1\,$°C, cubriendo en total cerca de $2\,$°C (≈ 20 puntos).</li>
+          <li>El sistema convierte automáticamente $T(t)$ en $Q(t) = (m_{\rm agua}c_{\rm agua} + m_{\rm rec}c_{\rm Al})\,\Delta T$ y ajusta una recta.</li>
+        </ol>
+        <span class="note warn">El intervalo corto en el régimen transitorio (≈ 2 °C) es deliberado: minimiza la desviación respecto al estado estacionario inicial. Si toma datos durante demasiado tiempo, el gradiente $dT/dx$ ya no es el que midió en la Parte A.</span>
+      </div>
+    </details>
+
+    <details class="callout rust">
+      <summary class="callout-head">
+        <span class="icon">∮</span>
+        Modelo físico
+        <span class="chev">▾</span>
+      </summary>
+      <div class="callout-body">
+        <p>La ley de Fourier para conducción unidimensional en una varilla homogénea es:</p>
+        <div class="equation-block">$$\dot Q = -kA\,\dfrac{dT}{dx}$$</div>
+        <p>En régimen estacionario, $\dot Q$ es constante a lo largo de la varilla, por lo que el perfil de temperatura es lineal:</p>
+        <div class="equation-block">$$T(x) \simeq T_0 + m\,x, \qquad m = \dfrac{dT}{dx}$$</div>
+        <p>La corriente de calor $\dot Q$ se estima del calentamiento del agua fría: el calor absorbido por el sistema agua + recipiente es</p>
+        <div class="equation-block">$$Q(t) = (m_{\rm agua}c_{\rm agua} + m_{\rm rec}c_{\rm Al})\,\bigl[T(t) - T_0\bigr]$$</div>
+        <p>cuya pendiente al graficar $Q$ contra $t$ corresponde a $\dot Q$. La conductividad térmica experimental se obtiene combinando ambos ajustes:</p>
+        <div class="equation-block">$$k_{\rm exp} = \dfrac{\dot Q}{A\,\bigl|dT/dx\bigr|}, \qquad A = \pi\!\left(\dfrac{d}{2}\right)^{\!2}$$</div>
+        <span class="note">Convenio de signos: si $x=0$ está en el extremo frío (arriba) y crece hacia el extremo caliente (abajo), entonces $dT/dx > 0$. Si en su montaje $x$ crece en sentido contrario, $dT/dx$ saldrá negativa. Para $k$ se usa siempre $|dT/dx|$.</span>
+      </div>
+    </details>
+  </section>
+
+  <!-- ==================== § 02 ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 02</span>
+      <h2 class="section-title">Parámetros del montaje</h2>
+      <span class="section-aside">Comunes a todos los fluidos</span>
+    </div>
+
+    <!-- CUSTOMIZE: SETUP
+         Setup parameters common to all measurement panels.
+         The 4 fields shown are typical: a primary physical parameter (with uncertainty),
+         a secondary parameter (optional), group/date metadata, and integrants.
+         For other labs:
+         - Replace #cyl-r / #cyl-r-err with the primary geometric/calibration parameter
+           (e.g. wire length, sample area, pendulum length). This parameter is used by
+           computeDerived() in the JS so its id MUST match the reference there.
+         - Replace #cyl-m with any secondary parameter (e.g. ambient temperature, room R).
+           Keep optional unless the physics requires it.
+         - The group/integrants fields are pure metadata — keep as-is across all labs.
+    -->
+    <div class="setup-grid">
+      <div class="field">
+        <label>Material de la varilla</label>
+        <select id="rod-material" style="font-family:var(--mono); font-size:14px; padding:9px 11px; border:1px solid var(--rule); background:var(--paper); border-radius:2px; color:var(--ink);">
+          <option value="Cu">Cobre · k_ref = 400 W/(m·K)</option>
+          <option value="Al">Aluminio · k_ref = 205 W/(m·K)</option>
+        </select>
+      </div>
+      <div class="field" style="grid-column: span 2;">
+        <label>Diámetro de la varilla <span class="hint">(m)</span></label>
+        <div class="pair">
+          <input type="number" id="rod-d" step="0.0001" placeholder="p. ej. 0.0100" value="">
+          <span class="pm">±</span>
+          <input type="number" id="rod-d-err" step="0.00001" placeholder="0.0001" value="0.0001">
+        </div>
+      </div>
+      <div class="field">
+        <label>Masa del agua fría <span class="hint">(kg)</span></label>
+        <input type="number" id="m-water" step="0.001" placeholder="p. ej. 0.200">
+      </div>
+      <div class="field">
+        <label>Masa del recipiente <span class="hint">(kg, Al)</span></label>
+        <input type="number" id="m-rec" step="0.001" placeholder="p. ej. 0.080">
+      </div>
+      <div class="field">
+        <label>$c_{\rm agua}$ <span class="hint">(J/kg·K)</span></label>
+        <input type="number" id="c-water" step="1" value="4186">
+      </div>
+      <div class="field">
+        <label>$c_{\rm Al}$ recipiente <span class="hint">(J/kg·K)</span></label>
+        <input type="number" id="c-rec" step="1" value="900">
+      </div>
+      <div class="field">
+        <label>Grupo / fecha</label>
+        <input type="text" id="meta-group" placeholder="Grupo 03 — fecha">
+      </div>
+      <div class="field">
+        <label>Integrantes</label>
+        <input type="text" id="meta-names" placeholder="Apellido, Nombre · Apellido, Nombre">
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== § 03 ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 03</span>
+      <h2 class="section-title">Datos experimentales y ajuste lineal</h2>
+      <span class="section-aside">Edite las celdas en blanco</span>
+    </div>
+
+    <div class="fluid-panels" id="fluid-panels"></div>
+  </section>
+
+  <!-- ==================== § 04 — final cross-panel result ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 04</span>
+      <h2 class="section-title">Conductividad térmica experimental</h2>
+      <span class="section-aside">Combina ambos ajustes</span>
+    </div>
+
+    <div class="final-results" id="final-results">
+      <h3>
+        <span class="label">Resultado final · Datos del laboratorio</span>
+        $k_{\rm exp} = \dot Q \,/\, (A\,|dT/dx|)$
+      </h3>
+      <p class="lede-mini">
+        Combina la pendiente del Panel A ($dT/dx$) con la del Panel B ($\dot Q$) y
+        el área transversal $A = \pi(d/2)^2$ calculada del diámetro en §02. Si
+        cualquiera de los ajustes está incompleto, este resultado quedará
+        marcado como pendiente.
+      </p>
+      <div class="results">
+        <div class="result-cell">
+          <span class="key">Área transversal <span data-tex-A></span></span>
+          <span class="val" data-final-A>—</span>
+        </div>
+        <div class="result-cell">
+          <span class="key"><span data-tex-dTdx></span> (Panel A)</span>
+          <span class="val" data-final-dTdx>—</span>
+        </div>
+        <div class="result-cell">
+          <span class="key"><span data-tex-Qdot></span> (Panel B)</span>
+          <span class="val" data-final-Qdot>—</span>
+        </div>
+        <div class="result-cell">
+          <span class="key">Conductividad experimental</span>
+          <span class="val" data-final-k>—</span>
+        </div>
+        <div class="result-cell">
+          <span class="key">Material · <span data-tex-kref></span></span>
+          <span class="val" data-final-kref>—</span>
+        </div>
+        <div class="result-cell error-cell">
+          <span class="key">% de error</span>
+          <span class="val" data-final-pct>—</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== § 05 ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 05</span>
+      <h2 class="section-title">Comentarios y observaciones</h2>
+      <span class="section-aside">Cuaderno de campo</span>
+    </div>
+
+    <div class="comments-wrap">
+      <p class="comments-intro">
+        Espacio para anotaciones rápidas durante la práctica: incidencias, dudas,
+        observaciones cualitativas, hipótesis preliminares, ideas para la
+        discusión. Estos apuntes le servirán al momento de redactar el informe.
+      </p>
+      <textarea id="comments" placeholder="Anote aquí lo que vea, lo que dude, lo que no esperaba…"></textarea>
+      <div class="meta">Estos comentarios se incluirán en la exportación</div>
+    </div>
+  </section>
+
+  <!-- ==================== § 06 ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 06</span>
+      <h2 class="section-title">Preguntas de discusión</h2>
+      <span class="section-aside">Para entregar</span>
+    </div>
+
+    <!-- CUSTOMIZE: QUESTIONS -->
+    <div class="questions">
+      <ol>
+        <li>
+          ¿La gráfica $T$ vs $x$ fue aproximadamente lineal? ¿Qué indicaría una desviación clara de la linealidad?
+          <textarea id="q1" rows="3" placeholder="Escriba aquí su respuesta…"></textarea>
+        </li>
+        <li>
+          ¿Qué significado físico tiene la pendiente $dT/dx$ que obtuvo en el Panel A? ¿Y el intercepto?
+          <textarea id="q2" rows="3" placeholder="Escriba aquí su respuesta…"></textarea>
+        </li>
+        <li>
+          ¿Por qué la pendiente de la gráfica $Q$ vs $t$ corresponde a la corriente de calor $\dot Q$? ¿Qué supuestos físicos están detrás de esta interpretación?
+          <textarea id="q3" rows="3" placeholder="Escriba aquí su respuesta…"></textarea>
+        </li>
+        <li>
+          Si <em>subestima</em> la masa del recipiente de aluminio, ¿el valor calculado de $k$ sale mayor o menor que el real? Justifique con la fórmula.
+          <textarea id="q4" rows="3" placeholder="Escriba aquí su respuesta…"></textarea>
+        </li>
+        <li>
+          Si la varilla no está perfectamente aislada y pierde calor al ambiente, ¿esperaría que el valor experimental de $k$ sea mayor o menor que el de referencia? Explique con cuidado: ¿qué cantidad es la que cambia primero, $\dot Q$ medida o $|dT/dx|$?
+          <textarea id="q5" rows="3" placeholder="Escriba aquí su respuesta…"></textarea>
+        </li>
+        <li>
+          ¿Por qué conviene tomar los datos del Panel B en un intervalo pequeño de temperatura, por ejemplo $\sim 2\,$°C? ¿Qué pasaría si tomara datos durante 20 °C?
+          <textarea id="q6" rows="3" placeholder="Escriba aquí su respuesta…"></textarea>
+        </li>
+        <li>
+          Compare sus resultados para cobre y aluminio si ambos montajes están disponibles. ¿La razón $k_{\rm Cu}/k_{\rm Al}$ es consistente con los valores de referencia?
+          <textarea id="q7" rows="3" placeholder="Escriba aquí su respuesta…"></textarea>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ==================== § 07 — Conclusiones ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 07</span>
+      <h2 class="section-title">Conclusiones</h2>
+      <span class="section-aside">Síntesis del informe</span>
+    </div>
+
+    <div class="conclusions-wrap">
+      <ul class="prompts">
+        <li>¿Cuál fue su valor de $k_{\rm exp}$ y cómo se compara con el de referencia? ¿La diferencia es consistente con las incertidumbres propagadas?</li>
+        <li>¿Cuál fue la fuente de error que más impactó el resultado: la pendiente $dT/dx$, la pendiente $\dot Q$, o el área transversal $A$?</li>
+        <li>¿Su resultado apoya el modelo lineal de Fourier para esta varilla? Describa cualquier desviación observada en los residuos del Panel A.</li>
+        <li>¿Hubo alguna observación cualitativa (pérdidas al ambiente, contacto entre la varilla y los recipientes, fluctuaciones de temperatura ambiente) que merezca ser reportada?</li>
+      </ul>
+      <textarea id="conclusions" placeholder="Redacte aquí sus conclusiones (1–3 párrafos). Use estos puntos solo como guía; no es necesario responderlos uno a uno."></textarea>
+      <div class="meta">
+        <span>Estas conclusiones se incluirán en la exportación</span>
+        <span data-conclusions-count>0 palabras</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== § 08 — Referencias / Bibliografía ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">§ 08</span>
+      <h2 class="section-title">Referencias</h2>
+      <span class="section-aside">Bibliografía consultada</span>
+    </div>
+
+    <div class="biblio-wrap">
+      <p class="intro">
+        Cite todas las fuentes utilizadas: libros de texto, artículos, manuales del laboratorio o páginas con datos de referencia.
+        Llene los campos y la cita se formateará automáticamente en estilo <code>APA 7</code>.
+        Use «+ Agregar referencia» para crear más entradas.
+      </p>
+      <div class="biblio-list" id="biblio-list"></div>
+      <div class="biblio-actions">
+        <button class="btn" id="btn-biblio-add">+ Agregar referencia</button>
+        <button class="btn ghost" id="btn-biblio-copy">⎘ Copiar bibliografía</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-actions">
+    <button class="btn primary" id="btn-export">↓ Exportar JSON</button>
+    <button class="btn primary" id="btn-csv">↓ Exportar CSV</button>
+    <button class="btn" id="btn-print">🖨 Imprimir / PDF</button>
+    <button class="btn ghost" id="btn-demo">↻ Cargar ejemplo</button>
+    <button class="btn ghost" id="btn-clear">⌫ Limpiar todo</button>
+  </div>
+
+  <p class="colophon">
+    Plantilla reutilizable · <span>Sergio Bravo Medina</span> · Depto. de Física PUJ
+  </p>
+
+</div>
+
+<!-- ====================================================================== -->
+<script>
+"use strict";
+
+/* ------------------------------------------------------------------
+ * KaTeX helper — re-renders math after dynamic DOM updates
+ * ------------------------------------------------------------------ */
+function renderMath(root) {
+  if (typeof renderMathInElement === 'undefined') return;
+  try {
+    renderMathInElement(root || document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$',  right: '$',  display: false},
+      ],
+      throwOnError: false,
+    });
+  } catch (e) { console.warn('KaTeX render error', e); }
+}
+
+/* ------------------------------------------------------------------
+ * LAB CONFIGURATION
+ *
+ * CUSTOMIZE: LAB_CONFIG
+ *
+ * Each measurement panel:
+ *   key:               unique identifier (used in JSON export, CSS hooks)
+ *   cssClass:          panel accent color — defines a CSS class on the panel.
+ *                      Built-in: water (teal), alcohol (rust), mercury (plum),
+ *                      gold, navy. Add new ones in the CSS block above if needed.
+ *   subtitle:          small caps label above the name
+ *   name:              display name (italic header)
+ *   rho_ref:           reference value of the derived quantity (used for % error)
+ *                      [Rename this field to derived_ref when the lab isn't about density.
+ *                      The existing JS in renderResults() and computeDerived() reads
+ *                      cfg.rho_ref — change those references if you rename.]
+ *   rho_ref_note:      short caption next to the reference value
+ *   x_label_tex:       KaTeX string for the independent variable header
+ *   y_label_tex:       KaTeX string for the dependent variable header
+ *   x_units, y_units:  display units (strings — used in plot axes and result cards)
+ *   x_default_err:     instrument resolution for x (used when the per-row toggle is on)
+ *   y_default_err:     instrument resolution for y
+ *   n_rows:            initial number of rows (typically 11; 0 for simulation panels)
+ *   isSimulation:      true if this panel is a virtual experiment (read-only cells,
+ *                      striped background, "▶ Adquirir datos" button, optional schematic)
+ * ------------------------------------------------------------------ */
+const LAB_CONFIG = {
+  fluids: [
+    {
+      key: 'steady', cssClass: 'steady',
+      subtitle: 'Parte A · Régimen estacionario',
+      name: 'Perfil T(x)',
+      derivedKind: 'dTdx',
+      x_label_tex: 'x',
+      y_label_tex: 'T',
+      x_units: 'm', y_units: '°C',
+      x_default_err: 0.001, y_default_err: 0.1,
+      n_rows: 6,
+      isSimulation: false,
+    },
+    {
+      key: 'transient', cssClass: 'transient',
+      subtitle: 'Parte B · Régimen transitorio',
+      name: 'Calentamiento del agua fría',
+      derivedKind: 'Qdot',
+      // x = t (s), input y = T_water (°C); plotted/regressed y = Q (J)
+      x_label_tex: 't',
+      y_label_tex: 'T_{\\rm agua}',
+      y_plot_label_tex: 'Q',
+      x_units: 's', y_units: '°C', y_plot_units: 'J',
+      x_default_err: 0.2, y_default_err: 0.1,
+      n_rows: 20,
+      isSimulation: false,
+      computeY: true,
+    },
+    {
+      key: 'simrod', cssClass: 'simrod',
+      subtitle: 'Experimento virtual · Cu o Al ideal',
+      name: 'Simulación: ambos regímenes',
+      derivedKind: 'k',
+      x_default_err: 0.001, y_default_err: 0.1,
+      n_rows: 0,
+      isSimulation: true,
+    },
+  ],
+};
+
+/* ------------------------------------------------------------------
+ * STATE
+ *   For each panel: rows + per-panel defaults flag.
+ *   Simulation panel additionally has a 'sim' object with steady_rows
+ *   and transient_rows for its two sub-tables.
+ * ------------------------------------------------------------------ */
+const STATE = {};
+LAB_CONFIG.fluids.forEach(f => {
+  STATE[f.key] = {
+    rows: Array.from({length: f.n_rows}, () => ({x:'', y:'', xerr:'', yerr:''})),
+    useDefaultErrors: true,
+  };
+});
+// Simulation has two sub-tables — pre-allocate empty arrays
+STATE.simrod.steady_rows    = [];
+STATE.simrod.transient_rows = [];
+STATE.simrod.sim_material   = 'Cu';
+
+// Reference values
+const K_REF = { 'Cu': 400, 'Al': 205 };
+const K_REF_NOTE = { 'Cu': 'cobre puro, valor de orden de magnitud',
+                     'Al': 'aluminio, valor de orden de magnitud' };
+
+const $ = (q, root=document) => root.querySelector(q);
+
+function fmt(v, digits=4) {
+  if (v === null || v === undefined || !isFinite(v)) return '—';
+  if (v === 0) return '0';
+  const abs = Math.abs(v);
+  if (abs >= 1e4 || abs < 1e-3) return v.toExponential(digits-1);
+  return Number(v.toPrecision(digits)).toString();
+}
+function fmtUncert(val, err) {
+  if (!isFinite(val)) return '—';
+  if (!isFinite(err) || err === 0) return fmt(val, 4);
+  const errExp = Math.floor(Math.log10(Math.abs(err)));
+  const dec = Math.max(0, -errExp + 1);
+  return `${val.toFixed(dec)} ± ${err.toFixed(dec)}`;
+}
+
+/* ------------------------------------------------------------------
+ * Linear regression: y = a + b x
+ * ------------------------------------------------------------------ */
+function linearFit(points) {
+  const n = points.length;
+  if (n < 2) return null;
+  let sx=0, sy=0, sxx=0, sxy=0;
+  for (const {x,y} of points) { sx+=x; sy+=y; sxx+=x*x; sxy+=x*y; }
+  const denom = n*sxx - sx*sx;
+  if (denom === 0) return null;
+  const b = (n*sxy - sx*sy) / denom;
+  const a = (sy - b*sx) / n;
+  let rss = 0;
+  const residuals = [];
+  for (const {x,y} of points) {
+    const yhat = a + b*x;
+    const r = y - yhat;
+    rss += r*r;
+    residuals.push({x, y, yhat, r});
+  }
+  const yMean = sy/n;
+  let tss = 0;
+  for (const {y} of points) tss += (y - yMean)*(y - yMean);
+  const r2 = tss === 0 ? 1 : 1 - rss/tss;
+  let sa = NaN, sb = NaN;
+  if (n > 2) {
+    const sigma2 = rss / (n - 2);
+    sb = Math.sqrt(sigma2 * n / denom);
+    sa = Math.sqrt(sigma2 * sxx / denom);
+  }
+  return {a, b, sa, sb, r2, n, residuals};
+}
+
+/* ==================================================================
+ * CUSTOMIZE: PHYSICS — Thermal conductivity lab
+ *
+ * The final answer k requires two slopes from two panels:
+ *   Panel A: T(x) -> slope dTdx (°C/m)
+ *   Panel B: Q(t) -> slope Qdot (W = J/s)
+ * plus the cross-section A = pi (d/2)^2 (m^2).
+ *
+ *   k_exp = Qdot / (A * |dTdx|)  in W/(m K)
+ *
+ * Q itself is not directly measured: students enter (t, T_water) and we
+ * compute Q_i = (m_w c_w + m_rec c_rec) (T_i - T_0). The slope of Q vs t
+ * is then independent of T_0 (linear fit slope is invariant under y-shift).
+ *
+ * For error propagation on k:
+ *   k = Qdot / (A |dTdx|)
+ *   sigma_k/|k| = sqrt( (sigma_Qdot/Qdot)^2 + (2 sigma_d/d)^2 + (sigma_dTdx/dTdx)^2 )
+ * (factor of 2 from A = pi (d/2)^2).
+ *
+ * VERIFICATION (run before delivering): see end of file under VERIFY block.
+ * ================================================================== */
+
+// Heat capacity of (water + recipient) — used to convert T_water -> Q
+function heatCapacity() {
+  const m_w  = parseFloat($('#m-water').value);
+  const c_w  = parseFloat($('#c-water').value);
+  const m_r  = parseFloat($('#m-rec').value);
+  const c_r  = parseFloat($('#c-rec').value);
+  if (![m_w, c_w, m_r, c_r].every(v => isFinite(v) && v > 0)) return NaN;
+  return m_w * c_w + m_r * c_r;       // J/K
+}
+
+// Same idea but uses sensible defaults if §02 is empty — so the simulation
+// panel can compute and display Q (and therefore k_exp) without the student
+// having to fill §02 first. Matches the defaults inside runSimulation().
+function simHeatCapacity() {
+  const D = { m_water: 0.200, m_rec: 0.080, c_water: 4186, c_rec: 900 };
+  const mw = parseFloat($('#m-water').value);
+  const cw = parseFloat($('#c-water').value);
+  const mr = parseFloat($('#m-rec').value);
+  const cr = parseFloat($('#c-rec').value);
+  return ((isFinite(mw) && mw > 0) ? mw : D.m_water) * ((isFinite(cw) && cw > 0) ? cw : D.c_water)
+       + ((isFinite(mr) && mr > 0) ? mr : D.m_rec)   * ((isFinite(cr) && cr > 0) ? cr : D.c_rec);
+}
+
+// Cross-sectional area from diameter
+function rodArea() {
+  const d = parseFloat($('#rod-d').value);
+  if (!isFinite(d) || d <= 0) return {A: NaN, A_err: NaN};
+  const d_err = parseFloat($('#rod-d-err').value) || 0;
+  const A = Math.PI * (d/2) ** 2;
+  // sigma_A / A = 2 sigma_d / d
+  const A_err = A * 2 * d_err / d;
+  return {A, A_err};
+}
+
+// Final cross-panel k computation
+function computeK(Qdot, Qdot_err, dTdx, dTdx_err) {
+  const {A, A_err} = rodArea();
+  if (![Qdot, dTdx, A].every(v => isFinite(v))) return {k: NaN, k_err: NaN, A, A_err};
+  if (A === 0 || dTdx === 0) return {k: NaN, k_err: NaN, A, A_err};
+  const k = Qdot / (A * Math.abs(dTdx));
+  const rel = Math.sqrt(
+    Math.pow((Qdot_err  || 0) / Qdot, 2) +
+    Math.pow((A_err     || 0) / A,    2) +
+    Math.pow((dTdx_err  || 0) / dTdx, 2)
+  );
+  const k_err = Math.abs(k) * (isFinite(rel) ? rel : 0);
+  return {k, k_err, A, A_err};
+}
+/* ============= END CUSTOMIZE: PHYSICS ============= */
+
+/* ------------------------------------------------------------------
+ * Build a measurement panel
+ *   For thermal lab we have three kinds:
+ *   - steady   (Panel A): linear panel, plots T vs x
+ *   - transient(Panel B): linear panel, plots Q (computed from T) vs t
+ *   - simrod   (Panel C): simulation with TWO stacked sub-panels +
+ *                         rod schematic + final k computation
+ * ------------------------------------------------------------------ */
+function buildFluidPanel(cfg) {
+  if (cfg.isSimulation) return buildSimulationPanel(cfg);
+  return buildLinearPanel(cfg);
+}
+
+function buildLinearPanel(cfg) {
+  const wrap = document.createElement('article');
+  wrap.className = `fluid-panel ${cfg.cssClass}`;
+  wrap.dataset.fluid = cfg.key;
+
+  // For the transient panel: y is computed from T_water -> show extra info in head
+  const refLine = (cfg.derivedKind === 'dTdx')
+    ? `<div class="ref">
+         <span style="font-family:var(--sans); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-faded);">Pendiente buscada</span>
+         <br><strong style="font-family:var(--mono); font-size:14px;">$dT/dx$</strong>
+         <br><span style="font-size:11px; color:var(--ink-faded);">se usa $|dT/dx|$ en $k$</span>
+       </div>`
+    : `<div class="ref">
+         <span style="font-family:var(--sans); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-faded);">Pendiente buscada</span>
+         <br><strong style="font-family:var(--mono); font-size:14px;">$\\dot Q$</strong>
+         <br><span style="font-size:11px; color:var(--ink-faded);">$Q$ se computa de $T$</span>
+       </div>`;
+
+  // Math strip per panel
+  const mathStrip = (cfg.derivedKind === 'dTdx') ? `
+    <div class="math-strip">
+      <div class="math-row">
+        <span class="math-label">Modelo</span>
+        <span>$T(x) \\simeq T_0 + \\dfrac{dT}{dx}\\,x$</span>
+      </div>
+      <div class="math-row">
+        <span class="math-label">Pendiente</span>
+        <span>$m \\;=\\; \\dfrac{dT}{dx}$ &nbsp; (se usa $|dT/dx|$ al combinar con $\\dot Q$)</span>
+      </div>
+    </div>` : `
+    <div class="math-strip">
+      <div class="math-row">
+        <span class="math-label">Conversión</span>
+        <span>$Q_i \\;=\\; (m_{\\rm agua} c_{\\rm agua} + m_{\\rm rec} c_{\\rm Al})\\,(T_i - T_0)$</span>
+      </div>
+      <div class="math-row">
+        <span class="math-label">Modelo</span>
+        <span>$Q(t) \\;\\simeq\\; \\dot Q\\,t + b$, &nbsp; con $\\dot Q$ = pendiente</span>
+      </div>
+    </div>`;
+
+  // Per-panel "result" cell shows the derived slope quantity
+  const derivedCellLabel = (cfg.derivedKind === 'dTdx') ? '$dT/dx$ (con signo)' : '$\\dot Q$ (corriente de calor)';
+
+  // For transient: extra column showing computed Q value
+  const computedQHead = cfg.computeY ? `
+              <th>
+                <span style="font-family:var(--mono); font-size:13px; font-weight:400;">Q</span>
+                <span class="unit">J</span>
+              </th>` : '';
+
+  wrap.innerHTML = `
+    <div class="panel-head">
+      <h3>
+        <span class="label">${cfg.subtitle}</span>
+        ${cfg.name}
+      </h3>
+      ${refLine}
+    </div>
+
+    <div class="panel-grid">
+      <div class="data-block">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="idx">#</th>
+              <th>
+                <span data-x-label></span>
+                <span class="unit">${cfg.x_units}</span>
+              </th>
+              <th data-xerr-head style="display:none">
+                <span data-xerr-label></span>
+                <span class="unit">${cfg.x_units}</span>
+              </th>
+              <th>
+                <span data-y-label></span>
+                <span class="unit">${cfg.y_units}</span>
+              </th>
+              <th data-yerr-head style="display:none">
+                <span data-yerr-label></span>
+                <span class="unit">${cfg.y_units}</span>
+              </th>
+              ${computedQHead}
+              <th class="act"></th>
+            </tr>
+          </thead>
+          <tbody data-tbody></tbody>
+        </table>
+        <div class="table-actions">
+          <button class="btn" data-add>+ Fila</button>
+          <button class="btn ghost" data-paste>⎘ Pegar</button>
+          <label class="err-toggle">
+            <input type="checkbox" data-default-errs checked>
+            Usar σ por defecto (${cfg.x_default_err} ${cfg.x_units} / ${cfg.y_default_err} ${cfg.y_units})
+          </label>
+          <span style="flex:1"></span>
+          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-faded);" data-counter></span>
+        </div>
+      </div>
+
+      <div class="plot-block">
+        <div class="plot-frame">
+          <svg viewBox="0 0 480 360" preserveAspectRatio="none" data-plot></svg>
+        </div>
+        <div class="plot-frame residual">
+          <svg viewBox="0 0 480 130" preserveAspectRatio="none" data-residuals></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="result-cell">
+        <span class="key">Pendiente <span data-key-m></span></span>
+        <span class="val" data-slope>—</span>
+      </div>
+      <div class="result-cell">
+        <span class="key">Intercepto <span data-key-b></span></span>
+        <span class="val" data-intercept>—</span>
+      </div>
+      <div class="result-cell">
+        <span class="key"><span data-key-r2></span></span>
+        <span class="val" data-r2>—</span>
+      </div>
+      <div class="result-cell">
+        <span class="key"><span data-key-n></span></span>
+        <span class="val" data-n>—</span>
+      </div>
+      <div class="result-cell" style="grid-column: span 2;">
+        <span class="key">${derivedCellLabel}</span>
+        <span class="val" data-derived>—</span>
+      </div>
+    </div>
+
+    ${mathStrip}
+  `;
+  return wrap;
+}
+
+function buildSimulationPanel(cfg) {
+  const wrap = document.createElement('article');
+  wrap.className = `fluid-panel ${cfg.cssClass} is-sim`;
+  wrap.dataset.fluid = cfg.key;
+
+  wrap.innerHTML = `
+    <div class="sim-banner">Simulación · No reemplaza datos de laboratorio</div>
+    <div class="panel-head">
+      <h3>
+        <span class="label">${cfg.subtitle}</span>
+        ${cfg.name}
+      </h3>
+      <div class="ref">
+        <span style="font-family:var(--sans); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-faded);">Material simulado</span>
+        <br><strong style="font-family:var(--mono); font-size:14px;" data-sim-ref-mat>Cu</strong>
+        <br><span style="font-size:11px; color:var(--ink-faded);" data-sim-ref-k>$k_{\\rm ref}=400$ W/(m·K)</span>
+      </div>
+    </div>
+
+    <div class="sim-controls">
+      <div class="field">
+        <label>Material</label>
+        <select data-sim-material style="font-family:var(--mono); font-size:13px; padding:8px 10px; border:1px solid var(--rule); background:var(--paper); border-radius:2px; color:var(--ink); height:38px;">
+          <option value="Cu">Cobre · 400 W/(m·K)</option>
+          <option value="Al">Aluminio · 205 W/(m·K)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Largo de la varilla L (m)</label>
+        <input type="number" data-sim-L value="0.30" min="0.05" max="1.0" step="0.01">
+      </div>
+      <div class="field">
+        <label>$T_{\\rm caliente} - T_{\\rm fría}$ (°C)</label>
+        <input type="number" data-sim-dT value="80" min="10" max="100" step="1">
+      </div>
+      <div class="field">
+        <label>Ruido relativo (%)</label>
+        <input type="number" data-sim-noise value="1.5" min="0" max="10" step="0.1">
+      </div>
+      <button class="acquire" data-sim-go>▶ Adquirir datos</button>
+    </div>
+
+    <div class="sim-schematic" data-schematic>
+      <svg viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg">
+        <!-- cold reservoir on top -->
+        <rect class="reservoir cold" x="50" y="20" width="120" height="44" rx="2"/>
+        <text class="label-text" x="110" y="14" text-anchor="middle">Frío (con hielo)</text>
+        <!-- water + ice in cold reservoir -->
+        <rect class="water-fill" data-cold-water x="54" y="40" width="112" height="22"/>
+        <rect class="ice-cube" data-ice-1 x="60"  y="34" width="14" height="10" rx="1"/>
+        <rect class="ice-cube" data-ice-2 x="100" y="36" width="12" height="10" rx="1"/>
+        <rect class="ice-cube" data-ice-3 x="140" y="34" width="14" height="10" rx="1"/>
+
+        <!-- rod between reservoirs -->
+        <rect class="rod" x="104" y="64" width="12" height="112" rx="2"/>
+        <!-- tick marks along rod -->
+        <line class="rod-bar" x1="104" y1="84"  x2="116" y2="84"/>
+        <line class="rod-bar" x1="104" y1="104" x2="116" y2="104"/>
+        <line class="rod-bar" x1="104" y1="124" x2="116" y2="124"/>
+        <line class="rod-bar" x1="104" y1="144" x2="116" y2="144"/>
+        <line class="rod-bar" x1="104" y1="164" x2="116" y2="164"/>
+        <!-- temperature ticks (right side) -->
+        <line class="temp-tick" x1="118" y1="84"  x2="124" y2="84"/>
+        <text class="temp-label" data-tt-1 x="126" y="87">—</text>
+        <line class="temp-tick" x1="118" y1="124" x2="124" y2="124"/>
+        <text class="temp-label" data-tt-3 x="126" y="127">—</text>
+        <line class="temp-tick" x1="118" y1="164" x2="124" y2="164"/>
+        <text class="temp-label" data-tt-5 x="126" y="167">—</text>
+
+        <!-- heat-flow arrow inside the rod -->
+        <path class="heat-arrow flow" data-heat-arrow d="M 110 80 L 110 168 M 106 162 L 110 168 L 114 162" />
+
+        <!-- hot reservoir at bottom -->
+        <rect class="reservoir hot" x="50" y="176" width="120" height="44" rx="2"/>
+        <rect class="water-fill" data-hot-water x="54" y="190" width="112" height="26" style="fill: rgba(139,46,31,0.35);"/>
+        <text class="label-text" x="110" y="232" text-anchor="middle">Caliente (resistencia)</text>
+
+        <!-- stage label -->
+        <text class="stage-label" data-sim-stage x="14" y="230">Listo</text>
+      </svg>
+      <div class="readout">
+        <span class="step" data-step>En reposo</span>
+        <span class="label">Etapa</span>
+        <span class="value" data-readout-stage>—</span>
+        <span class="label">Lectura actual</span>
+        <span class="value" data-readout-line1>—</span>
+        <span class="value" data-readout-line2 style="font-size:14px;">—</span>
+      </div>
+    </div>
+
+    <div class="sim-stack">
+      <!-- ===== sub-panel: steady T(x) ===== -->
+      <div class="sim-substack">
+        <div class="sim-substack-head">
+          <span>Sub-tabla A · Régimen estacionario</span>
+          <span class="sub-fit" data-sim-steady-fit>esperando datos…</span>
+        </div>
+        <div class="panel-grid">
+          <div class="data-block">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="idx">#</th>
+                  <th><span style="font-family:var(--serif); font-style:italic; font-size:14px;">x</span><span class="unit">m</span></th>
+                  <th><span style="font-family:var(--serif); font-style:italic; font-size:14px;">T</span><span class="unit">°C</span></th>
+                </tr>
+              </thead>
+              <tbody data-sim-steady-tbody></tbody>
+            </table>
+          </div>
+          <div class="plot-block">
+            <div class="plot-frame">
+              <svg viewBox="0 0 480 280" preserveAspectRatio="none" data-sim-steady-plot></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ===== sub-panel: transient Q(t) ===== -->
+      <div class="sim-substack">
+        <div class="sim-substack-head">
+          <span>Sub-tabla B · Régimen transitorio</span>
+          <span class="sub-fit" data-sim-transient-fit>esperando datos…</span>
+        </div>
+        <div class="panel-grid">
+          <div class="data-block">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="idx">#</th>
+                  <th><span style="font-family:var(--serif); font-style:italic; font-size:14px;">t</span><span class="unit">s</span></th>
+                  <th><span style="font-family:var(--serif); font-style:italic; font-size:14px;">T<sub>agua</sub></span><span class="unit">°C</span></th>
+                  <th><span style="font-family:var(--mono); font-size:13px; font-weight:400;">Q</span><span class="unit">J</span></th>
+                </tr>
+              </thead>
+              <tbody data-sim-transient-tbody></tbody>
+            </table>
+          </div>
+          <div class="plot-block">
+            <div class="plot-frame">
+              <svg viewBox="0 0 480 280" preserveAspectRatio="none" data-sim-transient-plot></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="result-cell">
+        <span class="key">$|dT/dx|$ (sim)</span>
+        <span class="val" data-sim-dTdx>—</span>
+      </div>
+      <div class="result-cell">
+        <span class="key">$\\dot Q$ (sim)</span>
+        <span class="val" data-sim-Qdot>—</span>
+      </div>
+      <div class="result-cell">
+        <span class="key">$k_{\\rm exp}$ (sim)</span>
+        <span class="val" data-sim-k>—</span>
+      </div>
+      <div class="result-cell error-cell">
+        <span class="key">% de error vs $k_{\\rm ref}$</span>
+        <span class="val" data-sim-pct>—</span>
+      </div>
+    </div>
+
+    <div class="math-strip">
+      <div class="math-row">
+        <span class="math-label">Modelo ideal</span>
+        <span>$T(x) = T_c + (T_h-T_c)\\,x/L$, &nbsp; $\\dot Q = kA(T_h-T_c)/L$</span>
+      </div>
+      <div class="math-row">
+        <span class="math-label">Recuperación</span>
+        <span>El ajuste sobre datos ruidosos debe regresar a $k_{\\rm ref}$ del material elegido.</span>
+      </div>
+    </div>
+  `;
+  return wrap;
+}
+
+/* ------------------------------------------------------------------
+ * Render KaTeX into specific placeholders (avoids dollar-delimiter parsing)
+ * ------------------------------------------------------------------ */
+function renderPanelMath(panel, cfg) {
+  if (cfg.isSimulation) {
+    // simulation panel uses inline $..$ throughout — just renderMath the whole thing
+    renderMath(panel);
+    return;
+  }
+  // For transient panel: yerr label uses T (since input is T_water, even though plot is Q)
+  const yerrTex = (cfg.y_label_tex || '').replace(/\\rm/g, '\\mathrm');
+  const targets = [
+    ['[data-x-label]',     cfg.x_label_tex],
+    ['[data-y-label]',     cfg.y_label_tex],
+    ['[data-xerr-label]',  `\\sigma_{${cfg.x_label_tex}}`],
+    ['[data-yerr-label]',  `\\sigma_{${yerrTex}}`],
+    ['[data-key-m]',       'm'],
+    ['[data-key-b]',       'b'],
+    ['[data-key-r2]',      'r^{2}'],
+    ['[data-key-n]',       'N'],
+  ];
+  for (const [sel, tex] of targets) {
+    const el = panel.querySelector(sel);
+    if (el && typeof katex !== 'undefined') {
+      el.innerHTML = '';
+      try { katex.render(tex, el, {throwOnError: false}); }
+      catch (e) { el.textContent = tex; }
+    }
+  }
+  renderMath(panel);
+}
+
+/* ------------------------------------------------------------------
+ * Table render
+ * ------------------------------------------------------------------ */
+function renderRows(panel, cfg) {
+  if (cfg.isSimulation) return; // sim panel uses dedicated render
+  const tbody = $('[data-tbody]', panel);
+  const rows = STATE[cfg.key].rows;
+  const useDefaults = STATE[cfg.key].useDefaultErrors;
+  $('[data-xerr-head]', panel).style.display = useDefaults ? 'none' : '';
+  $('[data-yerr-head]', panel).style.display = useDefaults ? 'none' : '';
+
+  // compute Q for the transient panel
+  const C = cfg.computeY ? heatCapacity() : NaN;
+  // T0 is the first non-empty T value
+  let T0 = NaN;
+  if (cfg.computeY) {
+    for (const r of rows) {
+      const v = parseFloat(r.y);
+      if (isFinite(v)) { T0 = v; break; }
+    }
+  }
+
+  tbody.innerHTML = '';
+  // Number of columns: idx + x + (xerr) + y + (yerr) + (Q if transient) + act
+  const ncols = 4 + (useDefaults ? 0 : 2) + (cfg.computeY ? 1 : 0);
+
+  if (rows.length === 0) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td colspan="${ncols}" style="padding:18px; text-align:center; font-family:var(--serif); font-style:italic; color:var(--ink-faded);">
+      No hay datos. Use «+ Fila» para empezar.
+    </td>`;
+    tbody.appendChild(tr);
+  } else {
+    rows.forEach((row, i) => {
+      const tr = document.createElement('tr');
+      const xerrCol = useDefaults ? '' : `<td><input type="number" step="any" class="err" data-xerr data-row="${i}" placeholder="${cfg.x_default_err}" value="${row.xerr ?? ''}"></td>`;
+      const yerrCol = useDefaults ? '' : `<td><input type="number" step="any" class="err" data-yerr data-row="${i}" placeholder="${cfg.y_default_err}" value="${row.yerr ?? ''}"></td>`;
+      const delBtn = `<button class="row-del" data-del="${i}" title="Eliminar fila">×</button>`;
+
+      // Computed Q column (read-only) for transient panel
+      let qCell = '';
+      if (cfg.computeY) {
+        const T_i = parseFloat(row.y);
+        let qDisp = '—';
+        if (isFinite(T_i) && isFinite(T0) && isFinite(C)) {
+          const Q_i = C * (T_i - T0);
+          qDisp = Q_i.toFixed(1);
+        }
+        qCell = `<td style="text-align:right; padding-right:6px; font-family:var(--mono); font-size:12.5px; color:var(--ink-soft); background:var(--paper-soft);">${qDisp}</td>`;
+      }
+
+      tr.innerHTML = `
+        <td class="idx">${i+1}</td>
+        <td><input type="number" step="any" data-x data-row="${i}" placeholder="—" value="${row.x ?? ''}"></td>
+        ${xerrCol}
+        <td><input type="number" step="any" data-y data-row="${i}" placeholder="—" value="${row.y ?? ''}"></td>
+        ${yerrCol}
+        ${qCell}
+        <td class="act">${delBtn}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+  updateCounter(panel, cfg);
+}
+
+function updateCounter(panel, cfg) {
+  if (cfg.isSimulation) return;
+  const valid = getValidPoints(cfg.key).length;
+  const total = STATE[cfg.key].rows.length;
+  const counter = $('[data-counter]', panel);
+  if (counter) counter.textContent = total > 0 ? `${valid}/${total} pares válidos` : '';
+}
+
+function getValidPoints(key) {
+  const cfg = LAB_CONFIG.fluids.find(f => f.key === key);
+  const useDefaults = STATE[key].useDefaultErrors;
+  const C = cfg.computeY ? heatCapacity() : NaN;
+  // For transient panel, find the first non-empty T to use as T0
+  let T0 = NaN;
+  if (cfg.computeY) {
+    for (const r of STATE[key].rows) {
+      const v = parseFloat(r.y);
+      if (isFinite(v)) { T0 = v; break; }
+    }
+  }
+  return STATE[key].rows
+    .map(r => {
+      const x = parseFloat(r.x);
+      const T = parseFloat(r.y);
+      const xerr = useDefaults ? cfg.x_default_err : (parseFloat(r.xerr) || cfg.x_default_err);
+      // For transient: if errors are used, propagate sigma_T -> sigma_Q via Q = C*(T - T0)
+      let yerr = useDefaults ? cfg.y_default_err : (parseFloat(r.yerr) || cfg.y_default_err);
+      let y = T;
+      if (cfg.computeY) {
+        if (!isFinite(C) || !isFinite(T0)) {
+          // can't compute Q yet — return invalid point
+          return {x, y: NaN, xerr, yerr};
+        }
+        y = C * (T - T0);
+        // Propagate uncertainty: sigma_Q = C * sigma_T (treating C as exact for plotting)
+        yerr = C * yerr;
+      }
+      return {x, y, xerr, yerr};
+    })
+    .filter(p => isFinite(p.x) && isFinite(p.y));
+}
+
+/* ------------------------------------------------------------------
+ * Plot render
+ * ------------------------------------------------------------------ */
+function renderPlot(panel, cfg) {
+  if (cfg.isSimulation) return null;  // sim panel has its own sub-plots
+  const points = getValidPoints(cfg.key);
+  const svg = $('[data-plot]', panel);
+  const resSvg = $('[data-residuals]', panel);
+  svg.innerHTML = '';
+  resSvg.innerHTML = '';
+
+  const W = 480, H = 360;
+  const margin = {l: 56, r: 18, t: 16, b: 50};
+  const innerW = W - margin.l - margin.r;
+  const innerH = H - margin.t - margin.b;
+
+  if (points.length < 2) {
+    svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle"
+      style="font-size:13px; font-style:italic; fill: var(--ink-faded); font-family: var(--serif);">
+      Ingrese al menos 2 pares de datos
+    </text>`;
+    return null;
+  }
+
+  const xs = points.map(p => p.x);
+  const ys = points.map(p => p.y);
+  let xMin = Math.min(...xs), xMax = Math.max(...xs);
+  let yMin = Math.min(...ys), yMax = Math.max(...ys);
+  const xErrMax = Math.max(...points.map(p => p.xerr));
+  const yErrMax = Math.max(...points.map(p => p.yerr));
+  const xPad = Math.max((xMax - xMin) * 0.08, xErrMax * 1.5) || 1;
+  const yPad = Math.max((yMax - yMin) * 0.08, yErrMax * 1.5) || 1;
+  xMin -= xPad; xMax += xPad;
+  yMin -= yPad; yMax += yPad;
+
+  const X = x => margin.l + (x - xMin) / (xMax - xMin) * innerW;
+  const Y = y => margin.t + innerH - (y - yMin) / (yMax - yMin) * innerH;
+
+  function niceTicks(min, max, n=5) {
+    const range = max - min;
+    const step0 = range / (n-1);
+    const mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    const norm = step0 / mag;
+    let step;
+    if      (norm < 1.5) step = 1*mag;
+    else if (norm < 3)   step = 2*mag;
+    else if (norm < 7)   step = 5*mag;
+    else                 step = 10*mag;
+    const start = Math.ceil(min/step) * step;
+    const ticks = [];
+    for (let v = start; v <= max + step*0.001; v += step) ticks.push(v);
+    return ticks;
+  }
+  const xTicks = niceTicks(xMin, xMax);
+  const yTicks = niceTicks(yMin, yMax);
+
+  let s = '';
+  for (const t of xTicks) s += `<line class="grid-line" x1="${X(t)}" y1="${margin.t}" x2="${X(t)}" y2="${margin.t+innerH}"/>`;
+  for (const t of yTicks) s += `<line class="grid-line" x1="${margin.l}" y1="${Y(t)}" x2="${margin.l+innerW}" y2="${Y(t)}"/>`;
+  s += `<line class="axis-line" x1="${margin.l}" y1="${margin.t+innerH}" x2="${margin.l+innerW}" y2="${margin.t+innerH}"/>`;
+  s += `<line class="axis-line" x1="${margin.l}" y1="${margin.t}" x2="${margin.l}" y2="${margin.t+innerH}"/>`;
+  for (const t of xTicks) s += `<text class="tick-label" x="${X(t)}" y="${margin.t+innerH+14}" text-anchor="middle">${fmt(t,3)}</text>`;
+  for (const t of yTicks) s += `<text class="tick-label" x="${margin.l-6}" y="${Y(t)+3}" text-anchor="end">${fmt(t,3)}</text>`;
+  // Axis titles — pick simple labels per panel since SVG can't render KaTeX
+  const xAxisLabel = (cfg.derivedKind === 'dTdx') ? `x (${cfg.x_units})`
+                    : (cfg.derivedKind === 'Qdot') ? `t (${cfg.x_units})`
+                    : `${cfg.x_label_tex} (${cfg.x_units})`;
+  const yAxisLabel = (cfg.derivedKind === 'dTdx') ? `T (${cfg.y_units})`
+                    : (cfg.derivedKind === 'Qdot') ? `Q (J)`
+                    : `${cfg.y_label_tex} (${cfg.y_units})`;
+  s += `<text class="axis-title italic" x="${margin.l+innerW/2}" y="${H-12}" text-anchor="middle">${xAxisLabel}</text>`;
+  s += `<text class="axis-title italic" x="${15}" y="${margin.t+innerH/2}" text-anchor="middle" transform="rotate(-90 15 ${margin.t+innerH/2})">${yAxisLabel}</text>`;
+
+  const fit = linearFit(points);
+  if (fit) {
+    const x1 = xMin, x2 = xMax;
+    const y1 = fit.a + fit.b*x1;
+    const y2 = fit.a + fit.b*x2;
+    s += `<line class="fit-line" x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}"/>`;
+  }
+
+  for (const p of points) {
+    const cx = X(p.x), cy = Y(p.y);
+    if (p.xerr > 0) {
+      const xL = X(p.x - p.xerr), xR = X(p.x + p.xerr);
+      s += `<line class="errbar" x1="${xL}" y1="${cy}" x2="${xR}" y2="${cy}"/>`;
+      s += `<line class="errbar" x1="${xL}" y1="${cy-3}" x2="${xL}" y2="${cy+3}"/>`;
+      s += `<line class="errbar" x1="${xR}" y1="${cy-3}" x2="${xR}" y2="${cy+3}"/>`;
+    }
+    if (p.yerr > 0) {
+      const yU = Y(p.y + p.yerr), yD = Y(p.y - p.yerr);
+      s += `<line class="errbar" x1="${cx}" y1="${yU}" x2="${cx}" y2="${yD}"/>`;
+      s += `<line class="errbar" x1="${cx-3}" y1="${yU}" x2="${cx+3}" y2="${yU}"/>`;
+      s += `<line class="errbar" x1="${cx-3}" y1="${yD}" x2="${cx+3}" y2="${yD}"/>`;
+    }
+  }
+  for (const p of points) s += `<circle class="data-point" cx="${X(p.x)}" cy="${Y(p.y)}" r="4"/>`;
+  svg.innerHTML = s;
+
+  if (fit) {
+    const rW = 480, rH = 130;
+    const rMargin = {l: 56, r: 18, t: 12, b: 28};
+    const rInnerW = rW - rMargin.l - rMargin.r;
+    const rInnerH = rH - rMargin.t - rMargin.b;
+    let rMax = 0;
+    for (const r of fit.residuals) rMax = Math.max(rMax, Math.abs(r.r));
+    rMax = rMax * 1.2 || 1;
+    const RX = x => rMargin.l + (x - xMin) / (xMax - xMin) * rInnerW;
+    const RY = r => rMargin.t + rInnerH/2 - (r/rMax) * (rInnerH/2);
+    let rs = '';
+    rs += `<line class="axis-line" x1="${rMargin.l}" y1="${rMargin.t+rInnerH}" x2="${rMargin.l+rInnerW}" y2="${rMargin.t+rInnerH}"/>`;
+    rs += `<line class="axis-line" x1="${rMargin.l}" y1="${rMargin.t}" x2="${rMargin.l}" y2="${rMargin.t+rInnerH}"/>`;
+    rs += `<line class="residual-zero" x1="${rMargin.l}" y1="${rMargin.t+rInnerH/2}" x2="${rMargin.l+rInnerW}" y2="${rMargin.t+rInnerH/2}"/>`;
+    for (const r of fit.residuals) {
+      rs += `<line class="residual-bar" x1="${RX(r.x)}" y1="${rMargin.t+rInnerH/2}" x2="${RX(r.x)}" y2="${RY(r.r)}"/>`;
+      rs += `<circle class="data-point" cx="${RX(r.x)}" cy="${RY(r.r)}" r="3"/>`;
+    }
+    rs += `<text class="tick-label" x="${rMargin.l-6}" y="${rMargin.t+8}" text-anchor="end">+${fmt(rMax,2)}</text>`;
+    rs += `<text class="tick-label" x="${rMargin.l-6}" y="${rMargin.t+rInnerH+1}" text-anchor="end">${fmt(-rMax,2)}</text>`;
+    rs += `<text class="tick-label" x="${rMargin.l-6}" y="${rMargin.t+rInnerH/2+3}" text-anchor="end">0</text>`;
+    rs += `<text class="axis-title" x="${rMargin.l+rInnerW/2}" y="${rH-8}" text-anchor="middle">residuos</text>`;
+    resSvg.innerHTML = rs;
+  }
+  return fit;
+}
+
+/* ------------------------------------------------------------------
+ * Results card (per-panel)
+ *   For Panel A (steady): shows dT/dx as derived quantity
+ *   For Panel B (transient): shows Qdot as derived quantity
+ *   For sim panel: handled separately via renderSimResults
+ * ------------------------------------------------------------------ */
+function renderResults(panel, cfg, fit) {
+  if (cfg.isSimulation) return; // sim panel has its own results renderer
+  const slopeEl   = $('[data-slope]', panel);
+  const interEl   = $('[data-intercept]', panel);
+  const r2El      = $('[data-r2]', panel);
+  const nEl       = $('[data-n]', panel);
+  const derivedEl = $('[data-derived]', panel);
+
+  if (!fit) {
+    [slopeEl, interEl, r2El, nEl, derivedEl].forEach(e => {
+      if (e) e.innerHTML = '<span class="pending">—</span>';
+    });
+    return;
+  }
+
+  // Slope and intercept units depend on what's actually plotted
+  const ySlopeUnit = (cfg.derivedKind === 'Qdot') ? 'J' : cfg.y_units;
+  slopeEl.innerHTML = `${fmtUncert(fit.b, fit.sb)} <span class="unit">${ySlopeUnit}/${cfg.x_units}</span>`;
+  interEl.innerHTML = `${fmtUncert(fit.a, fit.sa)} <span class="unit">${ySlopeUnit}</span>`;
+  r2El.textContent = fit.r2.toFixed(4);
+  nEl.textContent  = fit.n;
+
+  // Per-panel derived
+  if (cfg.derivedKind === 'dTdx') {
+    // Convention: x = 0 at the cold end (top), x = L at the hot end (bottom).
+    // T grows with x, so dT/dx > 0 is the expected sign.
+    // For k we always use |dT/dx|, but warn if the slope comes out negative
+    // (likely the student inverted the x convention).
+    derivedEl.innerHTML = `${fmtUncert(fit.b, fit.sb)} <span class="unit">°C/m</span>`;
+    if (fit.b < 0) {
+      derivedEl.innerHTML += ` <span style="color:var(--bad);font-style:italic;font-size:11px;font-family:var(--sans);text-transform:uppercase;letter-spacing:0.08em;">⚠ revisar el sentido de x</span>`;
+    }
+  } else if (cfg.derivedKind === 'Qdot') {
+    // Qdot is the slope of Q vs t in W (= J/s)
+    derivedEl.innerHTML = `${fmtUncert(fit.b, fit.sb)} <span class="unit">W</span>`;
+    if (fit.b < 0) {
+      derivedEl.innerHTML += ` <span style="color:var(--bad);font-style:italic;font-size:11px;font-family:var(--sans);text-transform:uppercase;letter-spacing:0.08em;">⚠ Q debe crecer con t</span>`;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Final cross-panel k computation card (§ 04)
+ * ------------------------------------------------------------------ */
+function renderFinalResults() {
+  const aEl    = $('[data-final-A]');
+  const dTdxEl = $('[data-final-dTdx]');
+  const QdotEl = $('[data-final-Qdot]');
+  const kEl    = $('[data-final-k]');
+  const krefEl = $('[data-final-kref]');
+  const pctEl  = $('[data-final-pct]');
+
+  // Steady panel fit
+  const ptsA = getValidPoints('steady');
+  const fitA = linearFit(ptsA);
+  // Transient panel fit
+  const ptsB = getValidPoints('transient');
+  const fitB = linearFit(ptsB);
+
+  const {A, A_err} = rodArea();
+  const material = $('#rod-material').value || 'Cu';
+  const k_ref = K_REF[material];
+
+  krefEl.innerHTML = `<strong>${k_ref}</strong> <span class="unit">W/(m·K) (${material})</span>`;
+
+  if (isFinite(A)) {
+    aEl.innerHTML = `${A.toExponential(3)} <span class="unit">m²</span>`;
+  } else {
+    aEl.innerHTML = `<span class="pending">requiere d</span>`;
+  }
+
+  if (fitA && isFinite(fitA.b)) {
+    dTdxEl.innerHTML = `${fmtUncert(fitA.b, fitA.sb)} <span class="unit">°C/m</span>`;
+  } else {
+    dTdxEl.innerHTML = `<span class="pending">faltan datos</span>`;
+  }
+
+  if (fitB && isFinite(fitB.b)) {
+    QdotEl.innerHTML = `${fmtUncert(fitB.b, fitB.sb)} <span class="unit">W</span>`;
+  } else {
+    QdotEl.innerHTML = `<span class="pending">faltan datos</span>`;
+  }
+
+  if (!fitA || !fitB || !isFinite(A)) {
+    kEl.innerHTML = `<span class="pending">—</span>`;
+    pctEl.innerHTML = `<span class="pending">—</span>`;
+    pctEl.classList.remove('good','warn','bad');
+    return;
+  }
+
+  const {k, k_err} = computeK(fitB.b, fitB.sb, fitA.b, fitA.sb);
+  if (!isFinite(k)) {
+    kEl.innerHTML = `<span class="pending">—</span>`;
+    pctEl.innerHTML = `<span class="pending">—</span>`;
+    return;
+  }
+  kEl.innerHTML = `${fmtUncert(k, k_err)} <span class="unit">W/(m·K)</span>`;
+  const pct = 100 * (k - k_ref) / k_ref;
+  const absPct = Math.abs(pct);
+  pctEl.innerHTML = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)} <span class="unit">%</span>`;
+  pctEl.classList.remove('good','warn','bad');
+  if (absPct < 5)        pctEl.classList.add('good');
+  else if (absPct < 15)  pctEl.classList.add('warn');
+  else                   pctEl.classList.add('bad');
+}
+
+/* ------------------------------------------------------------------
+ * Refresh
+ * ------------------------------------------------------------------ */
+function refreshPanel(cfg) {
+  const panel = document.querySelector(`.fluid-panel[data-fluid="${cfg.key}"]`);
+  if (!panel) return;
+  if (cfg.isSimulation) {
+    refreshSimPanel(cfg, panel);
+    return;
+  }
+  updateCounter(panel, cfg);
+  const fit = renderPlot(panel, cfg);
+  renderResults(panel, cfg, fit);
+}
+
+function refreshAll() {
+  LAB_CONFIG.fluids.forEach(refreshPanel);
+  renderFinalResults();
+}
+
+/* ------------------------------------------------------------------
+ * Thermal-rod simulation — animated
+ *
+ *   Stage 1 ("Régimen estacionario"): rod settles into a linear T(x)
+ *     profile from T_c (cold, top) to T_h (hot, bottom). Steady
+ *     measurements at several positions x_i are written to the steady
+ *     sub-table. The heat-flow arrow inside the rod pulses to indicate
+ *     active conduction.
+ *
+ *   Stage 2 ("Régimen transitorio"): ice cubes fade out, then T_water
+ *     starts climbing linearly with rate Qdot/(m_w c_w + m_rec c_Al).
+ *     Time-temperature pairs are written to the transient sub-table.
+ *
+ * The whole sequence uses the user-set k_ref (Cu or Al), L, and dT,
+ * plus the m/c values from §02 to compute Qdot. After the run, the
+ * panel computes its own k_exp from a fit on each sub-table — the
+ * recovery should match k_ref to within the noise level set by the user.
+ * ------------------------------------------------------------------ */
+function runSimulation(cfg, panel) {
+  // The simulation is meant to be self-contained — it should run even if the
+  // user hasn't filled in §02 yet. We read §02 if available, otherwise fall
+  // back to sensible defaults so a student can press "Adquirir datos" right
+  // after page load and see something happen.
+  const SIM_DEFAULTS = {
+    d: 0.0100,        // 1 cm rod
+    m_water: 0.200,   // 200 g cold water
+    m_rec:   0.080,   // 80 g Al recipient
+    c_water: 4186,
+    c_rec:   900,
+  };
+  const d_user  = parseFloat($('#rod-d').value);
+  const d_sim   = (isFinite(d_user) && d_user > 0) ? d_user : SIM_DEFAULTS.d;
+  const A       = Math.PI * (d_sim / 2) ** 2;
+
+  const mw = parseFloat($('#m-water').value);
+  const cw = parseFloat($('#c-water').value);
+  const mr = parseFloat($('#m-rec').value);
+  const cr = parseFloat($('#c-rec').value);
+  const C  = ((isFinite(mw) && mw > 0) ? mw : SIM_DEFAULTS.m_water) * ((isFinite(cw) && cw > 0) ? cw : SIM_DEFAULTS.c_water)
+           + ((isFinite(mr) && mr > 0) ? mr : SIM_DEFAULTS.m_rec)   * ((isFinite(cr) && cr > 0) ? cr : SIM_DEFAULTS.c_rec);
+
+  const material = $('[data-sim-material]', panel).value;
+  const k_ref = K_REF[material];
+  const L  = parseFloat($('[data-sim-L]', panel).value)   || 0.30;
+  const dT = parseFloat($('[data-sim-dT]', panel).value)  || 80;
+  const noisePct = Math.max(0, parseFloat($('[data-sim-noise]', panel).value) || 0);
+
+  // Derived "true" values for the simulation
+  const Qdot_true = k_ref * A * dT / L;          // W
+  const dTdx_true = dT / L;                       // °C/m  (positive: T grows from cold (x=0) to hot (x=L))
+  const T_c = 0;                                  // cold end (ice water)
+  const T_h = T_c + dT;                           // hot end
+
+  // Persist material to STATE so other refreshes know
+  STATE.simrod.sim_material = material;
+  $('[data-sim-ref-mat]', panel).textContent = material;
+  $('[data-sim-ref-k]', panel).innerHTML = `$k_{\\rm ref}=${k_ref}$ W/(m·K)`;
+  renderMath(panel.querySelector('[data-sim-ref-k]'));
+
+  // Box-Muller Gaussian
+  const gauss = () => {
+    let u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v);
+  };
+
+  // Stage 1: steady — pick 6 evenly-spaced positions along L
+  const Nsteady = 6;
+  const steadyRows = [];
+  for (let i = 0; i < Nsteady; i++) {
+    const x = (L) * i / (Nsteady - 1);
+    const T_true = T_c + dTdx_true * x;
+    const T_meas = T_true + gauss() * (noisePct/100) * Math.max(1, Math.abs(dT));
+    const x_meas = x + gauss() * 0.001; // ~1 mm noise on x
+    steadyRows.push({x: x_meas, T: T_meas, x_true: x, T_true});
+  }
+
+  // Stage 2: transient — pick 20 time points such that water rises ~2°C total
+  const Ntrans = 20;
+  const dT_total = 2.0;
+  const totalTime = dT_total * C / Qdot_true; // s
+  const transRows = [];
+  const T_water_0 = 0; // start at 0 °C (water+ice equilibrium just before ice removed)
+  for (let i = 0; i < Ntrans; i++) {
+    const t = totalTime * i / (Ntrans - 1);
+    const T_true = T_water_0 + Qdot_true * t / C;
+    const T_meas = T_true + gauss() * (noisePct/100) * dT_total;
+    const t_meas = t + gauss() * 0.2;
+    transRows.push({t: Math.max(0, t_meas), T: T_meas, t_true: t, T_true});
+  }
+
+  // Lock the button
+  const btn = $('[data-sim-go]', panel);
+  btn.disabled = true;
+  const oldText = btn.textContent;
+  btn.textContent = '◌ Simulando…';
+
+  // Schematic elements
+  const sch = $('[data-schematic]', panel);
+  const stepEl       = $('[data-step]',        sch);
+  const stageEl      = $('[data-readout-stage]', sch);
+  const line1El      = $('[data-readout-line1]', sch);
+  const line2El      = $('[data-readout-line2]', sch);
+  const stageLabelSvg = $('[data-sim-stage]',  sch);
+  const ice1 = $('[data-ice-1]', sch);
+  const ice2 = $('[data-ice-2]', sch);
+  const ice3 = $('[data-ice-3]', sch);
+  const heatArrow = $('[data-heat-arrow]', sch);
+  const tT1 = $('[data-tt-1]', sch); // top tick label (cold end ~ x=0)
+  const tT3 = $('[data-tt-3]', sch); // mid
+  const tT5 = $('[data-tt-5]', sch); // bottom (hot end ~ x=L)
+  const coldWater = $('[data-cold-water]', sch);
+
+  // Reset visuals
+  ice1.style.opacity = '1';
+  ice2.style.opacity = '1';
+  ice3.style.opacity = '1';
+  coldWater.setAttribute('y', 40);
+  coldWater.setAttribute('height', 22);
+  coldWater.style.fill = 'rgba(26,91,107,0.35)';
+  heatArrow.classList.add('flow');
+
+  const stepDelay = 120;   // ms per measurement (was 260) — faster animation
+
+  // ---- Stage 1: steady-state acquisition ----
+  function startStage1() {
+    stepEl.textContent = 'Etapa 1 · Régimen estacionario';
+    stageEl.textContent = 'Estacionario';
+    stageLabelSvg.textContent = 'Estacionario';
+
+    let i = 0;
+    function tickSteady() {
+      if (i >= steadyRows.length) { startStage2(); return; }
+      const r = steadyRows[i];
+      // Update temperature ticks: show three points along the rod
+      // top (i=0, x≈0, T≈T_c), mid (i=2, x≈L/2, T≈T_c+dT/2), bottom (i=Nsteady-1, x≈L, T≈T_h)
+      if (i === 0 && tT1) tT1.textContent = `${r.T.toFixed(1)} °C`;
+      else if (i === Math.floor(Nsteady/2) && tT3) tT3.textContent = `${r.T.toFixed(1)} °C`;
+      else if (i === Nsteady - 1 && tT5) tT5.textContent = `${r.T.toFixed(1)} °C`;
+
+      line1El.innerHTML = `<span style="font-size:13px;">x</span> = ${r.x.toFixed(3)} m`;
+      line2El.innerHTML = `<span style="font-size:13px;">T</span> = ${r.T.toFixed(2)} °C`;
+      // Push this row to STATE.simrod.steady_rows
+      STATE.simrod.steady_rows.push({x: r.x, T: r.T});
+      // Update sub-tables and sub-plots progressively
+      renderSimSubtables(panel);
+      renderSimSubplots(panel);
+      i++;
+      setTimeout(tickSteady, stepDelay);
+    }
+    // Reset steady_rows before starting
+    STATE.simrod.steady_rows = [];
+    tickSteady();
+  }
+
+  // ---- Stage 2: ice removed, water heats up ----
+  function startStage2() {
+    stepEl.textContent = 'Etapa 2 · Hielo retirado, agua calentándose';
+    stageEl.textContent = 'Transitorio';
+    stageLabelSvg.textContent = 'Transitorio';
+
+    // Fade out ice cubes
+    ice1.style.opacity = '0';
+    ice2.style.opacity = '0';
+    ice3.style.opacity = '0';
+
+    let i = 0;
+    function tickTrans() {
+      if (i >= transRows.length) { finalize(); return; }
+      const r = transRows[i];
+      // Color of cold water shifts subtly toward warm as it heats
+      const frac = i / Math.max(1, transRows.length - 1);
+      const blue = 91 - Math.round(35 * frac);
+      const red  = 26 + Math.round(40 * frac);
+      coldWater.style.fill = `rgba(${red},${blue},107,0.45)`;
+      line1El.innerHTML = `<span style="font-size:13px;">t</span> = ${r.t.toFixed(2)} s`;
+      line2El.innerHTML = `<span style="font-size:13px;">T<sub>agua</sub></span> = ${r.T.toFixed(3)} °C`;
+      STATE.simrod.transient_rows.push({t: r.t, T: r.T});
+      renderSimSubtables(panel);
+      renderSimSubplots(panel);
+      i++;
+      setTimeout(tickTrans, 60);  // transient ticks fast (60 ms) — was 180 ms
+    }
+    STATE.simrod.transient_rows = [];
+    tickTrans();
+  }
+
+  function finalize() {
+    stepEl.textContent = `✓ Simulación completa (${Nsteady}+${Ntrans} mediciones)`;
+    btn.disabled = false;
+    btn.textContent = oldText;
+    refreshSimPanel(cfg, panel);
+  }
+
+  startStage1();
+}
+
+/* ------------------------------------------------------------------
+ * Render sub-tables and sub-plots inside the simulation panel
+ * ------------------------------------------------------------------ */
+function renderSimSubtables(panel) {
+  const sBody = $('[data-sim-steady-tbody]', panel);
+  const tBody = $('[data-sim-transient-tbody]', panel);
+  if (!sBody || !tBody) return;
+  sBody.innerHTML = '';
+  STATE.simrod.steady_rows.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="idx">${i+1}</td>
+      <td><input type="text" readonly value="${r.x.toFixed(4)}" style="text-align:right;"></td>
+      <td><input type="text" readonly value="${r.T.toFixed(2)}" style="text-align:right;"></td>`;
+    sBody.appendChild(tr);
+  });
+  tBody.innerHTML = '';
+  // Compute Q for each transient row (T0 = first T value).
+  // Use simHeatCapacity() so the Q column shows even when §02 is empty.
+  const C = simHeatCapacity();
+  const T0 = STATE.simrod.transient_rows.length ? STATE.simrod.transient_rows[0].T : NaN;
+  STATE.simrod.transient_rows.forEach((r, i) => {
+    const Q = (isFinite(C) && isFinite(T0)) ? C * (r.T - T0) : NaN;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="idx">${i+1}</td>
+      <td><input type="text" readonly value="${r.t.toFixed(2)}" style="text-align:right;"></td>
+      <td><input type="text" readonly value="${r.T.toFixed(3)}" style="text-align:right;"></td>
+      <td style="text-align:right; padding-right:6px; font-family:var(--mono); font-size:12.5px; color:var(--ink-soft); background:var(--paper-soft);">${isFinite(Q) ? Q.toFixed(1) : '—'}</td>`;
+    tBody.appendChild(tr);
+  });
+}
+
+function renderSimSubplots(panel) {
+  // simple plot rendering (no error bars, no residuals) for the two sub-plots
+  function drawSubplot(svg, points, xLabel, yLabel) {
+    svg.innerHTML = '';
+    const W = 480, H = 280;
+    const margin = {l: 56, r: 18, t: 16, b: 42};
+    const innerW = W - margin.l - margin.r;
+    const innerH = H - margin.t - margin.b;
+    if (points.length < 2) {
+      svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle"
+        style="font-size:12px; font-style:italic; fill: var(--ink-faded); font-family: var(--serif);">
+        esperando datos…</text>`;
+      return null;
+    }
+    let xMin = Infinity, xMax = -Infinity, yMin = Infinity, yMax = -Infinity;
+    for (const {x,y} of points) { if (x<xMin)xMin=x; if (x>xMax)xMax=x; if (y<yMin)yMin=y; if (y>yMax)yMax=y; }
+    const xPad = (xMax - xMin) * 0.08 || 1;
+    const yPad = (yMax - yMin) * 0.08 || 1;
+    xMin -= xPad; xMax += xPad; yMin -= yPad; yMax += yPad;
+    const X = x => margin.l + (x - xMin) / (xMax - xMin) * innerW;
+    const Y = y => margin.t + innerH - (y - yMin) / (yMax - yMin) * innerH;
+
+    function niceTicks(min, max, n=4) {
+      const range = max - min;
+      const step0 = range / (n-1);
+      const mag = Math.pow(10, Math.floor(Math.log10(step0)));
+      const norm = step0 / mag;
+      let step;
+      if      (norm < 1.5) step = 1*mag;
+      else if (norm < 3)   step = 2*mag;
+      else if (norm < 7)   step = 5*mag;
+      else                 step = 10*mag;
+      const start = Math.ceil(min/step) * step;
+      const ticks = [];
+      for (let v = start; v <= max + step*0.001; v += step) ticks.push(v);
+      return ticks;
+    }
+    const xT = niceTicks(xMin,xMax), yT = niceTicks(yMin,yMax);
+    let s = '';
+    for (const t of xT) s += `<line class="grid-line" x1="${X(t)}" y1="${margin.t}" x2="${X(t)}" y2="${margin.t+innerH}"/>`;
+    for (const t of yT) s += `<line class="grid-line" x1="${margin.l}" y1="${Y(t)}" x2="${margin.l+innerW}" y2="${Y(t)}"/>`;
+    s += `<line class="axis-line" x1="${margin.l}" y1="${margin.t+innerH}" x2="${margin.l+innerW}" y2="${margin.t+innerH}"/>`;
+    s += `<line class="axis-line" x1="${margin.l}" y1="${margin.t}" x2="${margin.l}" y2="${margin.t+innerH}"/>`;
+    for (const t of xT) s += `<text class="tick-label" x="${X(t)}" y="${margin.t+innerH+13}" text-anchor="middle">${fmt(t,3)}</text>`;
+    for (const t of yT) s += `<text class="tick-label" x="${margin.l-6}" y="${Y(t)+3}" text-anchor="end">${fmt(t,3)}</text>`;
+    s += `<text class="axis-title italic" x="${margin.l+innerW/2}" y="${H-10}" text-anchor="middle">${xLabel}</text>`;
+    s += `<text class="axis-title italic" x="${15}" y="${margin.t+innerH/2}" text-anchor="middle" transform="rotate(-90 15 ${margin.t+innerH/2})">${yLabel}</text>`;
+    const fit = linearFit(points);
+    if (fit) {
+      const y1 = fit.a + fit.b*xMin;
+      const y2 = fit.a + fit.b*xMax;
+      s += `<line class="fit-line" x1="${X(xMin)}" y1="${Y(y1)}" x2="${X(xMax)}" y2="${Y(y2)}"/>`;
+    }
+    for (const p of points) s += `<circle class="data-point" cx="${X(p.x)}" cy="${Y(p.y)}" r="3.5"/>`;
+    svg.innerHTML = s;
+    return fit;
+  }
+  const sSvg = $('[data-sim-steady-plot]', panel);
+  const tSvg = $('[data-sim-transient-plot]', panel);
+  const sPts = STATE.simrod.steady_rows.map(r => ({x: r.x, y: r.T}));
+  // For the simulation: if §02 is empty, fall back to the same defaults the
+  // simulation used internally to GENERATE the data (m_w=0.2, c_w=4186, m_rec=0.08, c_rec=900).
+  // This way the recovered Q̇ matches the seed parameters and k recovers k_ref.
+  const C = simHeatCapacity();
+  const T0 = STATE.simrod.transient_rows.length ? STATE.simrod.transient_rows[0].T : NaN;
+  const tPts = (isFinite(C) && isFinite(T0))
+    ? STATE.simrod.transient_rows.map(r => ({x: r.t, y: C * (r.T - T0)}))
+    : [];
+  const fitS = drawSubplot(sSvg, sPts, 'x (m)', 'T (°C)');
+  const fitT = drawSubplot(tSvg, tPts, 't (s)', 'Q (J)');
+
+  // Update sub-fit tags
+  const sTag = $('[data-sim-steady-fit]', panel);
+  const tTag = $('[data-sim-transient-fit]', panel);
+  if (sTag) sTag.innerHTML = fitS
+    ? `pendiente <strong>${fmtUncert(fitS.b, fitS.sb)}</strong> °C/m · r²=${fitS.r2.toFixed(4)}`
+    : 'esperando datos…';
+  if (tTag) tTag.innerHTML = fitT
+    ? `pendiente <strong>${fmtUncert(fitT.b, fitT.sb)}</strong> W · r²=${fitT.r2.toFixed(4)}`
+    : 'esperando datos…';
+
+  return {fitS, fitT};
+}
+
+function refreshSimPanel(cfg, panel) {
+  renderSimSubtables(panel);
+  const fits = renderSimSubplots(panel);
+  // Render simulation-panel-level results
+  const dEl = $('[data-sim-dTdx]', panel);
+  const qEl = $('[data-sim-Qdot]', panel);
+  const kEl = $('[data-sim-k]', panel);
+  const pEl = $('[data-sim-pct]', panel);
+  if (!fits || !fits.fitS || !fits.fitT) {
+    [dEl, qEl, kEl, pEl].forEach(e => { if (e) { e.innerHTML = '<span class="pending">—</span>'; e.classList.remove('good','warn','bad'); }});
+    return;
+  }
+  dEl.innerHTML = `${fmtUncert(Math.abs(fits.fitS.b), fits.fitS.sb)} <span class="unit">°C/m</span>`;
+  qEl.innerHTML = `${fmtUncert(fits.fitT.b, fits.fitT.sb)} <span class="unit">W</span>`;
+
+  // For the sim panel, use the user's d if set; otherwise fall back to the
+  // sim's default 1 cm. This keeps k_exp computable even when §02 is empty.
+  const d_user = parseFloat($('#rod-d').value);
+  const d_for_sim = (isFinite(d_user) && d_user > 0) ? d_user : 0.0100;
+  const d_err_user = parseFloat($('#rod-d-err').value);
+  const d_err_for_sim = (isFinite(d_err_user) && d_err_user > 0) ? d_err_user : 0.0001;
+  const A_sim = Math.PI * (d_for_sim/2)**2;
+  const A_err_sim = A_sim * 2 * d_err_for_sim / d_for_sim;
+  // Inline computeK with sim's A
+  const dTdx = fits.fitS.b, dTdx_err = fits.fitS.sb;
+  const Qdot = fits.fitT.b, Qdot_err = fits.fitT.sb;
+  const k = Qdot / (A_sim * Math.abs(dTdx));
+  const rel = Math.sqrt(
+    Math.pow((Qdot_err || 0) / Qdot, 2) +
+    Math.pow(A_err_sim / A_sim, 2) +
+    Math.pow((dTdx_err || 0) / dTdx, 2)
+  );
+  const k_err = Math.abs(k) * (isFinite(rel) ? rel : 0);
+
+  if (!isFinite(k)) {
+    kEl.innerHTML = '<span class="pending">—</span>';
+    pEl.innerHTML = '<span class="pending">—</span>';
+    return;
+  }
+  kEl.innerHTML = `${fmtUncert(k, k_err)} <span class="unit">W/(m·K)</span>`;
+  const k_ref = K_REF[STATE.simrod.sim_material || 'Cu'];
+  const pct = 100 * (k - k_ref) / k_ref;
+  pEl.innerHTML = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)} <span class="unit">%</span>`;
+  pEl.classList.remove('good','warn','bad');
+  const ap = Math.abs(pct);
+  if (ap < 5) pEl.classList.add('good');
+  else if (ap < 15) pEl.classList.add('warn');
+  else pEl.classList.add('bad');
+}
+
+/* ------------------------------------------------------------------
+ * Bind events per panel
+ * ------------------------------------------------------------------ */
+function bindPanel(cfg) {
+  const panel = document.querySelector(`.fluid-panel[data-fluid="${cfg.key}"]`);
+  if (!panel) return;
+
+  panel.addEventListener('input', e => {
+    const t = e.target;
+    if (!t.dataset) return;
+
+    // Row inputs
+    if (t.dataset.row !== undefined) {
+      const i = +t.dataset.row;
+      if (t.matches('input[data-x]'))    STATE[cfg.key].rows[i].x = t.value;
+      if (t.matches('input[data-y]'))    STATE[cfg.key].rows[i].y = t.value;
+      if (t.matches('input[data-xerr]')) STATE[cfg.key].rows[i].xerr = t.value;
+      if (t.matches('input[data-yerr]')) STATE[cfg.key].rows[i].yerr = t.value;
+      // For the transient panel, the Q column shown next to each row depends on row 0's T,
+      // so we need to re-render rows when any T input changes. Cheap; do it always.
+      if (cfg.computeY) renderRows(panel, cfg);
+      refreshAll();   // also updates §04 final-results card
+      return;
+    }
+    // Sim controls (no row dataset) — material change updates the displayed reference
+    if (cfg.isSimulation && t.matches('[data-sim-material]')) {
+      STATE.simrod.sim_material = t.value;
+      $('[data-sim-ref-mat]', panel).textContent = t.value;
+      $('[data-sim-ref-k]', panel).innerHTML = `$k_{\\rm ref}=${K_REF[t.value]}$ W/(m·K)`;
+      renderMath(panel.querySelector('[data-sim-ref-k]'));
+      refreshSimPanel(cfg, panel);
+    }
+  });
+
+  panel.addEventListener('change', e => {
+    if (e.target.matches('[data-default-errs]')) {
+      STATE[cfg.key].useDefaultErrors = e.target.checked;
+      renderRows(panel, cfg);
+      refreshAll();
+    } else if (cfg.isSimulation && e.target.matches('[data-sim-material]')) {
+      // also handled in 'input' but Safari fires only 'change' for selects
+      STATE.simrod.sim_material = e.target.value;
+      $('[data-sim-ref-mat]', panel).textContent = e.target.value;
+      $('[data-sim-ref-k]', panel).innerHTML = `$k_{\\rm ref}=${K_REF[e.target.value]}$ W/(m·K)`;
+      renderMath(panel.querySelector('[data-sim-ref-k]'));
+      refreshSimPanel(cfg, panel);
+    }
+  });
+
+  panel.addEventListener('click', e => {
+    if (e.target.matches('[data-del]')) {
+      const i = +e.target.dataset.del;
+      STATE[cfg.key].rows.splice(i, 1);
+      renderRows(panel, cfg);
+      refreshAll();
+    } else if (e.target.matches('[data-add]')) {
+      STATE[cfg.key].rows.push({x:'',y:'',xerr:'',yerr:''});
+      renderRows(panel, cfg);
+    } else if (e.target.matches('[data-paste]')) {
+      pasteFromClipboard(cfg);
+    } else if (e.target.matches('[data-sim-go]')) {
+      runSimulation(cfg, panel);
+    }
+  });
+}
+
+async function pasteFromClipboard(cfg) {
+  let text;
+  try { text = await navigator.clipboard.readText(); }
+  catch (e) { text = prompt('Pegue aquí los datos (separados por tab, coma o espacio; un par x y por línea):'); }
+  if (text) parsePastedData(text, cfg);
+}
+
+function parsePastedData(text, cfg) {
+  const lines = text.trim().split(/\r?\n/);
+  const rows = [];
+  for (const line of lines) {
+    const parts = line.trim().split(/[\s,;\t]+/);
+    if (parts.length >= 2) {
+      const x = parseFloat(parts[0]);
+      const y = parseFloat(parts[1]);
+      if (isFinite(x) && isFinite(y)) {
+        rows.push({x: String(x), y: String(y), xerr:'', yerr:''});
+      }
+    }
+  }
+  if (rows.length > 0) {
+    STATE[cfg.key].rows = rows;
+    const panel = document.querySelector(`.fluid-panel[data-fluid="${cfg.key}"]`);
+    renderRows(panel, cfg);
+    refreshPanel(cfg);
+  } else {
+    alert('No se pudo interpretar los datos pegados.');
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Export / demo / clear
+ * ------------------------------------------------------------------ */
+function exportJSON() {
+  const material = $('#rod-material').value;
+  const {A, A_err} = rodArea();
+  const out = {
+    lab: 'Conductividad térmica · Fluidos y Termodinámica · PUJ',
+    timestamp: new Date().toISOString(),
+    setup: {
+      material: material,
+      k_ref_W_per_mK: K_REF[material],
+      rod_diameter_m: parseFloat($('#rod-d').value) || null,
+      rod_diameter_err_m: parseFloat($('#rod-d-err').value) || null,
+      area_m2: isFinite(A) ? A : null,
+      area_err_m2: isFinite(A_err) ? A_err : null,
+      m_water_kg: parseFloat($('#m-water').value) || null,
+      m_recipient_kg: parseFloat($('#m-rec').value) || null,
+      c_water_J_per_kgK: parseFloat($('#c-water').value) || null,
+      c_recipient_J_per_kgK: parseFloat($('#c-rec').value) || null,
+      heat_capacity_J_per_K: heatCapacity(),
+      group: $('#meta-group').value,
+      members: $('#meta-names').value,
+    },
+    data: {},
+    final: null,
+    comments: $('#comments').value,
+    answers: {
+      q1: $('#q1').value, q2: $('#q2').value, q3: $('#q3').value,
+      q4: $('#q4').value, q5: $('#q5').value, q6: $('#q6').value, q7: $('#q7').value,
+    },
+    conclusions: $('#conclusions').value,
+    bibliography: (STATE.biblio || []).map(e => ({
+      ...e,
+      formatted_apa: (formatBiblioAPA(e) || '').replace(/<\/?i>/g, ''),
+    })),
+  };
+
+  // Per-panel data
+  for (const cfg of LAB_CONFIG.fluids) {
+    if (cfg.isSimulation) {
+      // Simulation: dump steady_rows, transient_rows, and computed fits + k
+      const steadyPts = STATE.simrod.steady_rows.map(r => ({x: r.x, y: r.T}));
+      const C = heatCapacity();
+      const T0 = STATE.simrod.transient_rows.length ? STATE.simrod.transient_rows[0].T : NaN;
+      const transPts = (isFinite(C) && isFinite(T0))
+        ? STATE.simrod.transient_rows.map(r => ({x: r.t, y: C * (r.T - T0)}))
+        : [];
+      const fitS = linearFit(steadyPts);
+      const fitT = linearFit(transPts);
+      const k_ref_sim = K_REF[STATE.simrod.sim_material || 'Cu'];
+      const kCalc = (fitS && fitT) ? computeK(fitT.b, fitT.sb, fitS.b, fitS.sb) : null;
+      out.data[cfg.key] = {
+        name: cfg.name,
+        is_simulation: true,
+        sim_material: STATE.simrod.sim_material,
+        sim_k_ref: k_ref_sim,
+        steady_rows: STATE.simrod.steady_rows,
+        transient_rows: STATE.simrod.transient_rows,
+        steady_fit: fitS ? {slope: fitS.b, slope_err: fitS.sb, intercept: fitS.a, intercept_err: fitS.sa, r2: fitS.r2, n: fitS.n} : null,
+        transient_fit: fitT ? {slope_Qdot_W: fitT.b, slope_err: fitT.sb, intercept_J: fitT.a, intercept_err: fitT.sa, r2: fitT.r2, n: fitT.n} : null,
+        k_exp: kCalc ? kCalc.k : null,
+        k_exp_err: kCalc ? kCalc.k_err : null,
+        pct_error: (kCalc && isFinite(kCalc.k)) ? 100*(kCalc.k - k_ref_sim)/k_ref_sim : null,
+      };
+    } else {
+      const points = getValidPoints(cfg.key);
+      const fit = linearFit(points);
+      out.data[cfg.key] = {
+        name: cfg.name,
+        is_simulation: false,
+        derived_kind: cfg.derivedKind,
+        use_default_errors: STATE[cfg.key].useDefaultErrors,
+        x_default_err: cfg.x_default_err,
+        y_default_err: cfg.y_default_err,
+        rows: STATE[cfg.key].rows,
+        fit: fit ? {
+          slope: fit.b, slope_err: fit.sb,
+          intercept: fit.a, intercept_err: fit.sa,
+          r2: fit.r2, n: fit.n,
+          slope_units: cfg.derivedKind === 'Qdot' ? 'W' : '°C/m',
+        } : null,
+      };
+    }
+  }
+
+  // Final cross-panel result
+  const fitA = linearFit(getValidPoints('steady'));
+  const fitB = linearFit(getValidPoints('transient'));
+  if (fitA && fitB && isFinite(A)) {
+    const {k, k_err} = computeK(fitB.b, fitB.sb, fitA.b, fitA.sb);
+    out.final = {
+      dTdx: fitA.b, dTdx_err: fitA.sb,
+      Qdot_W: fitB.b, Qdot_err: fitB.sb,
+      A_m2: A, A_err_m2: A_err,
+      k_exp: k, k_exp_err: k_err,
+      k_ref: K_REF[material],
+      pct_error: isFinite(k) ? 100*(k - K_REF[material])/K_REF[material] : null,
+    };
+  }
+
+  const blob = new Blob([JSON.stringify(out, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const stamp = new Date().toISOString().slice(0,16).replace(/[:T]/g,'-');
+  a.download = `lab-conductividad-termica_${stamp}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ------------------------------------------------------------------
+ * Export CSV — raw data only (no fits or summary)
+ *   Sections separated by # comment lines so any spreadsheet imports cleanly.
+ *   Three blocks: Panel A steady, Panel B transient (with computed Q),
+ *   simulation panel (steady + transient sub-tables).
+ * ------------------------------------------------------------------ */
+function exportCSV() {
+  const lines = [];
+  const material = $('#rod-material').value;
+  const {A, A_err} = rodArea();
+  const C = heatCapacity();
+  const stamp = new Date().toISOString().slice(0,19);
+
+  // ----- Header / metadata -----
+  lines.push('# Bitácora · Conductividad Térmica · Fluidos y Termodinámica · PUJ');
+  lines.push(`# Exportado: ${stamp}`);
+  lines.push(`# Grupo: ${($('#meta-group').value || '').replace(/\n/g,' ')}`);
+  lines.push(`# Integrantes: ${($('#meta-names').value || '').replace(/\n/g,' ')}`);
+  lines.push('#');
+  lines.push('# === Parámetros del montaje (§02) ===');
+  lines.push(`# Material, ${material}`);
+  lines.push(`# k_ref [W/(m K)], ${K_REF[material]}`);
+  lines.push(`# d [m], ${$('#rod-d').value || ''}`);
+  lines.push(`# delta_d [m], ${$('#rod-d-err').value || ''}`);
+  lines.push(`# A = pi (d/2)^2 [m^2], ${isFinite(A) ? A.toExponential(6) : ''}`);
+  lines.push(`# m_agua [kg], ${$('#m-water').value || ''}`);
+  lines.push(`# m_recipiente [kg], ${$('#m-rec').value || ''}`);
+  lines.push(`# c_agua [J/(kg K)], ${$('#c-water').value || ''}`);
+  lines.push(`# c_recipiente [J/(kg K)], ${$('#c-rec').value || ''}`);
+  lines.push(`# C = m_w c_w + m_rec c_Al [J/K], ${isFinite(C) ? C.toFixed(3) : ''}`);
+  lines.push('#');
+
+  // ----- Panel A: steady T(x) -----
+  lines.push('# === Panel A · Régimen estacionario ===');
+  lines.push('# Columnas: i, x [m], delta_x [m], T [°C], delta_T [°C]');
+  const cfgA = LAB_CONFIG.fluids.find(f => f.key === 'steady');
+  const useDefA = STATE.steady.useDefaultErrors;
+  STATE.steady.rows.forEach((r, i) => {
+    if (r.x === '' && r.y === '') return;
+    const xerr = useDefA ? cfgA.x_default_err : (r.xerr || cfgA.x_default_err);
+    const yerr = useDefA ? cfgA.y_default_err : (r.yerr || cfgA.y_default_err);
+    lines.push(`${i+1},${r.x},${xerr},${r.y},${yerr}`);
+  });
+  lines.push('');
+
+  // ----- Panel B: transient (with computed Q column) -----
+  lines.push('# === Panel B · Régimen transitorio ===');
+  lines.push('# Columnas: i, t [s], delta_t [s], T_agua [°C], delta_T [°C], Q [J] (calculado)');
+  const cfgB = LAB_CONFIG.fluids.find(f => f.key === 'transient');
+  const useDefB = STATE.transient.useDefaultErrors;
+  // Find first non-empty T as T0 for Q computation
+  let T0 = NaN;
+  for (const r of STATE.transient.rows) {
+    const v = parseFloat(r.y);
+    if (isFinite(v)) { T0 = v; break; }
+  }
+  STATE.transient.rows.forEach((r, i) => {
+    if (r.x === '' && r.y === '') return;
+    const xerr = useDefB ? cfgB.x_default_err : (r.xerr || cfgB.x_default_err);
+    const yerr = useDefB ? cfgB.y_default_err : (r.yerr || cfgB.y_default_err);
+    const T_i = parseFloat(r.y);
+    const Q = (isFinite(C) && isFinite(T_i) && isFinite(T0)) ? (C * (T_i - T0)).toFixed(2) : '';
+    lines.push(`${i+1},${r.x},${xerr},${r.y},${yerr},${Q}`);
+  });
+  lines.push('');
+
+  // ----- Simulation panel (only if it has data) -----
+  if (STATE.simrod.steady_rows.length || STATE.simrod.transient_rows.length) {
+    lines.push('# === Panel C · Simulación (no son datos de laboratorio) ===');
+    lines.push(`# sim_material, ${STATE.simrod.sim_material}`);
+    lines.push(`# sim_k_ref [W/(m K)], ${K_REF[STATE.simrod.sim_material || 'Cu']}`);
+    lines.push('#');
+    lines.push('# --- Sub-tabla A (sim · estacionario) ---');
+    lines.push('# Columnas: i, x [m], T [°C]');
+    STATE.simrod.steady_rows.forEach((r, i) => {
+      lines.push(`${i+1},${r.x.toFixed(4)},${r.T.toFixed(2)}`);
+    });
+    lines.push('');
+    lines.push('# --- Sub-tabla B (sim · transitorio) ---');
+    lines.push('# Columnas: i, t [s], T_agua [°C], Q [J] (calculado)');
+    let T0sim = NaN;
+    if (STATE.simrod.transient_rows.length) T0sim = STATE.simrod.transient_rows[0].T;
+    STATE.simrod.transient_rows.forEach((r, i) => {
+      const Q = (isFinite(C) && isFinite(T0sim)) ? (C * (r.T - T0sim)).toFixed(2) : '';
+      lines.push(`${i+1},${r.t.toFixed(2)},${r.T.toFixed(3)},${Q}`);
+    });
+    lines.push('');
+  }
+
+  // ----- Conclusions -----
+  const conclusionsText = ($('#conclusions').value || '').trim();
+  if (conclusionsText) {
+    lines.push('# === Conclusiones ===');
+    conclusionsText.split('\n').forEach(line => {
+      // Escape any commas/quotes by quoting; keep it simple — wrap each line in quotes
+      const escaped = '"' + line.replace(/"/g, '""') + '"';
+      lines.push(escaped);
+    });
+    lines.push('');
+  }
+
+  // ----- Bibliography -----
+  const refs = (STATE.biblio || []).map(formatBiblioAPA).filter(Boolean);
+  if (refs.length) {
+    lines.push('# === Referencias (APA) ===');
+    refs.forEach((r, i) => {
+      const plain = r.replace(/<\/?i>/g, '');
+      const escaped = '"' + plain.replace(/"/g, '""') + '"';
+      lines.push(`[${i+1}],${escaped}`);
+    });
+    lines.push('');
+  }
+
+  const csv = lines.join('\r\n') + '\r\n';
+  // Prepend BOM so Excel correctly reads UTF-8 (otherwise °, é, etc. break)
+  const blob = new Blob(['\ufeff' + csv], {type: 'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const stampShort = new Date().toISOString().slice(0,16).replace(/[:T]/g,'-');
+  a.download = `lab-conductividad-termica_${stampShort}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function loadDemo() {
+  $('#rod-material').value = 'Cu';
+  $('#rod-d').value = '0.0100';
+  $('#rod-d-err').value = '0.0001';
+  $('#m-water').value = '0.200';
+  $('#m-rec').value = '0.080';
+  $('#c-water').value = '4186';
+  $('#c-rec').value = '900';
+  $('#meta-group').value = 'Demo';
+  $('#meta-names').value = 'Datos sintéticos — solo demostración';
+  $('#comments').value = 'Ejemplo: la varilla se siente bastante caliente cerca del recipiente inferior; revisar guantes para mediciones cercanas a x=L.';
+
+  // Demo: Cu rod, L=0.30 m, dT=80°C → dTdx = 80/0.30 = 266.67 °C/m
+  // A = pi*(0.005)^2 = 7.854e-5 m^2
+  // Qdot = 400 * 7.854e-5 * 80 / 0.30 = 8.378 W
+  // C = 0.200*4186 + 0.080*900 = 909.2 J/K
+  const L = 0.30, dT = 80;
+  const xs = [0.00, 0.06, 0.12, 0.18, 0.24, 0.30];
+  const T_c = 0;
+  const dTdx_true = dT / L;
+  // Steady: T(x) = T_c + dTdx*x + small noise
+  STATE.steady.rows = xs.map(x => {
+    const T = T_c + dTdx_true * x + (Math.random() - 0.5) * 1.0;
+    return {x: String(x.toFixed(3)), y: T.toFixed(2), xerr:'', yerr:''};
+  });
+
+  // Transient: 20 points over ~50 seconds, T_water rises from 0 to ~2°C
+  const A = Math.PI * (0.0100/2)**2;
+  const Qdot_true = 400 * A * dT / L;
+  const C = 0.200 * 4186 + 0.080 * 900;
+  const totalTime = 2.0 * C / Qdot_true;  // ~217 s for 2°C rise with these defaults
+  const Ntrans = 20;
+  STATE.transient.rows = Array.from({length: Ntrans}, (_, i) => {
+    const t = totalTime * i / (Ntrans - 1);
+    const T = Qdot_true * t / C + (Math.random() - 0.5) * 0.05;
+    return {x: t.toFixed(2), y: T.toFixed(3), xerr:'', yerr:''};
+  });
+
+  // Re-render the linear panels
+  for (const cfg of LAB_CONFIG.fluids) {
+    if (cfg.isSimulation) continue;
+    const panel = document.querySelector(`.fluid-panel[data-fluid="${cfg.key}"]`);
+    renderRows(panel, cfg);
+  }
+
+  // Seed conclusions + a couple of example references so students see the format
+  $('#conclusions').value =
+    'El valor experimental obtenido fue k = 397.6 ± 8.4 W/(m·K), consistente con el valor de referencia ' +
+    'para el cobre (400 W/(m·K)) dentro de la incertidumbre propagada (% error ≈ −0.6 %). ' +
+    'La principal contribución a la incertidumbre proviene del diámetro de la varilla (≈ 1 % relativo, ' +
+    'que se propaga al área como 2 %); las pendientes ajustadas tienen incertidumbres menores. ' +
+    'El perfil T(x) fue aproximadamente lineal (r² > 0.99), lo cual valida la hipótesis de régimen ' +
+    'estacionario con conducción dominante. Como observación cualitativa, registramos pequeñas ' +
+    'fluctuaciones en el agua fría que sugieren ligeras pérdidas convectivas al ambiente, no incluidas ' +
+    'en el modelo.';
+  STATE.biblio = [
+    { type: 'book', authors: 'Halliday, D., Resnick, R., & Walker, J.', year: '2014',
+      title: 'Fundamentos de física, vol. 1', publisher: 'Patria', edition: '10.ª ed.',
+      journal:'', volume:'', pages:'', url:'', accessed:'' },
+    { type: 'webpage', authors: 'NIST', year: '2024',
+      title: 'Thermophysical properties of pure metals',
+      publisher: 'National Institute of Standards and Technology',
+      url: 'https://webbook.nist.gov/', accessed: '8 de mayo de 2026',
+      journal:'', volume:'', pages:'', edition:'' },
+  ];
+  renderBiblio();
+  updateConclusionsCount();
+  refreshAll();
+}
+
+function clearAll() {
+  if (!confirm('¿Limpiar todos los datos? Esta acción no se puede deshacer.')) return;
+  $('#rod-material').value = 'Cu';
+  $('#rod-d').value = '';
+  $('#rod-d-err').value = '0.0001';
+  $('#m-water').value = '';
+  $('#m-rec').value = '';
+  $('#c-water').value = '4186';
+  $('#c-rec').value = '900';
+  $('#meta-group').value = '';
+  $('#meta-names').value = '';
+  $('#comments').value = '';
+  $('#conclusions').value = '';
+  updateConclusionsCount();
+  ['q1','q2','q3','q4','q5','q6','q7'].forEach(id => { const e = $('#'+id); if (e) e.value = ''; });
+  for (const cfg of LAB_CONFIG.fluids) {
+    if (cfg.isSimulation) {
+      STATE.simrod.steady_rows = [];
+      STATE.simrod.transient_rows = [];
+      STATE.simrod.sim_material = 'Cu';
+    } else {
+      STATE[cfg.key].rows = Array.from({length: cfg.n_rows}, () => ({x:'',y:'',xerr:'',yerr:''}));
+      const panel = document.querySelector(`.fluid-panel[data-fluid="${cfg.key}"]`);
+      renderRows(panel, cfg);
+    }
+  }
+  // Reset bibliography to one empty row
+  STATE.biblio = [makeBlankBiblioEntry()];
+  renderBiblio();
+  refreshAll();
+}
+
+/* ==================================================================
+ * BIBLIOGRAPHY (§ 08)
+ *
+ * Each entry is one of: book | article | webpage | other.
+ * The student fills in fields and an APA-7 formatted citation is
+ * generated automatically. The render is structural — every entry
+ * gets the same set of inputs, but only the ones relevant to the type
+ * are shown (a CSS-driven approach was rejected as too complex; we
+ * just show all and let the formatter use what's filled in).
+ * ================================================================== */
+if (!STATE.biblio) STATE.biblio = [];
+
+function makeBlankBiblioEntry() {
+  return {
+    type: 'book',     // book | article | webpage | other
+    authors: '',      // "Apellido, N., Apellido, N." (free text, just used as-is)
+    year: '',
+    title: '',
+    journal: '',      // for articles: name of journal
+    volume: '',       // for articles: vol. and issue
+    pages: '',        // for articles or book chapters
+    publisher: '',    // for books: publisher name
+    edition: '',      // for books: e.g. "3.ª ed."
+    url: '',          // for webpages or DOI
+    accessed: '',     // for webpages: access date
+  };
+}
+
+/**
+ * Format one entry in approximate APA-7 style. Missing fields are
+ * silently omitted; if the entry is essentially empty, we return
+ * a "pending" placeholder.
+ */
+function formatBiblioAPA(e) {
+  const filled = e.authors || e.title || e.journal || e.publisher || e.url;
+  if (!filled) return null;
+  const parts = [];
+  // Authors. (Year).
+  if (e.authors) parts.push(e.authors.trim().replace(/\.\s*$/, '') + '.');
+  if (e.year)    parts.push(`(${e.year.trim()}).`);
+  // Title — italicized for books and webpages, plain for articles
+  if (e.title) {
+    const t = e.title.trim().replace(/\.\s*$/, '');
+    if (e.type === 'article')      parts.push(t + '.');
+    else if (e.type === 'book')    parts.push(`<i>${t}</i>` + (e.edition ? ` (${e.edition.trim()}).` : '.'));
+    else if (e.type === 'webpage') parts.push(`<i>${t}</i>.`);
+    else                           parts.push(`<i>${t}</i>.`);
+  }
+  // Journal/volume/pages (articles)
+  if (e.type === 'article') {
+    const jv = [];
+    if (e.journal) jv.push(`<i>${e.journal.trim().replace(/\.\s*$/, '')}</i>`);
+    if (e.volume)  jv.push(e.volume.trim());
+    let line = jv.join(', ');
+    if (e.pages)   line += (line ? ', ' : '') + e.pages.trim();
+    if (line)      parts.push(line + '.');
+  }
+  // Publisher (books)
+  if (e.type === 'book' && e.publisher) {
+    parts.push(e.publisher.trim().replace(/\.\s*$/, '') + '.');
+  }
+  // URL/DOI
+  if (e.url) {
+    const u = e.url.trim();
+    if (e.type === 'webpage' && e.accessed) {
+      parts.push(`Recuperado el ${e.accessed.trim()} de ${u}`);
+    } else {
+      parts.push(u);
+    }
+  }
+  return parts.join(' ');
+}
+
+function renderBiblio() {
+  const list = $('#biblio-list');
+  if (!list) return;
+  if (STATE.biblio.length === 0) {
+    STATE.biblio.push(makeBlankBiblioEntry());
+  }
+  list.innerHTML = '';
+  STATE.biblio.forEach((e, i) => {
+    const row = document.createElement('div');
+    row.className = 'biblio-row';
+    row.dataset.idx = i;
+    row.innerHTML = `
+      <div class="biblio-fields">
+        <div>
+          <label>Tipo</label>
+          <select data-field="type">
+            <option value="book"${e.type==='book'?' selected':''}>Libro</option>
+            <option value="article"${e.type==='article'?' selected':''}>Artículo de revista</option>
+            <option value="webpage"${e.type==='webpage'?' selected':''}>Página web</option>
+            <option value="other"${e.type==='other'?' selected':''}>Otro</option>
+          </select>
+        </div>
+        <div class="full">
+          <label>Autores <span style="font-weight:400; color:var(--ink-faded); text-transform:none; letter-spacing:0;">(p.ej. <em>Halliday, D., Resnick, R., &amp; Walker, J.</em>)</span></label>
+          <input type="text" data-field="authors" value="${escapeAttr(e.authors)}" placeholder="Apellido, N., Apellido, N.">
+        </div>
+        <div>
+          <label>Año</label>
+          <input type="text" data-field="year" value="${escapeAttr(e.year)}" placeholder="2018">
+        </div>
+        <div class="full">
+          <label>Título</label>
+          <input type="text" data-field="title" value="${escapeAttr(e.title)}" placeholder="${e.type==='article' ? 'Título del artículo' : e.type==='webpage' ? 'Título de la página' : 'Título del libro'}">
+        </div>
+        <div class="full">
+          <label>${e.type==='article' ? 'Revista' : e.type==='book' ? 'Editorial' : 'Sitio / institución'}</label>
+          <input type="text" data-field="${e.type==='article' ? 'journal' : 'publisher'}" value="${escapeAttr(e.type==='article' ? e.journal : e.publisher)}" placeholder="${e.type==='article' ? 'Phys. Rev. Lett.' : e.type==='book' ? 'McGraw-Hill' : 'NIST'}">
+        </div>
+        ${e.type === 'article' ? `
+        <div>
+          <label>Volumen</label>
+          <input type="text" data-field="volume" value="${escapeAttr(e.volume)}" placeholder="42(3)">
+        </div>
+        <div>
+          <label>Páginas</label>
+          <input type="text" data-field="pages" value="${escapeAttr(e.pages)}" placeholder="125–137">
+        </div>
+        ` : e.type === 'book' ? `
+        <div class="full">
+          <label>Edición <span style="font-weight:400; color:var(--ink-faded); text-transform:none; letter-spacing:0;">(opcional)</span></label>
+          <input type="text" data-field="edition" value="${escapeAttr(e.edition)}" placeholder="3.ª ed.">
+        </div>
+        ` : ''}
+        ${(e.type === 'webpage' || e.type === 'article' || e.type === 'other') ? `
+        <div class="full">
+          <label>${e.type === 'webpage' ? 'URL' : 'URL o DOI (opcional)'}</label>
+          <input type="text" data-field="url" value="${escapeAttr(e.url)}" placeholder="${e.type === 'webpage' ? 'https://…' : 'https://doi.org/…'}">
+        </div>
+        ${e.type === 'webpage' ? `
+        <div class="full">
+          <label>Fecha de consulta</label>
+          <input type="text" data-field="accessed" value="${escapeAttr(e.accessed)}" placeholder="8 de mayo de 2026">
+        </div>` : ''}
+        ` : ''}
+      </div>
+      <div class="preview" data-preview></div>
+      <div class="row-controls">
+        <button type="button" class="row-del-btn" data-biblio-del>× Eliminar entrada</button>
+      </div>
+    `;
+    list.appendChild(row);
+    updateBiblioPreview(row, e);
+  });
+}
+
+function updateBiblioPreview(row, entry) {
+  const preview = row.querySelector('[data-preview]');
+  const formatted = formatBiblioAPA(entry);
+  if (!formatted) {
+    preview.innerHTML = `<span class="pending">— complete los campos para generar la cita —</span>`;
+  } else {
+    preview.innerHTML = formatted;
+  }
+}
+
+function escapeAttr(s) {
+  if (s === undefined || s === null) return '';
+  return String(s).replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function bindBiblioEvents() {
+  const list = $('#biblio-list');
+  if (!list) return;
+  list.addEventListener('input', (ev) => {
+    const t = ev.target;
+    const row = t.closest('.biblio-row');
+    if (!row) return;
+    const idx = parseInt(row.dataset.idx, 10);
+    const field = t.dataset.field;
+    if (!field || !STATE.biblio[idx]) return;
+    STATE.biblio[idx][field] = t.value;
+    updateBiblioPreview(row, STATE.biblio[idx]);
+  });
+  list.addEventListener('change', (ev) => {
+    const t = ev.target;
+    if (t.matches('select[data-field="type"]')) {
+      const row = t.closest('.biblio-row');
+      const idx = parseInt(row.dataset.idx, 10);
+      STATE.biblio[idx].type = t.value;
+      // Re-render to show the right set of fields for this type
+      renderBiblio();
+    }
+  });
+  list.addEventListener('click', (ev) => {
+    if (ev.target.matches('[data-biblio-del]')) {
+      const row = ev.target.closest('.biblio-row');
+      const idx = parseInt(row.dataset.idx, 10);
+      STATE.biblio.splice(idx, 1);
+      if (STATE.biblio.length === 0) STATE.biblio.push(makeBlankBiblioEntry());
+      renderBiblio();
+    }
+  });
+  $('#btn-biblio-add').addEventListener('click', () => {
+    STATE.biblio.push(makeBlankBiblioEntry());
+    renderBiblio();
+  });
+  $('#btn-biblio-copy').addEventListener('click', async () => {
+    const lines = STATE.biblio
+      .map(e => formatBiblioAPA(e))
+      .filter(Boolean)
+      // Strip <i>...</i> for plain-text copy
+      .map(s => s.replace(/<\/?i>/g, ''));
+    const text = lines.join('\n\n');
+    if (!text) {
+      alert('No hay referencias completas para copiar.');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      const btn = $('#btn-biblio-copy');
+      const old = btn.textContent;
+      btn.textContent = '✓ Copiado';
+      setTimeout(() => { btn.textContent = old; }, 1500);
+    } catch (err) {
+      // Fallback: prompt with the text
+      window.prompt('Copie el texto a continuación:', text);
+    }
+  });
+}
+
+function updateConclusionsCount() {
+  const ta = $('#conclusions');
+  const cnt = $('[data-conclusions-count]');
+  if (!ta || !cnt) return;
+  const words = ta.value.trim().split(/\s+/).filter(Boolean).length;
+  cnt.textContent = `${words} palabra${words === 1 ? '' : 's'}`;
+}
+
+/* ------------------------------------------------------------------
+ * INIT
+ * ------------------------------------------------------------------ */
+function init() {
+  if (typeof katex === 'undefined' || typeof renderMathInElement === 'undefined') {
+    setTimeout(init, 50);
+    return;
+  }
+  const container = $('#fluid-panels');
+  for (const cfg of LAB_CONFIG.fluids) {
+    const panel = buildFluidPanel(cfg);
+    container.appendChild(panel);
+    renderPanelMath(panel, cfg);
+    renderRows(panel, cfg);
+    bindPanel(cfg);
+  }
+
+  // Render the §04 final-results placeholder math first time
+  const finalRoot = $('#final-results');
+  // KaTeX into the final-results card placeholders
+  const finalTargets = [
+    ['[data-tex-A]',     'A'],
+    ['[data-tex-dTdx]',  'dT/dx'],
+    ['[data-tex-Qdot]',  '\\dot Q'],
+    ['[data-tex-kref]',  'k_{\\rm ref}'],
+  ];
+  for (const [sel, tex] of finalTargets) {
+    const el = finalRoot.querySelector(sel);
+    if (el && typeof katex !== 'undefined') {
+      el.innerHTML = '';
+      try { katex.render(tex, el, {throwOnError: false}); }
+      catch (e) { el.textContent = tex; }
+    }
+  }
+
+  // Setup-form change listeners — anything affecting A or C should refresh everything
+  ['#rod-material','#rod-d','#rod-d-err','#m-water','#m-rec','#c-water','#c-rec'].forEach(sel => {
+    const el = $(sel);
+    if (!el) return;
+    const ev = (el.tagName === 'SELECT') ? 'change' : 'input';
+    el.addEventListener(ev, () => {
+      // For input affecting Q (heat capacity), re-render transient rows so Q column updates
+      const transPanel = document.querySelector('.fluid-panel[data-fluid="transient"]');
+      if (transPanel) renderRows(transPanel, LAB_CONFIG.fluids.find(f=>f.key==='transient'));
+      refreshAll();
+    });
+  });
+
+  $('#btn-export').addEventListener('click', exportJSON);
+  $('#btn-csv').addEventListener('click', exportCSV);
+  $('#btn-print').addEventListener('click', () => window.print());
+  $('#btn-demo').addEventListener('click', loadDemo);
+  $('#btn-clear').addEventListener('click', clearAll);
+
+  // Bibliography: start with one blank entry
+  if (!STATE.biblio || STATE.biblio.length === 0) STATE.biblio = [makeBlankBiblioEntry()];
+  renderBiblio();
+  bindBiblioEvents();
+
+  // Conclusions word counter
+  const ta = $('#conclusions');
+  if (ta) {
+    ta.addEventListener('input', updateConclusionsCount);
+    updateConclusionsCount();
+  }
+
+  // Render math everywhere ($..$ delimiters)
+  renderMath(document.body);
+
+  refreshAll();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>

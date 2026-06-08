@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cómo escribir un informe de laboratorio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5f1e8; --paper-soft:#ebe5d3; --paper-card:#fbf8f0;
+  --ink:#142036; --ink-soft:#2f3e5a; --ink-mid:#5a6479; --ink-faded:#8a93a4;
+  --rule:#c9c1ac; --rule-soft:#ddd5be;
+  --gold:#b8860b; --gold-soft:#e0b651; --gold-pale:#f0d98a;
+  --rust:#8b3a2f; --rust-soft:#c0816f;
+  --teal:#1a5b6b; --teal-soft:#6ea0a8;
+  --plum:#5d2e5f; --plum-soft:#a07ea2;
+  --good:#2e6b3a; --warn:#b8860b; --bad:#8b2e1f;
+  --serif:'Fraunces','Iowan Old Style',Georgia,serif;
+  --sans:'Inter Tight',system-ui,sans-serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--serif); line-height:1.6;
+  background-image:radial-gradient(var(--rule-soft) 0.5px,transparent 0.5px);
+  background-size:22px 22px; background-attachment:fixed;
+}
+.wrap{max-width:880px; margin:0 auto; padding:0 22px 80px;}
+
+/* masthead */
+header.masthead{
+  border-top:4px double var(--ink); border-bottom:1px solid var(--ink);
+  margin-top:28px; padding:18px 0 14px;
+}
+.eyebrow{font-family:var(--sans); font-size:11px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--ink-soft); display:flex;
+  justify-content:space-between; flex-wrap:wrap; gap:6px;}
+h1.title{font-family:var(--serif); font-weight:800; font-size:clamp(28px,5vw,44px);
+  line-height:1.08; margin:10px 0 6px;}
+.lede{font-size:17px; color:var(--ink-soft); max-width:62ch; margin:8px 0 0;}
+.goldrule{height:1px; background:var(--gold); opacity:.5; margin:14px 0;}
+
+/* TOC */
+nav.toc{font-family:var(--sans); font-size:13px; margin:22px 0 10px;
+  display:flex; flex-wrap:wrap; gap:6px;}
+nav.toc a{text-decoration:none; color:var(--ink-soft); border:1px solid var(--rule);
+  padding:5px 11px; border-radius:999px; background:var(--paper-card);
+  transition:.15s;}
+nav.toc a:hover{border-color:var(--gold); color:var(--ink); background:#fff;}
+nav.toc a .n{color:var(--gold); font-weight:600; margin-right:5px;}
+
+/* section card */
+section.req{background:var(--paper-card); border:1px solid var(--rule);
+  border-left:4px solid var(--accent,var(--gold)); border-radius:4px;
+  margin:20px 0; padding:0; overflow:hidden; scroll-margin-top:14px;}
+.req > .head{display:flex; align-items:baseline; gap:12px; cursor:pointer;
+  padding:16px 20px; user-select:none;}
+.req .num{font-family:var(--mono); font-size:13px; font-weight:500;
+  color:var(--accent,var(--gold)); border:1.5px solid var(--accent,var(--gold));
+  border-radius:50%; width:30px; height:30px; min-width:30px; display:flex;
+  align-items:center; justify-content:center;}
+.req h2{font-family:var(--serif); font-weight:800; font-size:22px; margin:0; flex:1;}
+.req h2 small{display:block; font-family:var(--sans); font-weight:500;
+  font-size:12px; letter-spacing:.04em; color:var(--ink-mid); text-transform:uppercase; margin-top:2px;}
+.req .chev{font-family:var(--sans); color:var(--ink-faded); transition:.2s;}
+.req.open .chev{transform:rotate(90deg);}
+.req .body{padding:0 20px; max-height:0; overflow:hidden; transition:max-height .4s ease;}
+.req.open .body{max-height:6000px; padding:0 20px 20px;}
+.req .body p{margin:8px 0;}
+.req .body p:first-child{margin-top:0;}
+
+/* why-it-matters strip */
+.why{font-family:var(--sans); font-size:13px; background:var(--paper-soft);
+  border-radius:4px; padding:10px 14px; margin:12px 0; color:var(--ink-soft);
+  border-left:3px solid var(--accent,var(--gold));}
+.why b{color:var(--ink); font-weight:600;}
+
+/* good/bad example pair */
+.eg{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0;}
+@media(max-width:620px){.eg{grid-template-columns:1fr;}}
+.eg .box{border-radius:4px; padding:11px 14px; font-size:14.5px;}
+.eg .bad{background:#f8ece9; border:1px solid var(--rust-soft);}
+.eg .good{background:#e9f1ea; border:1px solid #9ec3a6;}
+.eg .tag{font-family:var(--sans); font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; font-weight:700; display:block; margin-bottom:5px;}
+.eg .bad .tag{color:var(--bad);} .eg .good .tag{color:var(--good);}
+.eg .box .note{display:block; font-family:var(--sans); font-size:11.5px;
+  color:var(--ink-mid); margin-top:6px; font-style:italic;}
+
+ul.tips{font-family:var(--sans); font-size:14px; padding-left:20px; margin:10px 0;}
+ul.tips li{margin:5px 0;}
+.kpill{font-family:var(--mono); font-size:12.5px; background:var(--paper-soft);
+  border:1px solid var(--rule); border-radius:4px; padding:1px 6px;}
+
+.katex{font-size:1.04em;}
+.eqline{text-align:center; margin:12px 0;}
+
+/* ===== free fall interactive ===== */
+.ff{background:#fff; border:1px solid var(--rule); border-radius:4px;
+  margin:16px 0; padding:16px;}
+.ff h3{font-family:var(--serif); font-weight:800; font-size:19px; margin:0 0 4px;}
+.ff .sub{font-family:var(--sans); font-size:13px; color:var(--ink-mid); margin:0 0 12px;}
+.ff-toggle{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+.ff-toggle button{font-family:var(--sans); font-size:13px; font-weight:600;
+  border:1px solid var(--rule); background:var(--paper-card); color:var(--ink-soft);
+  padding:7px 14px; border-radius:999px; cursor:pointer; transition:.15s;}
+.ff-toggle button.active{color:#fff; border-color:transparent;}
+.ff-toggle button[data-m="v"].active{background:var(--teal);}
+.ff-toggle button[data-m="y"].active{background:var(--plum);}
+.ff-grid{display:grid; grid-template-columns:1fr 230px; gap:16px;}
+@media(max-width:680px){.ff-grid{grid-template-columns:1fr;}}
+.ff-plot{border:1px solid var(--rule-soft); border-radius:4px; background:var(--paper-card);}
+.ff-side{font-family:var(--sans); font-size:13px;}
+.ff-side .res{background:var(--paper-soft); border-radius:4px; padding:10px 12px; margin-bottom:10px;}
+.ff-side .res .lbl{font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-mid);}
+.ff-side .res .val{font-family:var(--mono); font-size:20px; font-weight:500; color:var(--ink);}
+.ff-side .res .val small{font-size:12px; color:var(--ink-mid);}
+.ff-mapping{font-size:12.5px; color:var(--ink-soft); line-height:1.5;}
+.ff-mapping .row{display:flex; gap:6px; align-items:center; margin:5px 0;}
+.ff-mapping .sw{width:12px; height:12px; border-radius:2px; min-width:12px;}
+.ff-controls{font-family:var(--sans); font-size:13px; display:flex; gap:16px;
+  align-items:center; flex-wrap:wrap; margin-top:12px; padding-top:12px;
+  border-top:1px dashed var(--rule);}
+.ff-controls label{display:flex; gap:8px; align-items:center;}
+.ff-controls input[type=range]{accent-color:var(--gold);}
+.ff-data{font-family:var(--mono); font-size:11.5px; color:var(--ink-mid);
+  margin-top:10px; max-height:0; overflow:hidden; transition:max-height .3s;}
+.ff-data.show{max-height:300px; overflow:auto;}
+.ff-data table{border-collapse:collapse; width:100%;}
+.ff-data th,.ff-data td{border:1px solid var(--rule-soft); padding:2px 6px; text-align:right;}
+.ff-data th{background:var(--paper-soft); color:var(--ink-soft);}
+.linkbtn{font-family:var(--sans); font-size:12px; background:none; border:none;
+  color:var(--teal); cursor:pointer; text-decoration:underline; padding:0; margin-top:8px;}
+
+/* ===== identification machine ===== */
+:root{
+  --c-slope:#1a5b6b;   /* teal  = m / pendiente */
+  --c-int:#b8860b;     /* gold  = b / intercepto */
+  --c-x:#5d2e5f;       /* plum  = x */
+  --c-y:#8b3a2f;       /* rust  = y */
+}
+.idm{background:linear-gradient(180deg,#fffdf7,#faf6ec); border:1px solid var(--rule);
+  border-radius:6px; padding:18px 16px 16px; margin:6px 0 18px;}
+.idm .cap{font-family:var(--sans); font-size:11px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-mid); text-align:center; margin-bottom:14px;}
+.idm-eq{display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+  gap:4px; font-family:var(--mono); font-size:clamp(20px,5vw,30px); margin:6px 0;}
+.tok{position:relative; padding:3px 8px; border-radius:7px; font-weight:500;
+  transition:transform .55s cubic-bezier(.34,1.4,.5,1), background .4s, color .4s, box-shadow .4s;
+  display:inline-block;}
+.tok.op{color:var(--ink-mid); background:none; padding:3px 2px;}
+.tok-m{background:rgba(26,91,107,.12); color:var(--c-slope); border:1.5px solid var(--c-slope);}
+.tok-b{background:rgba(184,134,11,.14); color:var(--c-int); border:1.5px solid var(--c-int);}
+.tok-x{background:rgba(93,46,95,.12); color:var(--c-x); border:1.5px solid var(--c-x);}
+.tok-y{background:rgba(139,58,47,.12); color:var(--c-y); border:1.5px solid var(--c-y);}
+.tok.pulse{animation:tokpulse 1s ease;}
+@keyframes tokpulse{0%{box-shadow:0 0 0 0 currentColor;}50%{box-shadow:0 0 0 6px transparent;}100%{box-shadow:0 0 0 0 transparent;}}
+.idm-arrow{text-align:center; font-size:20px; color:var(--ink-faded); margin:2px 0;
+  transition:opacity .4s;}
+.idm-phys{display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+  gap:4px; font-family:var(--mono); font-size:clamp(20px,5vw,30px); margin:6px 0; min-height:44px;}
+/* legend rows that light up */
+.idm-legend{margin-top:14px; display:grid; gap:7px;}
+.idm-legend .lrow{display:grid; grid-template-columns:auto 1fr auto; align-items:center;
+  gap:10px; font-family:var(--sans); font-size:13px; padding:7px 10px; border-radius:6px;
+  background:var(--paper-card); border:1px solid var(--rule-soft); opacity:.45;
+  transition:opacity .4s, transform .4s, border-color .4s;}
+.idm-legend .lrow.on{opacity:1; transform:translateX(2px);}
+.idm-legend .lrow .chip{width:14px; height:14px; border-radius:4px; min-width:14px;}
+.idm-legend .lrow .role{color:var(--ink-mid); font-size:11px; text-transform:uppercase;
+  letter-spacing:.06em;}
+.idm-legend .lrow b{color:var(--ink);}
+.lrow.slope{border-left:3px solid var(--c-slope);}
+.lrow.int{border-left:3px solid var(--c-int);}
+.idm-replay{display:block; margin:12px auto 0;}
+/* slope token "flies" to result */
+.flyhint{font-family:var(--sans); font-size:12px; text-align:center; color:var(--c-slope);
+  margin-top:6px; font-weight:600; min-height:18px; transition:opacity .3s;}
+footer{font-family:var(--sans); font-size:12px; color:var(--ink-faded);
+  text-align:center; margin-top:40px; padding-top:18px; border-top:1px solid var(--rule);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow">
+    <span>Pontificia Universidad Javeriana · Departamento de Física</span>
+    <span>Laboratorio · Clase 1</span>
+  </div>
+  <h1 class="title">Cómo escribir un informe de laboratorio</h1>
+  <p class="lede">Un informe no es un formato que se llena: es el argumento de por qué tus
+  datos significan lo que dices que significan. Cada sección cumple una función. Aquí está
+  cada una, con ejemplos de lo que funciona y lo que no.</p>
+  <div class="goldrule"></div>
+</header>
+
+<nav class="toc">
+  <a href="#s1"><span class="n">1</span>Título y objetivos</a>
+  <a href="#s2"><span class="n">2</span>Marco teórico</a>
+  <a href="#s3"><span class="n">3</span>Procedimiento</a>
+  <a href="#s4"><span class="n">4</span>Toma de datos</a>
+  <a href="#s5"><span class="n">5</span>Análisis de datos</a>
+  <a href="#s6"><span class="n">6</span>Conclusiones</a>
+  <a href="#s7"><span class="n">7</span>Referencias</a>
+</nav>
+
+<!-- 1 -->
+<section class="req open" id="s1" style="--accent:var(--gold);">
+  <div class="head"><span class="num">1</span>
+    <h2>Título y objetivos<small>Qué van a hacer y para qué</small></h2>
+    <span class="chev">▶</span></div>
+  <div class="body">
+    <p>El título describe el experimento, no el tema general. Los objetivos no son adornos:
+    anticipan qué van a medir y para qué. Si alguien lee solo el título y los objetivos,
+    debería poder predecir qué gráficas aparecerán al final.</p>
+    <div class="why"><b>Por qué importa:</b> un objetivo bien escrito ya contiene un verbo medible
+    (<i>determinar, medir, comparar, verificar</i>) y la cantidad física en juego. Un objetivo
+    vago — "entender la caída libre" — no se puede evaluar ni cumplir.</div>
+    <div class="eg">
+      <div class="box bad"><span class="tag">Evitar</span>
+        Título: "Laboratorio 3". <br>Objetivo: "Aprender sobre el movimiento."
+        <span class="note">No dice qué se mide ni cómo sabremos si se logró.</span></div>
+      <div class="box good"><span class="tag">Mejor</span>
+        Título: "Determinación de g mediante caída libre". <br>Objetivo: "Medir la aceleración
+        gravitacional g a partir de la posición y la velocidad de un cuerpo en caída, y comparar
+        ambos resultados con el valor de referencia."
+        <span class="note">Verbo medible + cantidad + criterio de comparación.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="req" id="s2" style="--accent:var(--teal);">
+  <div class="head"><span class="num">2</span>
+    <h2>Marco teórico<small>Las ecuaciones que vas a usar — o a poner a prueba</small></h2>
+    <span class="chev">▶</span></div>
+  <div class="body">
+    <p>No es un resumen del capítulo del libro. Es el conjunto mínimo de ecuaciones que vas a
+    <i>usar</i> en el análisis, organizadas en el orden en que las vas a necesitar, y dejando
+    claro qué cantidad despejarás de cada una.</p>
+    <div class="why"><b>Por qué importa:</b> una ecuación en el marco teórico es una promesa.
+    Si escribes $v = v_0 + gt$, el lector espera que más adelante grafiques $v$ contra $t$ y
+    saques $g$ de la pendiente. Si una ecuación nunca se usa, sobra. Si usas una que no está, falta.</div>
+    <p>Para la caída libre, el marco teórico mínimo es:</p>
+    <div class="eqline" data-tex="v(t) = v_0 + g\,t \qquad y(t) = y_0 + v_0 t + \tfrac{1}{2} g t^2"></div>
+    <p>y conviene anticipar que la segunda no es lineal en $t$, de modo que para extraer $g$ de
+    una pendiente habrá que <b>linealizarla</b> graficando contra $t^2$. Esa decisión pertenece
+    al marco teórico, no al análisis.</p>
+    <ul class="tips">
+      <li>Define cada símbolo la primera vez que aparece, con sus unidades.</li>
+      <li>Numera las ecuaciones que vas a citar después.</li>
+      <li>Indica el signo y el sentido que asumes para $g$ y para el eje $y$.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="req" id="s3" style="--accent:var(--rust);">
+  <div class="head"><span class="num">3</span>
+    <h2>Procedimiento<small>Paso a paso de lo que se hizo</small></h2>
+    <span class="chev">▶</span></div>
+  <div class="body">
+    <p>Se escribe en pasado y en tercera persona impersonal ("se midió", no "medimos").
+    El criterio: alguien que no estuvo en el laboratorio debería poder reproducir el experimento
+    leyéndolo. Ni más detalle del necesario, ni menos.</p>
+    <div class="why"><b>Por qué importa:</b> la reproducibilidad es lo que separa una medición
+    de una anécdota. Si no se puede repetir, no es ciencia.</div>
+    <div class="eg">
+      <div class="box bad"><span class="tag">Evitar</span>
+        "Soltamos la bola y tomamos el tiempo con el cronómetro."
+        <span class="note">¿Desde qué altura? ¿Cuántas veces? ¿Qué instrumento, con qué resolución?</span></div>
+      <div class="box good"><span class="tag">Mejor</span>
+        "Se soltó una esfera desde una altura de (1.500 ± 0.002) m, medida con cinta métrica.
+        El descenso se registró con un sensor de movimiento a 50 Hz. Se repitió la medición 10 veces."
+        <span class="note">Alturas, repeticiones, instrumento y resolución: reproducible.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="req" id="s4" style="--accent:var(--plum);">
+  <div class="head"><span class="num">4</span>
+    <h2>Toma de datos<small>Incertidumbre y unidades: nunca opcionales</small></h2>
+    <span class="chev">▶</span></div>
+  <div class="body">
+    <p>Esta es la sección donde más se pierde puntaje, y es la más fácil de arreglar.
+    Toda cantidad medida tiene tres partes y ninguna es negociable:</p>
+    <div class="eqline" data-tex="x = (\text{valor} \pm \text{incertidumbre})\;\;[\text{unidad}]"></div>
+    <div class="why"><b>Por qué importa:</b> un número sin incertidumbre afirma que la medición es
+    perfecta — lo cual es físicamente falso. Un número sin unidad no es una cantidad física,
+    es solo un número. <b>"$t = 0.55$"</b> no significa nada; <b>"$t = (0.55 \pm 0.01)\ \text{s}$"</b> sí.</div>
+    <div class="eg">
+      <div class="box bad"><span class="tag">Evitar</span>
+        <span class="kpill">t = 0.55</span> &nbsp; <span class="kpill">y = 1.5</span>
+        <span class="note">Sin unidades, sin incertidumbre. No es una medición.</span></div>
+      <div class="box good"><span class="tag">Mejor</span>
+        <span class="kpill">t = (0.553 ± 0.005) s</span><br>
+        <span class="kpill">y = (1.500 ± 0.002) m</span>
+        <span class="note">Cifras significativas coherentes con la incertidumbre.</span></div>
+    </div>
+    <ul class="tips">
+      <li>La incertidumbre fija las cifras significativas: <span class="kpill">3.14159 ± 0.2</span> se reporta como <span class="kpill">3.1 ± 0.2</span>.</li>
+      <li>Si el instrumento tiene resolución $d$, la incertidumbre de una lectura no baja de $d/2$.</li>
+      <li>Encabeza cada columna de la tabla con <i>nombre [unidad]</i>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="req" id="s5" style="--accent:var(--teal);">
+  <div class="head"><span class="num">5</span>
+    <h2>Análisis de datos<small>De los datos a la física</small></h2>
+    <span class="chev">▶</span></div>
+  <div class="body">
+    <p>Aquí las gráficas hablan. Una gráfica sin título, sin nombres en los ejes o sin unidades
+    es ilegible — y una regresión cuya pendiente no sabes interpretar no sirve de nada. El objetivo
+    de esta sección es siempre el mismo: <b>conectar un número del ajuste con una cantidad física.</b></p>
+    <div class="why"><b>Por qué importa:</b> "la pendiente es 9.81" no es un resultado.
+    "La pendiente es $g = (9.81 \pm 0.05)\ \text{m/s}^2$ porque el modelo $v=v_0+gt$ la identifica
+    con la aceleración" sí lo es. La interpretación es el resultado, no el número.</div>
+
+    <h4 style="font-family:var(--sans);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mid);margin:18px 0 4px;">Toda gráfica necesita:</h4>
+    <ul class="tips">
+      <li>Título que diga qué se está graficando.</li>
+      <li>Ejes con <b>nombre y unidad</b>: <i>tiempo $t$ [s]</i>, no solo "$t$".</li>
+      <li>Barras de error si la incertidumbre es visible a la escala del gráfico.</li>
+      <li>La recta de ajuste y su ecuación, con pendiente e intercepto.</li>
+    </ul>
+
+    <!-- INTERACTIVE FREE FALL -->
+    <div class="ff" id="ff">
+      <h3>Ejemplo: extraer $g$ de dos maneras con los mismos datos</h3>
+      <p class="sub">Los mismos datos de caída libre dan $g$ por dos caminos distintos.
+      El truco está en <b>qué gráficas linealizas</b> y en <b>qué representa la pendiente en cada caso.</b></p>
+
+      <div class="ff-toggle">
+        <button data-m="v" class="active">Método 1 · v vs t</button>
+        <button data-m="y">Método 2 · y vs t²</button>
+      </div>
+
+      <!-- IDENTIFICATION MACHINE -->
+      <div class="idm" id="idm">
+        <div class="cap">Identificación término a término</div>
+        <div class="idm-eq" id="idm-generic"></div>
+        <div class="idm-arrow" id="idm-arrow">↓ se compara con ↓</div>
+        <div class="idm-phys" id="idm-phys"></div>
+        <div class="flyhint" id="idm-flyhint"></div>
+        <div class="idm-legend">
+          <div class="lrow slope" id="lrow-slope">
+            <span class="chip" style="background:var(--c-slope)"></span>
+            <span><span class="role">Pendiente</span><br><b id="lrow-slope-txt">m</b></span>
+            <span style="font-family:var(--mono);font-size:12px;color:var(--ink-mid)" id="lrow-slope-phys">= g</span>
+          </div>
+          <div class="lrow int" id="lrow-int">
+            <span class="chip" style="background:var(--c-int)"></span>
+            <span><span class="role">Intercepto</span><br><b id="lrow-int-txt">b</b></span>
+            <span style="font-family:var(--mono);font-size:12px;color:var(--ink-mid)" id="lrow-int-phys">= v₀</span>
+          </div>
+        </div>
+        <button class="linkbtn idm-replay" id="idm-replay">↻ repetir animación</button>
+      </div>
+
+      <div class="ff-grid">
+        <div>
+          <svg class="ff-plot" id="ffsvg" viewBox="0 0 420 300" width="100%"></svg>
+        </div>
+        <div class="ff-side">
+          <div class="res">
+            <div class="lbl">Pendiente del ajuste</div>
+            <div class="val" id="ff-slope">—</div>
+          </div>
+          <div class="res" style="border-left:3px solid var(--gold);">
+            <div class="lbl">g recuperado</div>
+            <div class="val" id="ff-g">—</div>
+          </div>
+          <div class="ff-mapping" id="ff-map"></div>
+        </div>
+      </div>
+
+      <div class="ff-controls">
+        <label>Ruido de medición
+          <input type="range" id="ff-noise" min="0" max="100" value="35">
+        </label>
+        <button class="linkbtn" id="ff-reroll">↻ nuevos datos</button>
+        <button class="linkbtn" id="ff-showdata">ver tabla de datos</button>
+      </div>
+      <div class="ff-data" id="ff-datawrap"></div>
+    </div>
+
+    <p>El punto pedagógico: <b>la misma medición física se analiza de dos formas válidas</b>,
+    y ambas deben dar el mismo $g$ dentro de la incertidumbre. Si no coinciden, hay un error
+    en los datos o en la identificación de la pendiente. Esa consistencia <i>es</i> el análisis.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="req" id="s6" style="--accent:var(--rust);">
+  <div class="head"><span class="num">6</span>
+    <h2>Conclusiones<small>Lo que los datos permiten afirmar — y solo eso</small></h2>
+    <span class="chev">▶</span></div>
+  <div class="body">
+    <p>Una conclusión responde al objetivo con un número y su incertidumbre, y dice si concuerda
+    con lo esperado. No se introduce información nueva ni se repite el procedimiento.</p>
+    <div class="why"><b>Por qué importa:</b> el error más común es concluir más de lo que los datos
+    soportan. Si tu $g$ difiere del valor de referencia en 3 desviaciones, la conclusión honesta
+    no es "se verificó la teoría" sino "hay una discrepancia que sugiere un error sistemático en X".</div>
+    <div class="eg">
+      <div class="box bad"><span class="tag">Evitar</span>
+        "El experimento fue exitoso y aprendimos mucho sobre la gravedad."
+        <span class="note">No reporta resultado, incertidumbre ni comparación.</span></div>
+      <div class="box good"><span class="tag">Mejor</span>
+        "Se obtuvo g = (9.79 ± 0.06) m/s² por ambos métodos, consistente entre sí y con el valor
+        de referencia 9.78 m/s² para Bogotá. La pequeña diferencia es compatible con la fricción del aire."
+        <span class="note">Número, incertidumbre, comparación y explicación de la discrepancia.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="req" id="s7" style="--accent:var(--ink-mid);">
+  <div class="head"><span class="num">7</span>
+    <h2>Referencias<small>De dónde salió lo que no midieron</small></h2>
+    <span class="chev">▶</span></div>
+  <div class="body">
+    <p>Todo valor de referencia, ecuación tomada de un texto o método citado debe tener fuente.
+    Usen un formato consistente (APA, IEEE, el que prefieran) y sean coherentes en todo el informe.</p>
+    <div class="why"><b>Por qué importa:</b> el valor de $g$ con el que comparas, la densidad del
+    agua que usaste, la ecuación que aplicaste — nada de eso lo midieron ustedes. Citarlo es honestidad,
+    y permite que el lector verifique.</div>
+    <ul class="tips">
+      <li>Cita el libro de texto del curso para las ecuaciones fundamentales.</li>
+      <li>Para constantes y valores de referencia, una fuente verificable (NIST, manual del curso).</li>
+      <li>Una referencia que no se cita en el texto no va en la lista.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>Clase 1 de laboratorio · Física · Pontificia Universidad Javeriana</footer>
+</div>
+
+<script>
+/* ---- collapsibles ---- */
+document.querySelectorAll('section.req .head').forEach(h=>{
+  h.addEventListener('click',()=>h.parentElement.classList.toggle('open'));
+});
+
+/* ---- KaTeX ---- */
+function renderTex(){
+  document.querySelectorAll('[data-tex]').forEach(el=>{
+    if(el.dataset.done) return;
+    try{katex.render(el.dataset.tex, el, {displayMode:true, throwOnError:false}); el.dataset.done=1;}catch(e){}
+  });
+  renderMathInElement(document.body,{delimiters:[
+    {left:'$',right:'$',display:false},
+    {left:'$$',right:'$$',display:true}
+  ],throwOnError:false});
+}
+window.addEventListener('load',renderTex);
+
+/* ===== free fall interactive ===== */
+const G_TRUE=9.78, Y0=1.5, V0=0;
+let method='v', data=[];
+
+function genData(){
+  const noise = +document.getElementById('ff-noise').value/100;
+  data=[];
+  const N=9;
+  for(let i=0;i<N;i++){
+    const t = 0.05 + i*(0.55/(N-1));
+    const v_true = V0 + G_TRUE*t;
+    const y_true = Y0 - (V0*t + 0.5*G_TRUE*t*t); // measuring fall distance downward as position drop
+    const yfall_true = 0.5*G_TRUE*t*t;           // distance fallen
+    const sv = noise*0.45, sy = noise*0.06;
+    const v = v_true + (Math.random()*2-1)*sv;
+    const yfall = yfall_true + (Math.random()*2-1)*sy;
+    data.push({t, v, yfall, t2:t*t});
+  }
+}
+
+function ols(pts){ // pts: [{x,y}]
+  const n=pts.length;
+  let sx=0,sy=0,sxx=0,sxy=0;
+  pts.forEach(p=>{sx+=p.x;sy+=p.y;sxx+=p.x*p.x;sxy+=p.x*p.y;});
+  const b=(n*sxy-sx*sy)/(n*sxx-sx*sx);
+  const a=(sy-b*sx)/n;
+  // slope std error + R²
+  const ybar=sy/n;
+  let ss=0, sstot=0;
+  pts.forEach(p=>{const r=p.y-(a+b*p.x); ss+=r*r; sstot+=(p.y-ybar)*(p.y-ybar);});
+  const se=Math.sqrt( (ss/(n-2)) / (sxx - sx*sx/n) );
+  const r2 = sstot>0 ? 1 - ss/sstot : 1;
+  return {a,b,se,r2};
+}
+
+function draw(){
+  const svg=document.getElementById('ffsvg');
+  const W=420,H=300, mL=52,mR=14,mT=28,mB=42;
+  const pw=W-mL-mR, ph=H-mT-mB;
+  let pts, xlab, ylab, accent, title, yVar, xVar;
+  if(method==='v'){
+    pts=data.map(d=>({x:d.t,y:d.v}));
+    xlab='tiempo  t  [s]'; ylab='velocidad  v  [m/s]';
+    accent=getCSS('--teal'); title='v  vs  t'; yVar='v'; xVar='t';
+  }else{
+    pts=data.map(d=>({x:d.t2,y:d.yfall}));
+    xlab='t²  [s²]'; ylab='distancia caída  y  [m]';
+    accent=getCSS('--plum'); title='y  vs  t²'; yVar='y'; xVar='t²';
+  }
+  const fit=ols(pts);
+  const xs=pts.map(p=>p.x), ys=pts.map(p=>p.y);
+  const xmin=0, xmax=Math.max(...xs)*1.08;
+  const ymin=0, ymax=Math.max(...ys)*1.12;
+  const X=x=>mL+(x-xmin)/(xmax-xmin)*pw;
+  const Y=y=>mT+ph-(y-ymin)/(ymax-ymin)*ph;
+  const ink=getCSS('--ink'), faded=getCSS('--ink-faded'), rule=getCSS('--rule-soft');
+
+  let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/>`;
+  // title
+  s+=`<text x="${mL+pw/2}" y="16" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="13" font-weight="600" fill="${ink}">${title}</text>`;
+  // gridlines
+  for(let i=0;i<=4;i++){
+    const gy=mT+ph*i/4, gx=mL+pw*i/4;
+    s+=`<line x1="${mL}" y1="${gy}" x2="${mL+pw}" y2="${gy}" stroke="${rule}" stroke-width="1"/>`;
+    s+=`<line x1="${gx}" y1="${mT}" x2="${gx}" y2="${mT+ph}" stroke="${rule}" stroke-width="1"/>`;
+    const yv=(ymax-(ymax-ymin)*i/4).toFixed(2);
+    const xv=(xmin+(xmax-xmin)*i/4).toFixed(2);
+    s+=`<text x="${mL-7}" y="${gy+3}" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9" fill="${faded}">${yv}</text>`;
+    s+=`<text x="${gx}" y="${mT+ph+14}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="${faded}">${xv}</text>`;
+  }
+  // axes
+  s+=`<line x1="${mL}" y1="${mT}" x2="${mL}" y2="${mT+ph}" stroke="${ink}" stroke-width="1.5"/>`;
+  s+=`<line x1="${mL}" y1="${mT+ph}" x2="${mL+pw}" y2="${mT+ph}" stroke="${ink}" stroke-width="1.5"/>`;
+  // axis labels
+  s+=`<text x="${mL+pw/2}" y="${H-6}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11" fill="${ink}">${xlab}</text>`;
+  s+=`<text x="14" y="${mT+ph/2}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11" fill="${ink}" transform="rotate(-90 14 ${mT+ph/2})">${ylab}</text>`;
+  // fit line
+  const lx1=xmin, lx2=xmax;
+  s+=`<line class="fitline" x1="${X(lx1)}" y1="${Y(fit.a+fit.b*lx1)}" x2="${X(lx2)}" y2="${Y(fit.a+fit.b*lx2)}" stroke="${accent}" stroke-width="2" stroke-dasharray="${pw*1.5}" stroke-dashoffset="${pw*1.5}"/>`;
+  // points
+  pts.forEach((p,i)=>{
+    s+=`<circle class="pt" cx="${X(p.x)}" cy="${Y(p.y)}" r="0" fill="#fff" stroke="${accent}" stroke-width="2"><animate attributeName="r" from="0" to="4.5" dur="0.3s" begin="${0.04*i}s" fill="freeze"/></circle>`;
+  });
+  // Excel-style fitted equation + R² box, top-left inside the frame
+  const sign = fit.a>=0 ? '+' : '−';
+  const bAbs = Math.abs(fit.a);
+  const r2Str = `R² = ${fit.r2.toFixed(4)}`;
+  const bx=mL+10, by=mT+10, bw=168, bh=44;
+  s+=`<g class="eqbox" opacity="0">`;
+  s+=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="#fff" stroke="${accent}" stroke-width="1.2" opacity="0.97"/>`;
+  s+=`<text x="${bx+10}" y="${by+19}" font-family="JetBrains Mono,monospace" font-size="12.5" fill="${ink}">`+
+       `${yVar} = `+
+       `<tspan fill="${accent}" font-weight="600">${fit.b.toFixed(2)}</tspan>`+
+       ` ${xVar} ${sign} ${bAbs.toFixed(2)}`+
+     `</text>`;
+  s+=`<text x="${bx+10}" y="${by+36}" font-family="JetBrains Mono,monospace" font-size="11.5" fill="${faded}">${r2Str}</text>`;
+  s+=`</g>`;
+  svg.innerHTML=s;
+  // animate fit line
+  const fl=svg.querySelector('.fitline');
+  requestAnimationFrame(()=>{fl.style.transition='stroke-dashoffset 0.9s ease 0.4s'; fl.style.strokeDashoffset='0';});
+  // fade in the equation box once the line has drawn
+  const eqbox=svg.querySelector('.eqbox');
+  if(eqbox){eqbox.style.transition='opacity .5s ease'; requestAnimationFrame(()=>{setTimeout(()=>eqbox.setAttribute('opacity','1'),1250);});}
+
+  // results
+  document.getElementById('ff-slope').innerHTML =
+    `${fit.b.toFixed(2)} <small>± ${fit.se.toFixed(2)}</small>`;
+  let g, gerr, mapHtml;
+  if(method==='v'){
+    g=fit.b; gerr=fit.se;
+    mapHtml=`<div class="row"><span class="sw" style="background:${accent}"></span>
+      <span>modelo: $v = g\\,t + v_0$</span></div>`;
+  }else{
+    g=2*fit.b; gerr=2*fit.se;
+    mapHtml=`<div class="row"><span class="sw" style="background:${accent}"></span>
+      <span>modelo: $y = \\tfrac12 g\\,t^2$</span></div>`;
+  }
+  document.getElementById('ff-g').innerHTML =
+    `${g.toFixed(2)} <small>± ${gerr.toFixed(2)} m/s²</small>`;
+  document.getElementById('ff-map').innerHTML=mapHtml;
+  renderMathInElement(document.getElementById('ff-map'),{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false});
+
+  // data table
+  let t=`<table><tr><th>t [s]</th><th>v [m/s]</th><th>t² [s²]</th><th>y caída [m]</th></tr>`;
+  data.forEach(d=>{t+=`<tr><td>${d.t.toFixed(3)}</td><td>${d.v.toFixed(3)}</td><td>${d.t2.toFixed(3)}</td><td>${d.yfall.toFixed(3)}</td></tr>`;});
+  t+=`</table>`;
+  document.getElementById('ff-datawrap').innerHTML=t;
+}
+function getCSS(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+
+/* ===== identification machine animation ===== */
+function tok(cls,txt){return `<span class="tok ${cls}">${txt}</span>`;}
+function op(txt){return `<span class="tok op">${txt}</span>`;}
+
+let idmTimers=[];
+function clearIdm(){idmTimers.forEach(t=>clearTimeout(t));idmTimers=[];}
+
+function runIdentification(){
+  clearIdm();
+  // generic abstract line — always the same, the anchor students memorize
+  document.getElementById('idm-generic').innerHTML =
+    tok('tok-y','y') + op('=') + tok('tok-m','m') + op('·') + tok('tok-x','x') + op('+') + tok('tok-b','b');
+
+  const phys=document.getElementById('idm-phys');
+  const fly=document.getElementById('idm-flyhint');
+  const slopeRow=document.getElementById('lrow-slope');
+  const intRow=document.getElementById('lrow-int');
+  slopeRow.classList.remove('on'); intRow.classList.remove('on');
+  fly.style.opacity=0;
+
+  let parts, slopeTxt, slopePhys, intTxt, intPhys, slopeMeaning;
+  if(method==='v'){
+    // v = g·t + v0      → y↔v, m↔g, x↔t, b↔v0
+    parts=[['tok-y','v'],['op','='],['tok-m','g'],['op','·'],['tok-x','t'],['op','+'],['tok-b','v₀']];
+    slopeTxt='m = g'; slopePhys='= g  (la pendiente ES la gravedad)';
+    intTxt='b = v₀'; intPhys='= velocidad inicial';
+    slopeMeaning='La pendiente da g directamente';
+  }else{
+    // y = (g/2)·t² + 0  → y↔y, m↔g/2, x↔t², b↔0
+    parts=[['tok-y','y'],['op','='],['tok-m','(g/2)'],['op','·'],['tok-x','t²'],['op','+'],['tok-b','0']];
+    slopeTxt='m = g/2'; slopePhys='= g/2  →  g = 2·pendiente';
+    intTxt='b = 0'; intPhys='= sin caída en t=0';
+    slopeMeaning='g = 2 × pendiente';
+  }
+
+  // build physics equation with empty placeholders, then fill token by token
+  phys.innerHTML = parts.map(p=>{
+    if(p[0]==='op') return `<span class="tok op" style="opacity:0;transition:opacity .3s">${p[1]}</span>`;
+    return `<span class="tok ${p[0]}" style="opacity:0;transform:translateY(-14px) scale(.6)">${p[1]}</span>`;
+  }).join('');
+
+  const toks=[...phys.children];
+  // reveal each token in sequence, dropping from the generic equation above
+  let delay=350;
+  parts.forEach((p,i)=>{
+    idmTimers.push(setTimeout(()=>{
+      toks[i].style.opacity=1;
+      toks[i].style.transform='translateY(0) scale(1)';
+      if(p[0]!=='op') toks[i].classList.add('pulse');
+      // light the matching legend row exactly when its term lands
+      if(p[0]==='tok-m'){ slopeRow.classList.add('on');
+        document.getElementById('lrow-slope-txt').textContent=slopeTxt;
+        document.getElementById('lrow-slope-phys').textContent=slopePhys; }
+      if(p[0]==='tok-b'){ intRow.classList.add('on');
+        document.getElementById('lrow-int-txt').textContent=intTxt;
+        document.getElementById('lrow-int-phys').textContent=intPhys; }
+    }, delay));
+    delay += (p[0]==='op')?180:420;
+  });
+
+  // finale: the slope is the thing we extract → it physically FLIES to the g result
+  idmTimers.push(setTimeout(()=>{
+    const mTok = toks[parts.findIndex(p=>p[0]==='tok-m')];
+    mTok.classList.add('pulse');
+    fly.textContent = slopeMeaning;
+    fly.style.opacity=1;
+    flySlopeToResult(mTok);
+  }, delay+200));
+}
+
+/* clone the slope token and animate it (position:fixed) to the g card */
+function flySlopeToResult(srcTok){
+  const gcard=document.getElementById('ff-g').closest('.res');
+  if(!gcard||!srcTok) return;
+  // on narrow screens the card is below; make sure both are in view
+  const a0=srcTok.getBoundingClientRect();
+  const b0=gcard.getBoundingClientRect();
+  if(b0.bottom>window.innerHeight || a0.top<0){
+    const mid=(a0.top+b0.bottom)/2 + window.scrollY - window.innerHeight/2;
+    window.scrollTo({top:Math.max(0,mid),behavior:'smooth'});
+  }
+  idmTimers.push(setTimeout(()=>doFly(srcTok,gcard), 350));
+}
+function doFly(srcTok,gcard){
+  const a=srcTok.getBoundingClientRect();
+  const b=gcard.getBoundingClientRect();
+  const clone=srcTok.cloneNode(true);
+  clone.classList.remove('pulse');
+  const s=clone.style;
+  s.position='fixed'; s.margin='0'; s.zIndex='9999';
+  s.left=a.left+'px'; s.top=a.top+'px';
+  s.width=a.width+'px'; s.height=a.height+'px';
+  s.display='flex'; s.alignItems='center'; s.justifyContent='center';
+  s.transition='left .85s cubic-bezier(.5,0,.2,1), top .85s cubic-bezier(.5,0,.2,1), transform .85s ease, opacity .3s ease .6s';
+  s.pointerEvents='none';
+  document.body.appendChild(clone);
+  // target: center of the g card
+  const tx=b.left+b.width/2-a.width/2;
+  const ty=b.top+b.height/2-a.height/2;
+  requestAnimationFrame(()=>{
+    s.left=tx+'px'; s.top=ty+'px'; s.transform='scale(1.5)';
+  });
+  idmTimers.push(setTimeout(()=>{
+    s.opacity='0';
+    // pop the g card when the token lands
+    gcard.style.transition='box-shadow .25s, transform .25s';
+    gcard.style.boxShadow='0 0 0 3px var(--c-slope)';
+    gcard.style.transform='scale(1.05)';
+    idmTimers.push(setTimeout(()=>{
+      gcard.style.boxShadow='none'; gcard.style.transform='scale(1)'; clone.remove();
+    },700));
+  },800));
+}
+
+document.getElementById('idm-replay').addEventListener('click',runIdentification);
+
+
+document.querySelectorAll('.ff-toggle button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.ff-toggle button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); method=b.dataset.m; draw(); runIdentification();
+  });
+});
+document.getElementById('ff-noise').addEventListener('input',()=>{genData();draw();});
+document.getElementById('ff-reroll').addEventListener('click',()=>{genData();draw();});
+document.getElementById('ff-showdata').addEventListener('click',e=>{
+  const w=document.getElementById('ff-datawrap'); w.classList.toggle('show');
+  e.target.textContent = w.classList.contains('show')?'ocultar tabla de datos':'ver tabla de datos';
+});
+window.addEventListener('load',()=>{genData();draw();runIdentification();});
+</script>
+</body>
+</html>
